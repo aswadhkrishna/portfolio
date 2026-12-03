@@ -2750,11 +2750,19 @@
         let last = performance.now();
         const replayIntroMs = 2400;
         const snapOutMs = 1600;
+        // Rare, restrained scan-slice glitch; disabled when reduced motion is requested.
+        let glitchUntil = 0;
+        let nextGlitchAt = performance.now() + 5200;
 
         function renderFrame(now) {
           if (running) requestAnimationFrame(renderFrame);
           const dt = Math.min(2.2, (now - last) / 16.67);
           last = now;
+          if (!reducedMotion && introDone && animMode === 'settled' && now >= nextGlitchAt) {
+            glitchUntil = now + 105;
+            nextGlitchAt = now + 5200 + Math.random() * 3200;
+          }
+          const glitchActive = !reducedMotion && introDone && animMode === 'settled' && now < glitchUntil;
 
           if (animMode === 'snapping') {
             const sp = Math.min(1, (now - t0) / snapOutMs);
@@ -2908,8 +2916,12 @@
               const shimmer = reducedMotion ? 0 : Math.sin(tm * 1.45 - hy[i] * 0.055 + hx[i] * 0.03) * 0.07;
               const r = base * (mf + (1 - mf) * sz[i]) * (1 + shimmer + boost * 0.55) * localScale;
               if (r < 0.14) continue;
-              ctx.moveTo(px[i] + r, py[i]);
-              ctx.arc(px[i], py[i], r, 0, 6.2832);
+              const y = py[i];
+              const inGlitchSlice = glitchActive &&
+                (Math.abs(y - H * 0.34) < 3.2 || Math.abs(y - H * 0.67) < 2.4);
+              const x = px[i] + (inGlitchSlice ? 3.5 : 0);
+              ctx.moveTo(x + r, y);
+              ctx.arc(x, y, r, 0, 6.2832);
             }
             ctx.fill();
           }
