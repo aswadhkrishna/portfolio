@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aswadh Krishna — Student Developer &amp; Android Builder</title>
+  <meta name="description" content="Aswadh Krishna — Student Developer building native Android apps, AGSL shader experiences, and practical AI & MCP open-source systems." />
+  <meta property="og:title" content="Aswadh Krishna — Student Developer" />
+  <meta property="og:description" content="From idea to real. Native Android, AI & MCP automation, and open-source software." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="portrait.png" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ak_theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EAK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    /* =====================================================================
+       FIQTOR-INSPIRED MONOCHROME SYSTEM — ASWADH KRISHNA EDITION
+       Dark canvas (#08080a -> #0e1015), 1-click crisp black-ink light mode,
+       unified dot-matrix loader -> hero morph, interactive finger physics.
+       ===================================================================== */
+    :root {
+      --hero-bg: #08080a;
+      --next-bg: #0e1015;
+      --card-bg: rgba(255, 255, 255, 0.032);
+      --modal-bg: #0c0d11;
+      --text: #f4f4f5;
+      --text-strong: #ffffff;
+      --muted: rgba(255, 255, 255, 0.65);
+      --line: rgba(255, 255, 255, 0.15);
+      --line-strong: rgba(255, 255, 255, 0.38);
+      --ac: #ffffff;
+      --ac2: #8a8a8a;
+      --dot-color: #ffffff;
+      --dot-invert: 0;
+      --ping-rgb: 255, 255, 255;
+      --stroke-ink: rgba(255, 255, 255, 0.88);
+      --nav-glass: rgba(8, 8, 10, 0.78);
+      --curtain-bg: #08080a;
+      --card-shadow: none;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --blend-h: 24svh;
+    }
+
+    html[data-theme="light"] {
+      --hero-bg: #f8f8fa;
+      --next-bg: #eff0f4;
+      --card-bg: #ffffff;
+      --modal-bg: #ffffff;
+      --text: #18181d;
+      --text-strong: #08080a;
+      --muted: rgba(8, 8, 10, 0.62);
+      --line: rgba(8, 8, 10, 0.12);
+      --line-strong: rgba(8, 8, 10, 0.34);
+      --ac: #08080a;
+      --ac2: #6c6c75;
+      --dot-color: #08080a;
+      --dot-invert: 1;
+      --ping-rgb: 8, 8, 10;
+      --stroke-ink: rgba(8, 8, 10, 0.86);
+      --nav-glass: rgba(248, 248, 250, 0.84);
+      --curtain-bg: #f8f8fa;
+      --card-shadow: 0 2px 12px rgba(8, 8, 10, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background: var(--hero-bg);
+      scrollbar-gutter: stable;
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+    body {
+      background: var(--next-bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.5;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: var(--text-strong); color: var(--hero-bg); }
+
+    main, .ft, .strip, .nav { position: relative; z-index: 1; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Background architectural dot grid + 520px cursor spotlight */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1.4px);
+      background-size: 30px 30px;
+      opacity: 0.065;
+    }
+    html[data-theme="light"] body::before { opacity: 0.09; }
+    .spot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 520px;
+      height: 520px;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1.5px);
+      background-size: 30px 30px;
+      opacity: 0.48;
+      -webkit-mask-image: radial-gradient(circle, #000, transparent 68%);
+      mask-image: radial-gradient(circle, #000, transparent 68%);
+      will-change: transform;
+    }
+    @media (hover: none), (pointer: coarse) { .spot { display: none; } }
+
+    /* Top scroll progress */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--ac), var(--ac2));
+      transform: scaleX(0);
+      transform-origin: left;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    /* ===================== CUSTOM CURSOR (DESKTOP FINE POINTER) ===================== */
+    .cur, .cur-d {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 350;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .cur.on, .cur-d.on { opacity: 1; }
+    .cur {
+      width: 38px;
+      height: 38px;
+      margin: -19px 0 0 -19px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      mix-blend-mode: difference;
+      transition: width 0.28s var(--ease), height 0.28s var(--ease), margin 0.28s var(--ease), background 0.25s, opacity 0.25s;
+    }
+    .cur span {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000;
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+    .cur.h { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(255, 255, 255, 0.15); }
+    .cur.v { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: #fff; border-color: #fff; }
+    .cur.v span { opacity: 1; }
+    .cur.dn { transform: scale(0.82); }
+    .cur-d {
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #fff;
+      mix-blend-mode: difference;
+    }
+    @media (hover: none), (pointer: coarse) { .cur, .cur-d { display: none; } }
+
+    /* ===================== UNIFIED DOT-MATRIX COLUMN LOADER ===================== */
+    .pt {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      pointer-events: auto;
+    }
+    .pt.done { display: none; pointer-events: none; }
+    .pt-cols { position: absolute; inset: 0; display: flex; }
+    .pt-cols i {
+      flex: 1;
+      background: var(--curtain-bg);
+      transform-origin: top;
+      transform: scaleY(1);
+      margin-right: -1px;
+      will-change: transform;
+      box-shadow: inset -1px 0 0 var(--line);
+    }
+    .pt-ld {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: clamp(1.3rem, 4vh, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0 1.5rem;
+      pointer-events: none;
+    }
+    .pt-name {
+      font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text-strong);
+    }
+    .pt-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pt-meta {
+      position: absolute;
+      left: clamp(1.25rem, 4vw, 3rem);
+      right: clamp(1.25rem, 4vw, 3rem);
+      bottom: clamp(1.25rem, 4vh, 2.2rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .pt-meta b {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.4rem, 8vw, 5.2rem);
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      color: var(--text-strong);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .pt-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--line);
+    }
+    .pt-bar i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--ac), var(--ac2));
+    }
+
+    /* ===================== NAVBAR ===================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem clamp(1.25rem, 4vw, 4rem);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .nav.sc {
+      background: var(--nav-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-strong);
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+    .brand-dot { opacity: 0.45; }
+    .links {
+      display: flex;
+      gap: 0.25rem;
+      position: relative;
+      padding: 0.25rem;
+      border-radius: 999px;
+    }
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      transition: color 0.25s;
+    }
+    .links a.on, .links a:hover { color: var(--text-strong); }
+    .links a.on::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: var(--ac);
+    }
+    .nav-r { display: flex; align-items: center; gap: 0.55rem; }
+    .theme-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text-strong);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .theme-btn:hover { background: var(--text-strong); color: var(--hero-bg); }
+    .nav-cta {
+      padding: 0.58rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text-strong);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: none;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .nav-cta:hover { background: var(--text-strong); color: var(--hero-bg); border-color: var(--text-strong); }
+    .burger {
+      display: none;
+      width: 2.6rem;
+      height: 2.6rem;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+      z-index: 70;
+    }
+    .burger i {
+      position: absolute;
+      left: 33%;
+      width: 34%;
+      height: 1.5px;
+      background: var(--text-strong);
+      transition: 0.3s;
+    }
+    .burger i:first-child { top: 41%; }
+    .burger i:last-child { top: 57%; }
+    .burger.open i:first-child { top: 49%; transform: rotate(45deg); }
+    .burger.open i:last-child { top: 49%; transform: rotate(-45deg); }
+
+    .mmenu {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--hero-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 2rem;
+      clip-path: circle(0 at calc(100% - 2.6rem) 2.4rem);
+      visibility: hidden;
+      transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.6s;
+    }
+    .mmenu.open {
+      clip-path: circle(150% at calc(100% - 2.6rem) 2.4rem);
+      visibility: visible;
+      transition-delay: 0s;
+    }
+    .mmenu a {
+      font-size: clamp(2rem, 10vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-strong);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.45s calc(0.18s + var(--i) * 0.06s);
+    }
+    .mmenu.open a { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      .links, .nav-cta.desktop-only { display: none; }
+      .burger { display: block; }
+    }
+
+    /* ===================== 3-COLUMN SYMMETRIC HERO ===================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 100svh;
+      background: var(--hero-bg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      padding: 4.5rem clamp(1.25rem, 4vw, 4rem) 0;
+      transition: background-color 0.35s var(--ease);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(56% 52% at 50% 48%, rgba(255, 255, 255, 0.075), transparent 70%),
+        radial-gradient(40% 40% at 50% 100%, rgba(255, 255, 255, 0.045), transparent 70%);
+    }
+    html[data-theme="light"] .hero::before {
+      background:
+        radial-gradient(56% 52% at 50% 48%, rgba(0, 0, 0, 0.06), transparent 70%),
+        radial-gradient(40% 40% at 50% 100%, rgba(0, 0, 0, 0.04), transparent 70%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: var(--blend-h);
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%,
+        color-mix(in srgb, var(--next-bg) 42%, transparent) 45%,
+        color-mix(in srgb, var(--next-bg) 85%, transparent) 78%,
+        var(--next-bg) 100%);
+    }
+
+    .side {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      padding-bottom: 5svh;
+    }
+    .side a, .side button { pointer-events: auto; }
+    .side.left { align-items: flex-start; text-align: left; }
+    .side.right { align-items: flex-end; text-align: right; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow i {
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 50%;
+      background: var(--text-strong);
+      box-shadow: 0 0 0 0 rgba(var(--ping-rgb), 0.55);
+      animation: ping 2.2s infinite;
+    }
+    @keyframes ping {
+      70% { box-shadow: 0 0 0 0.65rem rgba(var(--ping-rgb), 0); }
+      100% { box-shadow: 0 0 0 0 rgba(var(--ping-rgb), 0); }
+    }
+
+    .title {
+      font-size: clamp(2.15rem, 4.3vw, 4.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .title .line {
+      display: block;
+      overflow: hidden;
+      padding: 0.05em 0.03em 0.1em;
+      margin: -0.05em -0.03em -0.1em;
+    }
+    .title.outline .line:last-child {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--stroke-ink);
+    }
+    .word { display: inline-block; white-space: nowrap; }
+    .char { display: inline-block; will-change: transform; }
+
+    .lead {
+      max-width: 23rem;
+      font-size: clamp(0.95rem, 1.18vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .hero-rot {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      font-size: clamp(0.92rem, 1.25vw, 1.08rem);
+      color: var(--muted);
+      min-height: 1.6em;
+    }
+    .hero-rot b { color: var(--text-strong); font-weight: 700; }
+    .hero-rot .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.02em;
+      background: var(--text-strong);
+      vertical-align: -0.14em;
+      animation: cr 1s steps(2) infinite;
+    }
+    @keyframes cr { 50% { opacity: 0; } }
+
+    .hero-stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+    .hero-stats div { display: flex; flex-direction: column; }
+    .hero-stats b {
+      font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-strong);
+      font-weight: 800;
+    }
+    .hero-stats small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: flex-end; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.36rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      backdrop-filter: blur(6px);
+      background: var(--card-bg);
+    }
+
+    .cta-row-hero { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: flex-end; align-items: center; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 2.95rem;
+      padding: 0 1.4rem;
+      border-radius: 999px;
+      background: var(--text-strong);
+      color: var(--hero-bg);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 0;
+      cursor: pointer;
+      transition: box-shadow 0.25s, transform 0.25s var(--ease);
+    }
+    .cta:hover { box-shadow: 0 10px 32px rgba(255, 255, 255, 0.22); }
+    html[data-theme="light"] .cta:hover { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
+    .cta svg { transition: transform 0.25s; }
+    .cta:hover svg { transform: translateX(4px); }
+    .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.95rem;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      color: var(--text-strong);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .cta-ghost:hover { background: var(--text-strong); color: var(--hero-bg); border-color: var(--text-strong); }
+
+    .hero-social-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 0.2rem;
+    }
+    .hsb-btn {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      display: grid;
+      place-items: center;
+      color: var(--text-strong);
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .hsb-btn:hover { background: var(--text-strong); color: var(--hero-bg); transform: translateY(-2px); }
+
+    /* ---------- Center Interactive Hex Dot-Matrix Portrait & Dock ---------- */
+    .dot-portrait-wrap {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-inline: calc(-1 * clamp(0px, 5vw, 95px));
+      margin-bottom: -2svh;
+    }
+    .dot-portrait-dock {
+      position: relative;
+      height: min(86svh, 54vw);
+      aspect-ratio: 0.847 / 1;
+    }
+    .dot-portrait {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, rgba(0, 0, 0, 0.88) 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 68%, rgba(0, 0, 0, 0.88) 84%, transparent 100%);
+    }
+    .dot-portrait.floating {
+      position: fixed;
+      z-index: 320;
+      margin: 0;
+      pointer-events: none;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .dot-portrait canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .portrait-hud {
+      position: absolute;
+      bottom: 6svh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--nav-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.5s var(--ease);
+    }
+    .portrait-hud.on { opacity: 1; }
+    .portrait-hud button {
+      background: none;
+      border: 0;
+      color: var(--text-strong);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 1.8svh;
+      z-index: 5;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .scroll-hint span {
+      width: 1px;
+      height: 2.3rem;
+      background: linear-gradient(var(--text-strong), transparent);
+      transform-origin: top;
+      animation: drip 2s ease-in-out infinite;
+    }
+    @keyframes drip {
+      0% { transform: scaleY(0); opacity: 1; }
+      55% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 0;
+        align-items: start;
+        padding-top: 4.5rem;
+        min-height: auto;
+      }
+      .dot-portrait-wrap {
+        grid-row: 1;
+        justify-self: center;
+        margin: 0 0 -1rem;
+      }
+      .dot-portrait-dock {
+        width: min(92vw, 440px);
+        height: auto;
+        aspect-ratio: 0.847 / 1;
+      }
+      .portrait-hud { bottom: 1.2rem; }
+      .side { padding-bottom: 0; }
+      .side.left { grid-row: 2; align-items: center; text-align: center; margin-top: 0.5rem; }
+      .side.right { grid-row: 3; align-items: center; text-align: center; margin-top: 1.5rem; padding-bottom: 5rem; }
+      .hero-stats, .tags, .cta-row-hero, .hero-social-bar, .hero-rot { justify-content: center; }
+      .scroll-hint { display: none; }
+    }
+
+    /* ===================== SCROLL-REACTIVE MARQUEE STRIP ===================== */
+    .strip {
+      border-block: 1px solid var(--line);
+      overflow: hidden;
+      padding: 1.05rem 0;
+      background: var(--next-bg);
+    }
+    .mq {
+      display: flex;
+      gap: 2.6rem;
+      width: max-content;
+      will-change: transform;
+    }
+    .mq span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: color 0.25s, transform 0.25s;
+      cursor: default;
+    }
+    .mq span:hover { color: var(--text-strong); transform: scale(1.08); }
+    .mq span::after { content: "✦"; font-size: 0.68rem; opacity: 0.35; margin-left: 0.5rem; }
+
+    /* ===================== SECTIONS & TITLES ===================== */
+    .sec {
+      position: relative;
+      padding: clamp(4rem, 10vh, 7.5rem) clamp(1.25rem, 4vw, 4rem);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .kick {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .kick::before {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: var(--muted);
+      transition: width 0.5s var(--ease);
+    }
+    .kick.in::before, .kick:hover::before { width: 3.4rem; }
+    .sec-title {
+      font-size: clamp(2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0.9rem 0 clamp(1.8rem, 4.5vw, 3rem);
+      max-width: 18ch;
+    }
+    .rv {
+      opacity: 0;
+      translate: 0 32px;
+      transition: opacity 0.8s var(--ease), translate 0.8s var(--ease), border-color 0.3s, background 0.3s;
+    }
+    .rv.in { opacity: 1; translate: none; }
+
+    /* ===================== ASYMMETRIC PROJECT GRID + 3D TILT ===================== */
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      position: relative;
+      grid-column: span 6;
+      border: 1px solid var(--line);
+      border-radius: 1.3rem;
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      cursor: pointer;
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: border-color 0.3s, transform 0.25s ease-out;
+    }
+    .card.pc-big { grid-column: span 12; flex-direction: row; }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .card::before {
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 0, 0, 0.06), transparent 60%);
+    }
+    .card:hover { border-color: var(--line-strong); }
+    .card:hover::before { opacity: 1; }
+
+    .pc-img {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .pc-big .pc-img {
+      flex: 1.15;
+      aspect-ratio: auto;
+      min-height: 19rem;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+    .pc-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      padding: 1.15rem;
+      background: radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.06), transparent 60%);
+      transform: translate(var(--px, 0), var(--py, 0));
+      transition: transform 0.5s var(--ease);
+    }
+    html[data-theme="light"] .pc-art {
+      background: radial-gradient(circle at 75% 25%, rgba(0, 0, 0, 0.05), transparent 60%);
+    }
+    .pc-n {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      z-index: 2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      background: var(--nav-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      color: var(--text-strong);
+    }
+    .pc-b {
+      position: relative;
+      padding: 1.45rem 1.6rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+    .pc-big .pc-b { justify-content: center; padding: 2rem; }
+    .card h3 {
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      padding-right: 3rem;
+      color: var(--text-strong);
+    }
+    .pc-big h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    .card p { color: var(--muted); font-size: 0.94rem; line-height: 1.6; max-width: 48ch; }
+    .chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.4rem; }
+    .chip {
+      padding: 0.28rem 0.72rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text);
+      background: var(--card-bg);
+    }
+    .go {
+      position: absolute;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: 0.35s var(--ease);
+      background: var(--nav-glass);
+      color: var(--text-strong);
+      z-index: 3;
+    }
+    .card:hover .go {
+      background: var(--text-strong);
+      color: var(--hero-bg);
+      transform: rotate(-45deg);
+    }
+    @media (max-width: 820px) {
+      .card, .card.pc-big { grid-column: span 12; flex-direction: column; }
+      .pc-big .pc-img { border-right: 0; border-bottom: 1px solid var(--line); min-height: 12.5rem; }
+    }
+
+    /* ===================== FOCUS GRID ===================== */
+    .fg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .fbox {
+      padding: 1.65rem;
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      background: var(--card-bg);
+      transition: border-color 0.3s, transform 0.35s var(--ease);
+    }
+    .fbox:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+    .fbox-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+    .fbox h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); margin-bottom: 0.5rem; }
+    .fbox p { font-size: 0.92rem; color: var(--muted); line-height: 1.62; margin-bottom: 1rem; }
+    .fbox-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text); opacity: 0.8; }
+    @media (max-width: 720px) { .fg { grid-template-columns: 1fr; } }
+
+    /* ===================== GITHUB HEATMAP ===================== */
+    .ghh {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+    .ghh div { display: flex; flex-direction: column; }
+    .ghh b {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+    .ghh small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+    .hmw {
+      border: 1px solid var(--line);
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      background: var(--card-bg);
+      overflow-x: auto;
+    }
+    .hm {
+      display: grid;
+      grid-template-rows: repeat(7, 12px);
+      grid-auto-flow: column;
+      grid-auto-columns: 12px;
+      gap: 4px;
+      width: max-content;
+    }
+    .hm i {
+      display: block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform 0.18s var(--ease), background-color 0.2s, box-shadow 0.2s;
+    }
+    html[data-theme="light"] .hm i { background: rgba(10, 10, 14, 0.08); }
+    .hm i[data-l="1"] { background: rgba(255, 255, 255, 0.22); }
+    .hm i[data-l="2"] { background: rgba(255, 255, 255, 0.44); }
+    .hm i[data-l="3"] { background: rgba(255, 255, 255, 0.72); }
+    .hm i[data-l="4"] { background: #ffffff; }
+    html[data-theme="light"] .hm i[data-l="1"] { background: rgba(10, 10, 14, 0.24); }
+    html[data-theme="light"] .hm i[data-l="2"] { background: rgba(10, 10, 14, 0.48); }
+    html[data-theme="light"] .hm i[data-l="3"] { background: rgba(10, 10, 14, 0.76); }
+    html[data-theme="light"] .hm i[data-l="4"] { background: #08080a; }
+    .hm i.h0 { transform: scale(1.45); box-shadow: 0 0 12px var(--dot-color); z-index: 2; }
+    .hm i.h1 { transform: scale(1.22); }
+    .hm i.h2 { transform: scale(1.08); }
+    .gh-note { margin-top: 0.85rem; font-size: 0.82rem; color: var(--muted); }
+    .gh-note a { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
+    .tip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 200;
+      pointer-events: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--text-strong);
+      color: var(--hero-bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ===================== INTERACTIVE FLEEING SKILL CLOUD ===================== */
+    .cloud {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 2rem;
+      border: 1px solid var(--line);
+      border-radius: 1.3rem;
+      background: var(--card-bg);
+    }
+    .cloud-hint {
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .cloud button {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--hero-bg);
+      color: var(--text-strong);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transform: translate(var(--tx, 0px), var(--ty, 0px));
+      transition: transform 0.32s var(--ease), background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .cloud button:hover, .cloud button.pop {
+      background: var(--text-strong);
+      color: var(--hero-bg);
+      border-color: var(--text-strong);
+    }
+    .cloud .rp {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      margin: -9px 0 0 -9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-strong);
+      pointer-events: none;
+      animation: rpl 0.75s var(--ease) forwards;
+    }
+    @keyframes rpl {
+      from { transform: scale(1); opacity: 0.75; }
+      to { transform: scale(18); opacity: 0; }
+    }
+
+    /* ===================== PROCESS STEPS ===================== */
+    .proc {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .step {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: var(--card-bg);
+    }
+    .step b {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+    .step h3 { font-size: 1.08rem; font-weight: 800; color: var(--text-strong); margin-bottom: 0.45rem; }
+    .step p { font-size: 0.86rem; color: var(--muted); line-height: 1.58; }
+    @media (max-width: 860px) { .proc { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .proc { grid-template-columns: 1fr; } }
+
+    /* ===================== FOOTER ===================== */
+    .ft {
+      border-top: 1px solid var(--line);
+      padding: clamp(3rem, 8vh, 5rem) clamp(1.25rem, 4vw, 4rem) 2.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .ft-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .ft-big {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: var(--text-strong);
+      max-width: 14ch;
+    }
+    .ft-bot {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===================== MODALS & TOAST ===================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      padding: 1.65rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+    .modal-close {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      color: var(--text-strong);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .fm-in {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      color: var(--text-strong);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .fm-in:focus { border-color: var(--line-strong); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%, 16px);
+      z-index: 360;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      background: var(--text-strong);
+      color: var(--hero-bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s var(--ease);
+    }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .rv { opacity: 1; translate: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor Effects & Top Progress -->
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <div class="cur" id="curRing" aria-hidden="true"><span id="curLbl"></span></div>
+  <div class="cur-d" id="curDot" aria-hidden="true"></div>
+  <div class="progress" id="progressBar" aria-hidden="true"></div>
+
+  <!-- Column-Curtain Intro Loader -->
+  <div class="pt" id="loaderCurtain" aria-hidden="true">
+    <div class="pt-cols" id="ptCols">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="pt-ld" id="ptLd">
+      <div class="pt-name">ASWADH<span style="opacity:.4">.</span></div>
+      <div class="pt-sub">Student Developer &middot; Android &amp; AI</div>
+    </div>
+    <div class="pt-meta">
+      <span>PORTFOLIO V3</span>
+      <b><span id="ptPct">0</span><small style="font-size:.28em;opacity:.6">%</small></b>
+    </div>
+    <div class="pt-bar"><i id="ptBar"></i></div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav class="nav" id="navbar" aria-label="Main navigation">
+      <a href="#hero" class="brand">
+        <span>ASWADH</span><span class="brand-dot">.</span>
+      </a>
+
+      <div class="links">
+        <a href="#hero" class="nav-a on">Home</a>
+        <a href="#projects" class="nav-a">Projects</a>
+        <a href="#focus" class="nav-a">Focus</a>
+        <a href="#github" class="nav-a">Activity</a>
+        <a href="#stack" class="nav-a">Stack</a>
+      </div>
+
+      <div class="nav-r">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or monochrome light theme" title="Toggle theme">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="nav-cta desktop-only" id="openContactNav" type="button">Contact</button>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <i></i><i></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mmenu" id="mobileMenu">
+      <a href="#hero" style="--i:0" class="m-link">Home</a>
+      <a href="#projects" style="--i:1" class="m-link">Projects</a>
+      <a href="#focus" style="--i:2" class="m-link">Focus</a>
+      <a href="#github" style="--i:3" class="m-link">Activity</a>
+      <a href="#stack" style="--i:4" class="m-link">Stack</a>
+      <a href="#contact-cta" style="--i:5" class="m-link" id="mobileContactLink">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 3-COLUMN SYMMETRIC HERO ==================== -->
+    <section class="hero" id="hero">
+      <!-- Left Side -->
+      <div class="side left">
+        <div class="eyebrow">
+          <i></i>
+          Available for projects &amp; open source
+        </div>
+
+        <h1 class="title" data-split="lines">
+          <span class="line">Hi, I&rsquo;m</span>
+          <span class="line">Aswadh.</span>
+        </h1>
+
+        <p class="lead">
+          Aswadh Krishna &mdash; Student Developer crafting fast, native Android experiences &amp; AI tools.
+        </p>
+
+        <p class="hero-rot">
+          <span>I build</span>
+          <b id="rotWord">Android Apps.</b>
+          <span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <div class="hero-stats" aria-label="Quick facts">
+          <div>
+            <b>4</b>
+            <small>Shipped Repos</small>
+          </div>
+          <div>
+            <b id="heroCommitCount">668+</b>
+            <small>Yearly Commits</small>
+          </div>
+          <div>
+            <b id="istClock">--:--:--</b>
+            <small>Kerala &middot; IST</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Interactive Hex Dot-Matrix Portrait -->
+      <div class="dot-portrait-wrap">
+        <div class="dot-portrait-dock" id="portraitDock">
+          <div
+            class="dot-portrait"
+            id="portraitRoot"
+            role="img"
+            aria-label="Interactive halftone dot-matrix portrait of Aswadh Krishna. Touch and drag to move dots smoothly."
+          >
+            <canvas id="dotCanvas"></canvas>
+          </div>
+        </div>
+        <div class="portrait-hud" id="portraitHud">
+          <span id="hudStatus">TOUCH &amp; DRAG DOTS</span>
+          <span>&middot;</span>
+          <button type="button" id="replayBtn" aria-label="Play snap and reassemble animation">Snap</button>
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="side right">
+        <h2 class="title outline" data-split="lines">
+          <span class="line">From idea</span>
+          <span class="line">to real.</span>
+        </h2>
+
+        <p class="lead">
+          Jetpack Compose, AGSL shaders, Telecom UI, and MCP AI pipelines &mdash; engineered end-to-end.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Android</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">AI &amp; MCP</span>
+          <span class="tag">AGSL</span>
+        </div>
+
+        <div class="cta-row-hero">
+          <a class="cta" href="#projects">
+            See the work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <button type="button" class="cta-ghost" id="openContactHero">Contact me</button>
+        </div>
+
+        <div class="hero-social-bar" aria-label="Social links">
+          <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer" class="hsb-btn" aria-label="GitHub" title="GitHub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+          <button type="button" class="hsb-btn" id="openContactQuick" aria-label="Email" title="Email">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span></span>
+        Scroll
+      </div>
+    </section>
+
+    <!-- ==================== SCROLL-REACTIVE MARQUEE ==================== -->
+    <div class="strip" aria-label="Tech stack ticker">
+      <div class="mq" id="marqueeTrack">
+        <span>Kotlin</span><span>Jetpack Compose</span><span>Java</span><span>AGSL Shaders</span>
+        <span>Android Telecom</span><span>Python</span><span>MCP Servers</span><span>NewPipe / Piped</span>
+        <span>GitHub Actions</span><span>HTML5 Canvas</span>
+        <!-- Duplicate for seamless loop -->
+        <span>Kotlin</span><span>Jetpack Compose</span><span>Java</span><span>AGSL Shaders</span>
+        <span>Android Telecom</span><span>Python</span><span>MCP Servers</span><span>NewPipe / Piped</span>
+        <span>GitHub Actions</span><span>HTML5 Canvas</span>
+      </div>
+    </div>
+
+    <!-- ==================== 01 / SELECTED PROJECTS ==================== -->
+    <section class="sec" id="projects">
+      <div class="kick rv">01 / Selected Work</div>
+      <h2 class="sec-title rv">Things I&rsquo;ve built &amp; shipped.</h2>
+
+      <div class="pg">
+        <!-- Flagship Wide Card -->
+        <button type="button" class="card pc-big rv" data-project="ozone" data-cur="VIEW">
+          <div class="pc-img">
+            <span class="pc-n">01 / FLAGSHIP</span>
+            <div class="pc-art">
+              <div class="mono" style="font-size:.7rem;letter-spacing:.14em;opacity:.6;display:flex;justify-content:space-between;">
+                <span>OZONE PLAYER</span><span>ANDROID &middot; COMPOSE</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:1rem;margin:1rem 0;">
+                <div style="width:52px;height:52px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;">OZ</div>
+                <div>
+                  <div style="font-weight:800;font-size:1.1rem;">Dual Play &amp; AGSL Shaders</div>
+                  <div class="mono" style="font-size:.72rem;opacity:.65;">PlayerLayout &middot; DoubleTapSeekOverlay</div>
+                </div>
+              </div>
+              <div style="height:4px;border-radius:99px;background:var(--line);overflow:hidden;">
+                <div style="width:68%;height:100%;background:var(--text-strong);"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pc-b">
+            <h3>Ozone Player</h3>
+            <p>Native Kotlin &amp; Jetpack Compose open-source Android music player featuring AGSL shaders, Dual Play split view, artwork drag skip, and double-tap ripple seek.</p>
+            <div class="chips">
+              <span class="chip">Kotlin</span>
+              <span class="chip">Compose</span>
+              <span class="chip">AGSL</span>
+              <span class="chip">Open Source</span>
+            </div>
+            <span class="go" aria-hidden="true">&rarr;</span>
+          </div>
+        </button>
+
+        <!-- Card 02 -->
+        <button type="button" class="card rv" data-project="telvique" data-cur="VIEW">
+          <div class="pc-img">
+            <span class="pc-n">02</span>
+            <div class="pc-art">
+              <div class="mono" style="font-size:.7rem;letter-spacing:.14em;opacity:.6;display:flex;justify-content:space-between;">
+                <span>TELVIQUE</span><span>TELECOM API</span>
+              </div>
+              <div style="font-weight:800;font-size:1.25rem;letter-spacing:-.02em;">Minimalist Dialer &amp; In-Call UI</div>
+              <div class="mono" style="font-size:.72rem;opacity:.65;">DUAL-SIM &middot; HIGH CONTRAST</div>
+            </div>
+          </div>
+          <div class="pc-b">
+            <h3>Telvique</h3>
+            <p>Custom Kotlin default Android dialer and in-call interface built around high-contrast dark aesthetics and clean dual-SIM call controls.</p>
+            <div class="chips">
+              <span class="chip">Kotlin</span>
+              <span class="chip">Telecom API</span>
+              <span class="chip">Dual-SIM</span>
+            </div>
+            <span class="go" aria-hidden="true">&rarr;</span>
+          </div>
+        </button>
+
+        <!-- Card 03 -->
+        <button type="button" class="card rv" data-project="yougram" data-cur="VIEW">
+          <div class="pc-img">
+            <span class="pc-n">03</span>
+            <div class="pc-art">
+              <div class="mono" style="font-size:.7rem;letter-spacing:.14em;opacity:.6;display:flex;justify-content:space-between;">
+                <span>YOUGRAM</span><span>OLED CLIENT</span>
+              </div>
+              <div style="font-weight:800;font-size:1.25rem;letter-spacing:-.02em;">Privacy-First Video Client</div>
+              <div class="mono" style="font-size:.72rem;opacity:.65;">PIPED &middot; SPONSORBLOCK &middot; RYD</div>
+            </div>
+          </div>
+          <div class="pc-b">
+            <h3>Yougram</h3>
+            <p>Kotlin YouTube client on LibreTube foundations with Piped/NewPipeExtractor, SponsorBlock, Return YouTube Dislike, and OLED pitch-black UI.</p>
+            <div class="chips">
+              <span class="chip">Kotlin</span>
+              <span class="chip">NewPipe</span>
+              <span class="chip">OLED Black</span>
+            </div>
+            <span class="go" aria-hidden="true">&rarr;</span>
+          </div>
+        </button>
+
+        <!-- Card 04 -->
+        <button type="button" class="card rv" data-project="ozoneradar" data-cur="VIEW">
+          <div class="pc-img">
+            <span class="pc-n">04</span>
+            <div class="pc-art">
+              <div class="mono" style="font-size:.7rem;letter-spacing:.14em;opacity:.6;display:flex;justify-content:space-between;">
+                <span>OZONE RADAR</span><span>AI &amp; MCP</span>
+              </div>
+              <div style="font-weight:800;font-size:1.25rem;letter-spacing:-.02em;">Autonomous Repo Intelligence</div>
+              <div class="mono" style="font-size:.72rem;opacity:.65;">SCANNER &middot; PARITY &middot; MCP</div>
+            </div>
+          </div>
+          <div class="pc-b">
+            <h3>Ozone Radar</h3>
+            <p>Repository feature scanner, baseline comparison engine, and autonomous AI research bridge powered by Model Context Protocol tooling.</p>
+            <div class="chips">
+              <span class="chip">MCP</span>
+              <span class="chip">AI Agents</span>
+              <span class="chip">Automation</span>
+            </div>
+            <span class="go" aria-hidden="true">&rarr;</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / FOCUS AREAS ==================== -->
+    <section class="sec" id="focus">
+      <div class="kick rv">02 / Focus Areas</div>
+      <h2 class="sec-title rv">Curious by nature. Built hands-on.</h2>
+
+      <div class="fg">
+        <div class="fbox rv">
+          <span class="fbox-num">01 / MOBILE</span>
+          <h3>Android Development</h3>
+          <p>Native Jetpack Compose architectures, custom gesture overlays, Telecom services, and buttery 60fps UI pipelines.</p>
+          <span class="fbox-meta">Kotlin &middot; Java &middot; Jetpack Compose &middot; AGSL</span>
+        </div>
+        <div class="fbox rv">
+          <span class="fbox-num">02 / INTELLIGENCE</span>
+          <h3>AI &amp; MCP Workflows</h3>
+          <p>Building practical Model Context Protocol bridges, multi-provider AI routers, and automated repository analysis tools.</p>
+          <span class="fbox-meta">Python &middot; MCP &middot; LLMs &middot; APIs</span>
+        </div>
+        <div class="fbox rv">
+          <span class="fbox-num">03 / OPEN SOURCE</span>
+          <h3>Public Repositories</h3>
+          <p>Shipping transparent Android builds verified via GitHub Actions CI, clean docs, and modular open-source forks.</p>
+          <span class="fbox-meta">Git &middot; GitHub Actions &middot; Collaboration</span>
+        </div>
+        <div class="fbox rv">
+          <span class="fbox-num">04 / CRAFT</span>
+          <h3>Product &amp; Motion UI</h3>
+          <p>High-contrast monochrome palettes, spring-physics canvases, and tactile interactions tailored for mobile &amp; desktop.</p>
+          <span class="fbox-meta">Canvas 2D &middot; Motion &middot; Accessibility</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / LIVE GITHUB ACTIVITY HEATMAP ==================== -->
+    <section class="sec" id="github">
+      <div class="kick rv">03 / Activity</div>
+      <h2 class="sec-title rv">Shipping code, every week.</h2>
+
+      <div class="ghh rv">
+        <div>
+          <b id="ghTotal">668</b>
+          <small>Contributions in the last year</small>
+        </div>
+        <div>
+          <b id="ghStreak">--</b>
+          <small>Longest daily streak</small>
+        </div>
+      </div>
+
+      <div class="hmw rv">
+        <div class="hm" id="heatmapGrid" aria-label="GitHub contribution heatmap"></div>
+      </div>
+      <p class="gh-note" id="ghNote">
+        Loading live contributions from <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer">github.com/aswadhkrishna</a>&hellip;
+      </p>
+    </section>
+
+    <!-- ==================== 04 / INTERACTIVE SKILL CLOUD ==================== -->
+    <section class="sec" id="stack">
+      <div class="kick rv">04 / Stack</div>
+      <h2 class="sec-title rv">Tools I build with.</h2>
+
+      <div class="cloud rv" id="skillCloud">
+        <p class="cloud-hint">Hover or tap a skill &mdash; pills dodge &amp; ripple</p>
+        <button type="button">Kotlin</button>
+        <button type="button">Jetpack Compose</button>
+        <button type="button">Java</button>
+        <button type="button">AGSL Shaders</button>
+        <button type="button">Android SDK</button>
+        <button type="button">Python</button>
+        <button type="button">JavaScript</button>
+        <button type="button">MCP Servers</button>
+        <button type="button">LLMs &amp; AI</button>
+        <button type="button">Git</button>
+        <button type="button">GitHub Actions</button>
+        <button type="button">HTML5 Canvas</button>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / PROCESS ==================== -->
+    <section class="sec" id="process">
+      <div class="kick rv">05 / How I Work</div>
+      <h2 class="sec-title rv">From raw idea to shipped build.</h2>
+
+      <div class="proc">
+        <div class="step rv">
+          <b>01 / EXPLORE</b>
+          <h3>Prototype Fast</h3>
+          <p>Validate core interaction, gesture feel, and technical feasibility with minimal boilerplate.</p>
+        </div>
+        <div class="step rv">
+          <b>02 / ARCHITECT</b>
+          <h3>Clean Modules</h3>
+          <p>Structure predictable state flows, clean Kotlin/Python layers, and zero wasted re-renders.</p>
+        </div>
+        <div class="step rv">
+          <b>03 / POLISH</b>
+          <h3>Motion &amp; Feel</h3>
+          <p>Refine contrast, spring curves, and edge cases until every tap feels crisp and intentional.</p>
+        </div>
+        <div class="step rv">
+          <b>04 / SHIP</b>
+          <h3>CI &amp; Release</h3>
+          <p>Automate verification via GitHub Actions and publish open-source releases cleanly.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="ft" id="contact-cta">
+    <div class="ft-top">
+      <h2 class="ft-big rv">Let&rsquo;s build something remarkable.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;">
+        <button type="button" class="cta" id="openContactFooter">Get in touch &rarr;</button>
+        <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer" class="cta-ghost">GitHub &#8599;</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--line);">
+      <span class="mono" style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);">
+        Co-Created With AI
+      </span>
+      <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+        <span class="chip">Aswadh Krishna</span>
+        <span class="chip">Antigravity</span>
+        <span class="chip">Claude</span>
+        <span class="chip">ChatGPT</span>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>&copy; 2026 ASWADH KRISHNA &middot; ANTIGRAVITY &middot; CLAUDE &amp; CHATGPT</span>
+      <span>KERALA, IN &middot; OPEN SOURCE</span>
+    </div>
+  </footer>
+
+  <!-- Hover tooltip for GitHub Heatmap -->
+  <div class="tip" id="hmTip" style="display:none;"></div>
+
+  <!-- ==================== PROJECT MODAL ==================== -->
+  <div class="modal-bg" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <p class="mono" id="mType" style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;"></p>
+          <h3 id="mTitle" style="font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--text-strong);"></h3>
+        </div>
+        <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="mDesc" style="font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:1.15rem;"></p>
+      <div id="mTags" style="display:flex;flex-wrap:wrap;gap:.45rem;padding-top:1rem;border-top:1px solid var(--line);margin-bottom:1.25rem;"></div>
+      <a id="mRepo" href="#" target="_blank" rel="noopener noreferrer" class="cta" style="width:100%;justify-content:center;">
+        View Repository &#8599;
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT MODAL ==================== -->
+  <div class="modal-bg" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <p class="mono" style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;">GET IN TOUCH</p>
+          <h3 id="cTitle" style="font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--text-strong);">Contact Aswadh</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeContactModal" aria-label="Close contact modal">&times;</button>
+      </div>
+
+      <div style="display:grid;gap:.65rem;margin-bottom:1.25rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .95rem;border:1px solid var(--line);border-radius:.85rem;background:var(--card-bg);">
+          <div style="min-width:0;">
+            <div class="mono" style="font-size:.66rem;letter-spacing:.14em;color:var(--muted);">EMAIL</div>
+            <div id="emailVal" style="font-size:.86rem;overflow:hidden;text-overflow:ellipsis;">aswadhkrishna@example.com</div>
+          </div>
+          <button type="button" class="cta-ghost copy-btn" data-copy="aswadhkrishna@example.com" style="min-height:2.1rem;padding:0 .85rem;font-size:.75rem;">Copy</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .95rem;border:1px solid var(--line);border-radius:.85rem;background:var(--card-bg);">
+          <div style="min-width:0;">
+            <div class="mono" style="font-size:.66rem;letter-spacing:.14em;color:var(--muted);">GITHUB</div>
+            <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer" style="font-size:.86rem;text-decoration:none;">github.com/aswadhkrishna</a>
+          </div>
+          <button type="button" class="cta-ghost copy-btn" data-copy="https://github.com/aswadhkrishna" style="min-height:2.1rem;padding:0 .85rem;font-size:.75rem;">Copy</button>
+        </div>
+      </div>
+
+      <form id="contactForm" novalidate style="display:grid;gap:.75rem;">
+        <input id="fName" class="fm-in" type="text" required placeholder="Your Name" />
+        <input id="fEmail" class="fm-in" type="email" required placeholder="Your Email" />
+        <textarea id="fMsg" class="fm-in" rows="3" required placeholder="Write a quick message..." style="resize:none;"></textarea>
+        <p id="fErr" class="mono" style="display:none;font-size:.75rem;color:var(--text-strong);"></p>
+        <button type="submit" class="cta" style="width:100%;justify-content:center;">Send Message &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    // Hex-staggered portrait matrix [x, y, size 1..9] sampled from portrait.png
+    const PORTRAIT_HEX = { w: 120, h: 173, d: [[50.5,13,1],[63.5,13,1],[49.0,14,1],[50.0,14,1],[62.0,14,1],[63.0,14,2],[64.0,14,1],[65.0,14,1],[66.0,14,1],[49.5,15,1],[50.5,15,2],[51.5,15,2],[52.5,15,2],[55.5,15,1],[56.5,15,2],[61.5,15,1],[62.5,15,1],[64.5,15,1],[65.5,15,1],[66.5,15,1],[67.5,15,2],[68.5,15,2],[40.0,16,1],[48.0,16,1],[49.0,16,2],[50.0,16,1],[51.0,16,1],[52.0,16,1],[53.0,16,3],[54.0,16,1],[55.0,16,2],[56.0,16,1],[57.0,16,1],[58.0,16,1],[61.0,16,1],[62.0,16,2],[63.0,16,1],[64.0,16,1],[65.0,16,1],[66.0,16,1],[67.0,16,2],[68.0,16,5],[69.0,16,2],[40.5,17,1],[45.5,17,1],[46.5,17,2],[47.5,17,4],[48.5,17,5],[49.5,17,6],[50.5,17,3],[51.5,17,2],[52.5,17,2],[53.5,17,1],[54.5,17,1],[55.5,17,4],[56.5,17,2],[59.5,17,1],[60.5,17,1],[61.5,17,4],[62.5,17,5],[63.5,17,2],[64.5,17,2],[66.5,17,1],[67.5,17,1],[68.5,17,4],[69.5,17,3],[71.5,17,1],[41.0,18,1],[43.0,18,2],[44.0,18,2],[45.0,18,4],[46.0,18,6],[47.0,18,5],[48.0,18,4],[49.0,18,3],[50.0,18,2],[51.0,18,2],[52.0,18,2],[53.0,18,2],[54.0,18,2],[55.0,18,4],[56.0,18,4],[57.0,18,3],[58.0,18,2],[59.0,18,1],[61.0,18,3],[62.0,18,5],[63.0,18,5],[64.0,18,2],[65.0,18,1],[66.0,18,1],[67.0,18,1],[68.0,18,3],[69.0,18,2],[71.0,18,1],[72.0,18,1],[73.0,18,2],[74.0,18,1],[37.5,19,1],[38.5,19,2],[39.5,19,2],[40.5,19,3],[41.5,19,2],[42.5,19,2],[43.5,19,2],[44.5,19,3],[45.5,19,4],[46.5,19,3],[47.5,19,3],[48.5,19,2],[49.5,19,2],[50.5,19,2],[51.5,19,4],[52.5,19,2],[53.5,19,3],[54.5,19,3],[55.5,19,3],[56.5,19,5],[57.5,19,4],[58.5,19,2],[59.5,19,1],[60.5,19,3],[61.5,19,1],[62.5,19,4],[63.5,19,4],[64.5,19,2],[65.5,19,2],[66.5,19,1],[67.5,19,2],[68.5,19,4],[69.5,19,4],[70.5,19,3],[71.5,19,3],[72.5,19,2],[73.5,19,1],[74.5,19,1],[75.5,19,1],[37.0,20,2],[38.0,20,4],[39.0,20,4],[40.0,20,3],[41.0,20,2],[42.0,20,4],[43.0,20,5],[44.0,20,2],[45.0,20,1],[46.0,20,2],[47.0,20,3],[48.0,20,3],[49.0,20,2],[50.0,20,2],[51.0,20,2],[52.0,20,3],[53.0,20,3],[54.0,20,1],[55.0,20,4],[56.0,20,5],[57.0,20,3],[58.0,20,1],[59.0,20,1],[60.0,20,1],[61.0,20,2],[62.0,20,1],[63.0,20,3],[64.0,20,4],[65.0,20,3],[66.0,20,2],[67.0,20,3],[68.0,20,4],[69.0,20,3],[70.0,20,2],[71.0,20,1],[72.0,20,1],[75.0,20,1],[76.0,20,1],[79.0,20,1],[37.5,21,5],[38.5,21,3],[39.5,21,1],[40.5,21,2],[42.5,21,4],[43.5,21,5],[44.5,21,2],[45.5,21,4],[46.5,21,3],[47.5,21,2],[48.5,21,2],[50.5,21,1],[51.5,21,1],[52.5,21,1],[53.5,21,1],[55.5,21,3],[56.5,21,5],[57.5,21,4],[58.5,21,4],[59.5,21,4],[60.5,21,2],[61.5,21,1],[62.5,21,1],[63.5,21,3],[64.5,21,3],[65.5,21,3],[66.5,21,5],[67.5,21,5],[68.5,21,4],[69.5,21,1],[71.5,21,1],[72.5,21,2],[73.5,21,1],[74.5,21,1],[75.5,21,2],[76.5,21,1],[79.5,21,1],[33.0,22,1],[34.0,22,1],[36.0,22,2],[37.0,22,5],[38.0,22,3],[39.0,22,1],[42.0,22,3],[43.0,22,4],[44.0,22,3],[45.0,22,2],[46.0,22,1],[47.0,22,1],[55.0,22,1],[56.0,22,1],[57.0,22,3],[58.0,22,5],[59.0,22,4],[60.0,22,3],[61.0,22,3],[62.0,22,1],[63.0,22,1],[64.0,22,2],[65.0,22,3],[66.0,22,4],[67.0,22,3],[68.0,22,1],[69.0,22,2],[70.0,22,1],[71.0,22,1],[72.0,22,1],[73.0,22,1],[74.0,22,1],[75.0,22,2],[76.0,22,3],[77.0,22,3],[78.0,22,4],[79.0,22,2],[80.0,22,2],[81.0,22,1],[33.5,23,5],[34.5,23,4],[35.5,23,1],[36.5,23,3],[37.5,23,1],[38.5,23,1],[39.5,23,1],[41.5,23,3],[42.5,23,2],[43.5,23,1],[44.5,23,1],[45.5,23,1],[46.5,23,1],[47.5,23,1],[53.5,23,1],[54.5,23,1],[56.5,23,1],[57.5,23,1],[58.5,23,2],[59.5,23,2],[60.5,23,1],[61.5,23,3],[62.5,23,3],[63.5,23,1],[64.5,23,1],[66.5,23,1],[67.5,23,1],[68.5,23,1],[69.5,23,1],[70.5,23,1],[72.5,23,1],[73.5,23,1],[74.5,23,1],[75.5,23,1],[76.5,23,3],[77.5,23,5],[78.5,23,4],[79.5,23,2],[80.5,23,2],[81.5,23,2],[82.5,23,2],[83.5,23,1],[32.0,24,2],[33.0,24,8],[34.0,24,4],[35.0,24,5],[36.0,24,3],[41.0,24,4],[42.0,24,1],[43.0,24,2],[44.0,24,2],[45.0,24,2],[46.0,24,1],[49.0,24,1],[50.0,24,1],[51.0,24,1],[53.0,24,1],[57.0,24,1],[58.0,24,1],[59.0,24,1],[60.0,24,1],[62.0,24,2],[63.0,24,2],[64.0,24,1],[65.0,24,1],[68.0,24,2],[69.0,24,1],[72.0,24,1],[73.0,24,1],[74.0,24,1],[75.0,24,2],[76.0,24,3],[77.0,24,1],[81.0,24,1],[82.0,24,1],[83.0,24,1],[84.0,24,1],[30.5,25,1],[31.5,25,1],[32.5,25,4],[33.5,25,8],[34.5,25,7],[35.5,25,4],[36.5,25,1],[40.5,25,1],[41.5,25,2],[42.5,25,1],[43.5,25,2],[44.5,25,1],[45.5,25,1],[48.5,25,1],[49.5,25,2],[50.5,25,5],[51.5,25,1],[52.5,25,1],[56.5,25,3],[57.5,25,3],[58.5,25,2],[59.5,25,1],[63.5,25,1],[64.5,25,1],[66.5,25,1],[67.5,25,1],[68.5,25,1],[69.5,25,1],[84.5,25,1],[31.0,26,1],[32.0,26,4],[33.0,26,8],[34.0,26,5],[35.0,26,5],[40.0,26,2],[41.0,26,2],[42.0,26,1],[48.0,26,3],[49.0,26,6],[50.0,26,4],[51.0,26,1],[52.0,26,1],[55.0,26,1],[56.0,26,4],[57.0,26,3],[64.0,26,1],[70.0,26,1],[71.0,26,1],[77.0,26,1],[78.0,26,1],[79.0,26,1],[82.0,26,1],[30.5,27,3],[31.5,27,4],[32.5,27,1],[33.5,27,6],[34.5,27,7],[35.5,27,7],[36.5,27,2],[37.5,27,2],[38.5,27,2],[39.5,27,1],[40.5,27,3],[47.5,27,2],[48.5,27,5],[49.5,27,4],[50.5,27,2],[54.5,27,2],[55.5,27,3],[56.5,27,1],[61.5,27,1],[64.5,27,1],[70.5,27,1],[71.5,27,1],[74.5,27,1],[76.5,27,1],[77.5,27,1],[78.5,27,1],[79.5,27,2],[80.5,27,3],[81.5,27,1],[82.5,27,2],[83.5,27,1],[85.5,27,1],[30.0,28,4],[32.0,28,1],[33.0,28,7],[34.0,28,9],[35.0,28,7],[36.0,28,4],[37.0,28,3],[38.0,28,2],[40.0,28,1],[45.0,28,1],[46.0,28,2],[47.0,28,4],[48.0,28,1],[49.0,28,2],[50.0,28,1],[53.0,28,1],[54.0,28,4],[55.0,28,3],[56.0,28,1],[57.0,28,1],[69.0,28,1],[70.0,28,1],[77.0,28,1],[78.0,28,1],[79.0,28,1],[80.0,28,1],[81.0,28,2],[82.0,28,3],[83.0,28,3],[84.0,28,1],[85.0,28,1],[29.5,29,3],[30.5,29,4],[31.5,29,2],[32.5,29,1],[33.5,29,6],[34.5,29,9],[35.5,29,6],[36.5,29,4],[37.5,29,2],[41.5,29,1],[45.5,29,1],[46.5,29,2],[47.5,29,1],[49.5,29,4],[50.5,29,2],[54.5,29,3],[55.5,29,2],[56.5,29,1],[59.5,29,1],[68.5,29,1],[69.5,29,1],[82.5,29,1],[83.5,29,2],[84.5,29,2],[86.5,29,1],[29.0,30,5],[30.0,30,6],[31.0,30,2],[33.0,30,1],[34.0,30,9],[35.0,30,6],[36.0,30,2],[37.0,30,1],[43.0,30,1],[49.0,30,2],[50.0,30,2],[54.0,30,1],[55.0,30,1],[59.0,30,1],[69.0,30,1],[83.0,30,1],[84.0,30,3],[86.0,30,3],[87.0,30,1],[29.5,31,4],[30.5,31,3],[32.5,31,1],[33.5,31,3],[34.5,31,8],[35.5,31,6],[36.5,31,1],[50.5,31,3],[57.5,31,1],[73.5,31,1],[74.5,31,2],[77.5,31,1],[82.5,31,1],[84.5,31,2],[85.5,31,1],[86.5,31,1],[87.5,31,1],[29.0,32,1],[30.0,32,1],[31.0,32,2],[32.0,32,6],[33.0,32,4],[34.0,32,5],[35.0,32,5],[36.0,32,2],[50.0,32,2],[51.0,32,2],[72.0,32,1],[73.0,32,1],[75.0,32,1],[76.0,32,2],[77.0,32,1],[82.0,32,1],[85.0,32,1],[87.0,32,1],[88.0,32,1],[29.5,33,1],[30.5,33,5],[31.5,33,5],[32.5,33,6],[33.5,33,3],[34.5,33,3],[35.5,33,2],[36.5,33,1],[37.5,33,1],[69.5,33,1],[70.5,33,1],[72.5,33,1],[75.5,33,1],[77.5,33,1],[78.5,33,2],[81.5,33,1],[82.5,33,2],[83.5,33,1],[84.5,33,1],[85.5,33,1],[88.5,33,1],[30.0,34,5],[31.0,34,5],[32.0,34,3],[33.0,34,1],[34.0,34,1],[35.0,34,1],[45.0,34,1],[50.0,34,1],[51.0,34,1],[75.0,34,1],[77.0,34,2],[78.0,34,3],[79.0,34,1],[80.0,34,1],[82.0,34,1],[83.0,34,1],[84.0,34,1],[85.0,34,3],[86.0,34,1],[88.0,34,1],[89.0,34,1],[30.5,35,3],[31.5,35,2],[32.5,35,2],[33.5,35,3],[34.5,35,2],[45.5,35,3],[51.5,35,1],[74.5,35,1],[75.5,35,2],[76.5,35,2],[77.5,35,1],[78.5,35,2],[79.5,35,1],[81.5,35,1],[84.5,35,1],[85.5,35,3],[86.5,35,2],[87.5,35,1],[88.5,35,1],[89.5,35,3],[29.0,36,2],[30.0,36,5],[31.0,36,4],[32.0,36,2],[33.0,36,3],[34.0,36,2],[35.0,36,1],[36.0,36,1],[37.0,36,1],[52.0,36,1],[64.0,36,1],[65.0,36,1],[74.0,36,1],[75.0,36,1],[76.0,36,3],[77.0,36,3],[84.0,36,1],[86.0,36,1],[87.0,36,3],[88.0,36,3],[89.0,36,2],[29.5,37,6],[30.5,37,4],[31.5,37,6],[32.5,37,1],[33.5,37,1],[36.5,37,1],[37.5,37,1],[38.5,37,1],[52.5,37,1],[63.5,37,1],[64.5,37,1],[65.5,37,1],[73.5,37,2],[74.5,37,3],[75.5,37,3],[76.5,37,2],[77.5,37,1],[78.5,37,1],[81.5,37,1],[82.5,37,1],[87.5,37,1],[88.5,37,1],[29.0,38,4],[30.0,38,2],[31.0,38,4],[32.0,38,4],[33.0,38,2],[37.0,38,1],[38.0,38,2],[39.0,38,1],[40.0,38,1],[55.0,38,1],[57.0,38,1],[62.0,38,1],[63.0,38,1],[64.0,38,1],[65.0,38,1],[66.0,38,1],[73.0,38,1],[74.0,38,2],[75.0,38,2],[76.0,38,2],[80.0,38,1],[81.0,38,2],[82.0,38,2],[29.5,39,3],[30.5,39,1],[31.5,39,2],[32.5,39,6],[33.5,39,7],[34.5,39,4],[35.5,39,1],[38.5,39,2],[39.5,39,1],[52.5,39,1],[54.5,39,1],[55.5,39,2],[56.5,39,2],[59.5,39,1],[61.5,39,1],[62.5,39,1],[66.5,39,1],[76.5,39,3],[77.5,39,1],[30.0,40,1],[31.0,40,2],[32.0,40,6],[33.0,40,5],[34.0,40,6],[35.0,40,1],[36.0,40,1],[37.0,40,3],[38.0,40,2],[39.0,40,3],[40.0,40,2],[50.0,40,1],[51.0,40,1],[52.0,40,2],[53.0,40,4],[54.0,40,2],[55.0,40,3],[56.0,40,2],[57.0,40,2],[58.0,40,1],[63.0,40,1],[64.0,40,1],[66.0,40,2],[70.0,40,1],[82.0,40,1],[87.0,40,1],[31.5,41,2],[32.5,41,4],[33.5,41,8],[34.5,41,7],[35.5,41,3],[36.5,41,3],[37.5,41,5],[38.5,41,4],[39.5,41,3],[40.5,41,2],[41.5,41,1],[42.5,41,1],[50.5,41,1],[51.5,41,1],[52.5,41,3],[53.5,41,5],[54.5,41,5],[55.5,41,4],[56.5,41,2],[57.5,41,3],[58.5,41,2],[59.5,41,1],[65.5,41,1],[66.5,41,1],[67.5,41,1],[68.5,41,2],[69.5,41,1],[70.5,41,2],[76.5,41,1],[86.5,41,1],[87.5,41,1],[32.0,42,3],[33.0,42,8],[34.0,42,6],[35.0,42,6],[36.0,42,2],[37.0,42,1],[39.0,42,1],[40.0,42,1],[41.0,42,1],[42.0,42,1],[48.0,42,1],[49.0,42,1],[50.0,42,1],[51.0,42,4],[52.0,42,6],[53.0,42,7],[54.0,42,8],[55.0,42,5],[56.0,42,3],[57.0,42,3],[58.0,42,2],[59.0,42,2],[60.0,42,2],[61.0,42,2],[62.0,42,1],[64.0,42,1],[65.0,42,1],[66.0,42,2],[67.0,42,4],[68.0,42,3],[69.0,42,2],[70.0,42,3],[71.0,42,2],[72.0,42,1],[73.0,42,1],[86.0,42,1],[87.0,42,1],[88.0,42,1],[32.5,43,2],[33.5,43,5],[34.5,43,6],[35.5,43,3],[48.5,43,1],[49.5,43,2],[50.5,43,4],[51.5,43,6],[52.5,43,7],[53.5,43,7],[54.5,43,6],[55.5,43,5],[56.5,43,5],[57.5,43,4],[58.5,43,4],[59.5,43,5],[60.5,43,5],[61.5,43,4],[62.5,43,4],[63.5,43,2],[64.5,43,3],[65.5,43,4],[66.5,43,4],[67.5,43,5],[68.5,43,5],[69.5,43,3],[70.5,43,2],[71.5,43,2],[72.5,43,1],[73.5,43,1],[74.5,43,1],[87.5,43,1],[88.5,43,2],[89.5,43,1],[32.0,44,2],[33.0,44,6],[34.0,44,5],[35.0,44,2],[36.0,44,1],[47.0,44,2],[48.0,44,2],[49.0,44,4],[50.0,44,5],[51.0,44,6],[52.0,44,6],[53.0,44,7],[54.0,44,6],[55.0,44,5],[56.0,44,6],[57.0,44,7],[58.0,44,7],[59.0,44,6],[60.0,44,6],[61.0,44,6],[62.0,44,6],[63.0,44,6],[64.0,44,6],[65.0,44,6],[66.0,44,7],[67.0,44,6],[68.0,44,6],[69.0,44,5],[70.0,44,4],[71.0,44,3],[72.0,44,2],[73.0,44,1],[75.0,44,1],[86.0,44,1],[87.0,44,2],[89.0,44,1],[33.5,45,5],[34.5,45,4],[47.5,45,2],[48.5,45,4],[49.5,45,5],[50.5,45,6],[51.5,45,6],[52.5,45,7],[53.5,45,8],[54.5,45,7],[55.5,45,8],[56.5,45,8],[57.5,45,8],[58.5,45,8],[59.5,45,8],[60.5,45,7],[61.5,45,8],[62.5,45,8],[63.5,45,8],[64.5,45,8],[65.5,45,8],[66.5,45,7],[67.5,45,7],[68.5,45,6],[69.5,45,6],[70.5,45,5],[71.5,45,4],[72.5,45,3],[73.5,45,2],[74.5,45,2],[75.5,45,2],[76.5,45,1],[86.5,45,1],[87.5,45,2],[88.5,45,3],[89.5,45,3],[90.5,45,1],[33.0,46,4],[34.0,46,5],[35.0,46,4],[36.0,46,1],[38.0,46,1],[40.0,46,1],[46.0,46,1],[47.0,46,4],[48.0,46,5],[49.0,46,7],[50.0,46,8],[51.0,46,8],[52.0,46,8],[53.0,46,8],[54.0,46,8],[55.0,46,9],[56.0,46,9],[57.0,46,9],[58.0,46,8],[59.0,46,8],[60.0,46,8],[61.0,46,8],[62.0,46,8],[63.0,46,8],[64.0,46,8],[65.0,46,8],[66.0,46,8],[67.0,46,8],[68.0,46,8],[69.0,46,8],[70.0,46,7],[71.0,46,6],[72.0,46,5],[73.0,46,4],[74.0,46,3],[75.0,46,2],[76.0,46,1],[87.0,46,1],[88.0,46,2],[89.0,46,1],[90.0,46,2],[34.5,47,6],[35.5,47,7],[36.5,47,2],[37.5,47,4],[38.5,47,3],[39.5,47,2],[40.5,47,2],[46.5,47,4],[47.5,47,6],[48.5,47,7],[49.5,47,7],[50.5,47,7],[51.5,47,7],[52.5,47,7],[53.5,47,7],[54.5,47,8],[55.5,47,7],[56.5,47,7],[57.5,47,9],[58.5,47,8],[59.5,47,9],[60.5,47,8],[61.5,47,8],[62.5,47,8],[63.5,47,8],[64.5,47,9],[65.5,47,8],[66.5,47,8],[67.5,47,8],[68.5,47,8],[69.5,47,8],[70.5,47,8],[71.5,47,8],[72.5,47,7],[73.5,47,6],[74.5,47,5],[75.5,47,4],[76.5,47,2],[77.5,47,1],[83.5,47,1],[90.5,47,1],[33.0,48,2],[34.0,48,6],[35.0,48,2],[36.0,48,6],[37.0,48,7],[38.0,48,1],[39.0,48,1],[45.0,48,4],[46.0,48,7],[47.0,48,5],[48.0,48,3],[49.0,48,4],[50.0,48,4],[51.0,48,3],[52.0,48,2],[53.0,48,2],[54.0,48,2],[55.0,48,3],[56.0,48,5],[57.0,48,5],[58.0,48,6],[59.0,48,8],[60.0,48,8],[61.0,48,9],[62.0,48,8],[63.0,48,8],[64.0,48,9],[65.0,48,8],[66.0,48,8],[67.0,48,8],[68.0,48,7],[69.0,48,6],[70.0,48,8],[71.0,48,7],[72.0,48,8],[73.0,48,8],[74.0,48,7],[75.0,48,6],[76.0,48,5],[77.0,48,2],[34.5,49,3],[35.5,49,7],[36.5,49,7],[37.5,49,4],[38.5,49,1],[44.5,49,3],[45.5,49,6],[46.5,49,4],[48.5,49,1],[49.5,49,1],[50.5,49,1],[51.5,49,1],[52.5,49,1],[55.5,49,2],[56.5,49,1],[57.5,49,3],[58.5,49,4],[59.5,49,6],[60.5,49,8],[61.5,49,8],[62.5,49,9],[63.5,49,8],[64.5,49,8],[65.5,49,8],[66.5,49,7],[67.5,49,7],[68.5,49,5],[69.5,49,3],[70.5,49,5],[71.5,49,5],[72.5,49,3],[73.5,49,3],[74.5,49,4],[75.5,49,5],[76.5,49,5],[77.5,49,5],[78.5,49,1],[89.5,49,1],[34.0,50,3],[35.0,50,6],[36.0,50,7],[37.0,50,3],[43.0,50,3],[44.0,50,7],[45.0,50,5],[47.0,50,1],[48.0,50,3],[49.0,50,4],[50.0,50,6],[51.0,50,6],[52.0,50,5],[53.0,50,4],[54.0,50,4],[55.0,50,3],[56.0,50,2],[57.0,50,3],[58.0,50,5],[59.0,50,7],[60.0,50,8],[61.0,50,8],[62.0,50,8],[63.0,50,8],[64.0,50,8],[65.0,50,8],[66.0,50,6],[67.0,50,4],[68.0,50,3],[69.0,50,1],[70.0,50,2],[71.0,50,1],[72.0,50,1],[73.0,50,1],[76.0,50,1],[77.0,50,4],[78.0,50,3],[35.5,51,4],[36.5,51,8],[37.5,51,6],[40.5,51,1],[42.5,51,1],[43.5,51,7],[44.5,51,9],[45.5,51,5],[46.5,51,3],[47.5,51,6],[48.5,51,7],[49.5,51,7],[50.5,51,7],[51.5,51,7],[52.5,51,5],[53.5,51,4],[54.5,51,5],[55.5,51,6],[56.5,51,6],[57.5,51,6],[58.5,51,5],[59.5,51,6],[60.5,51,7],[61.5,51,8],[62.5,51,8],[63.5,51,8],[64.5,51,8],[65.5,51,7],[66.5,51,5],[67.5,51,4],[68.5,51,3],[69.5,51,2],[70.5,51,3],[71.5,51,5],[72.5,51,5],[73.5,51,5],[74.5,51,3],[75.5,51,3],[76.5,51,2],[78.5,51,3],[81.5,51,1],[35.0,52,3],[36.0,52,8],[37.0,52,4],[38.0,52,2],[39.0,52,1],[41.0,52,1],[42.0,52,8],[43.0,52,9],[44.0,52,9],[45.0,52,7],[46.0,52,6],[47.0,52,6],[48.0,52,6],[49.0,52,5],[50.0,52,5],[51.0,52,5],[52.0,52,4],[53.0,52,3],[55.0,52,1],[56.0,52,3],[57.0,52,3],[58.0,52,4],[59.0,52,6],[60.0,52,7],[61.0,52,8],[62.0,52,8],[63.0,52,8],[64.0,52,7],[65.0,52,6],[66.0,52,4],[67.0,52,4],[68.0,52,4],[69.0,52,3],[70.0,52,3],[71.0,52,3],[72.0,52,4],[73.0,52,5],[74.0,52,7],[75.0,52,7],[76.0,52,5],[77.0,52,3],[78.0,52,1],[79.0,52,1],[35.5,53,1],[36.5,53,6],[37.5,53,5],[38.5,53,2],[39.5,53,2],[41.5,53,3],[42.5,53,9],[43.5,53,9],[44.5,53,9],[45.5,53,7],[46.5,53,5],[47.5,53,3],[48.5,53,1],[49.5,53,1],[50.5,53,3],[51.5,53,6],[52.5,53,6],[53.5,53,6],[54.5,53,4],[58.5,53,2],[59.5,53,4],[60.5,53,7],[61.5,53,8],[62.5,53,8],[63.5,53,8],[64.5,53,6],[65.5,53,4],[66.5,53,3],[67.5,53,3],[68.5,53,1],[69.5,53,1],[70.5,53,3],[71.5,53,4],[72.5,53,4],[73.5,53,5],[74.5,53,7],[75.5,53,7],[76.5,53,8],[77.5,53,7],[78.5,53,5],[79.5,53,4],[36.0,54,5],[37.0,54,7],[39.0,54,3],[40.0,54,1],[41.0,54,5],[42.0,54,9],[43.0,54,9],[44.0,54,7],[45.0,54,5],[46.0,54,3],[47.0,54,1],[48.0,54,2],[49.0,54,2],[50.0,54,3],[51.0,54,4],[52.0,54,3],[53.0,54,3],[54.0,54,3],[55.0,54,2],[56.0,54,1],[58.0,54,1],[59.0,54,3],[60.0,54,6],[61.0,54,8],[62.0,54,8],[63.0,54,9],[64.0,54,6],[65.0,54,2],[66.0,54,1],[67.0,54,1],[68.0,54,1],[69.0,54,3],[70.0,54,6],[71.0,54,6],[72.0,54,5],[73.0,54,5],[74.0,54,3],[75.0,54,2],[76.0,54,5],[77.0,54,6],[78.0,54,6],[79.0,54,5],[80.0,54,3],[36.5,55,2],[37.5,55,5],[39.5,55,1],[40.5,55,1],[41.5,55,7],[42.5,55,9],[43.5,55,8],[44.5,55,7],[45.5,55,5],[46.5,55,2],[47.5,55,1],[49.5,55,1],[50.5,55,4],[51.5,55,7],[52.5,55,3],[56.5,55,2],[57.5,55,4],[58.5,55,3],[59.5,55,3],[60.5,55,6],[61.5,55,8],[62.5,55,9],[63.5,55,9],[64.5,55,7],[65.5,55,3],[66.5,55,2],[67.5,55,2],[68.5,55,5],[69.5,55,4],[70.5,55,4],[71.5,55,3],[72.5,55,4],[73.5,55,5],[74.5,55,5],[75.5,55,2],[76.5,55,1],[77.5,55,4],[78.5,55,4],[79.5,55,5],[80.5,55,5],[37.0,56,4],[38.0,56,1],[41.0,56,7],[42.0,56,9],[43.0,56,7],[44.0,56,6],[45.0,56,6],[46.0,56,3],[47.0,56,2],[48.0,56,1],[49.0,56,2],[50.0,56,7],[51.0,56,9],[52.0,56,6],[53.0,56,1],[54.0,56,1],[55.0,56,3],[56.0,56,1],[57.0,56,4],[58.0,56,4],[59.0,56,4],[60.0,56,6],[61.0,56,8],[62.0,56,9],[63.0,56,9],[64.0,56,7],[65.0,56,4],[66.0,56,5],[67.0,56,4],[68.0,56,2],[69.0,56,4],[70.0,56,5],[71.0,56,6],[75.0,56,1],[76.0,56,1],[77.0,56,1],[78.0,56,4],[79.0,56,6],[80.0,56,5],[36.5,57,6],[37.5,57,7],[38.5,57,1],[39.5,57,1],[40.5,57,2],[41.5,57,8],[42.5,57,9],[43.5,57,7],[44.5,57,6],[45.5,57,6],[46.5,57,6],[47.5,57,5],[48.5,57,4],[49.5,57,3],[50.5,57,3],[51.5,57,5],[52.5,57,5],[53.5,57,5],[54.5,57,4],[55.5,57,4],[56.5,57,6],[57.5,57,5],[58.5,57,5],[59.5,57,5],[60.5,57,7],[61.5,57,8],[62.5,57,8],[63.5,57,9],[64.5,57,7],[65.5,57,5],[66.5,57,5],[67.5,57,3],[68.5,57,3],[69.5,57,7],[70.5,57,9],[71.5,57,9],[72.5,57,2],[74.5,57,1],[77.5,57,1],[78.5,57,4],[79.5,57,6],[80.5,57,5],[35.0,58,3],[36.0,58,6],[37.0,58,5],[38.0,58,3],[40.0,58,3],[41.0,58,9],[42.0,58,8],[43.0,58,8],[44.0,58,7],[45.0,58,7],[46.0,58,7],[47.0,58,5],[48.0,58,5],[49.0,58,5],[50.0,58,6],[51.0,58,5],[52.0,58,4],[53.0,58,3],[54.0,58,4],[55.0,58,5],[56.0,58,4],[57.0,58,6],[58.0,58,6],[59.0,58,5],[60.0,58,7],[61.0,58,8],[62.0,58,8],[63.0,58,8],[64.0,58,8],[65.0,58,5],[66.0,58,5],[67.0,58,6],[68.0,58,6],[69.0,58,4],[70.0,58,4],[71.0,58,5],[72.0,58,5],[73.0,58,4],[74.0,58,2],[75.0,58,1],[76.0,58,3],[77.0,58,4],[78.0,58,5],[79.0,58,6],[80.0,58,5],[35.5,59,5],[36.5,59,3],[37.5,59,1],[38.5,59,4],[39.5,59,2],[40.5,59,5],[41.5,59,9],[42.5,59,9],[43.5,59,8],[44.5,59,7],[45.5,59,7],[46.5,59,7],[47.5,59,7],[48.5,59,7],[49.5,59,5],[50.5,59,6],[51.5,59,5],[52.5,59,6],[53.5,59,7],[54.5,59,7],[55.5,59,5],[56.5,59,7],[57.5,59,7],[58.5,59,7],[59.5,59,6],[60.5,59,7],[61.5,59,8],[62.5,59,9],[63.5,59,9],[64.5,59,8],[65.5,59,6],[66.5,59,7],[67.5,59,6],[68.5,59,6],[69.5,59,5],[70.5,59,5],[71.5,59,4],[72.5,59,3],[73.5,59,4],[74.5,59,3],[75.5,59,5],[76.5,59,6],[77.5,59,6],[78.5,59,6],[79.5,59,6],[80.5,59,6],[35.0,60,6],[36.0,60,5],[37.0,60,6],[38.0,60,4],[39.0,60,1],[40.0,60,5],[41.0,60,9],[42.0,60,9],[43.0,60,8],[44.0,60,7],[45.0,60,8],[46.0,60,8],[47.0,60,8],[48.0,60,8],[49.0,60,8],[50.0,60,9],[51.0,60,9],[52.0,60,8],[53.0,60,7],[54.0,60,6],[55.0,60,8],[56.0,60,8],[57.0,60,7],[58.0,60,5],[59.0,60,6],[60.0,60,8],[61.0,60,8],[62.0,60,9],[63.0,60,9],[64.0,60,7],[65.0,60,6],[66.0,60,7],[67.0,60,8],[68.0,60,7],[69.0,60,8],[70.0,60,7],[71.0,60,6],[72.0,60,6],[73.0,60,6],[74.0,60,6],[75.0,60,6],[76.0,60,6],[77.0,60,6],[78.0,60,8],[79.0,60,6],[80.0,60,6],[81.0,60,1],[83.0,60,3],[84.0,60,1],[35.5,61,4],[36.5,61,5],[37.5,61,6],[38.5,61,7],[39.5,61,1],[40.5,61,5],[41.5,61,9],[42.5,61,9],[43.5,61,8],[44.5,61,8],[45.5,61,7],[46.5,61,8],[47.5,61,8],[48.5,61,8],[49.5,61,8],[50.5,61,8],[51.5,61,8],[52.5,61,7],[53.5,61,7],[54.5,61,8],[55.5,61,8],[56.5,61,9],[57.5,61,6],[58.5,61,4],[59.5,61,7],[60.5,61,8],[61.5,61,9],[62.5,61,9],[63.5,61,9],[64.5,61,8],[65.5,61,6],[66.5,61,6],[67.5,61,8],[68.5,61,8],[69.5,61,8],[70.5,61,8],[71.5,61,9],[72.5,61,9],[73.5,61,8],[74.5,61,8],[75.5,61,8],[76.5,61,8],[77.5,61,8],[78.5,61,7],[79.5,61,7],[80.5,61,6],[81.5,61,1],[83.5,61,1],[84.5,61,1],[35.0,62,6],[36.0,62,7],[37.0,62,7],[38.0,62,8],[39.0,62,4],[40.0,62,6],[41.0,62,9],[42.0,62,9],[43.0,62,9],[44.0,62,8],[45.0,62,8],[46.0,62,8],[47.0,62,8],[48.0,62,8],[49.0,62,8],[50.0,62,8],[51.0,62,8],[52.0,62,8],[53.0,62,9],[54.0,62,9],[55.0,62,9],[56.0,62,7],[57.0,62,4],[58.0,62,6],[59.0,62,8],[60.0,62,8],[61.0,62,9],[62.0,62,9],[63.0,62,9],[64.0,62,8],[65.0,62,6],[66.0,62,5],[67.0,62,8],[68.0,62,9],[69.0,62,9],[70.0,62,8],[71.0,62,8],[72.0,62,8],[73.0,62,8],[74.0,62,8],[75.0,62,8],[76.0,62,8],[77.0,62,8],[78.0,62,7],[79.0,62,7],[80.0,62,5],[82.0,62,2],[83.0,62,3],[35.5,63,5],[36.5,63,7],[37.5,63,8],[38.5,63,6],[39.5,63,2],[40.5,63,6],[41.5,63,9],[42.5,63,9],[43.5,63,8],[44.5,63,7],[45.5,63,7],[46.5,63,8],[47.5,63,8],[48.5,63,8],[49.5,63,8],[50.5,63,9],[51.5,63,9],[52.5,63,9],[53.5,63,9],[54.5,63,9],[55.5,63,7],[56.5,63,4],[57.5,63,6],[58.5,63,8],[59.5,63,8],[60.5,63,8],[61.5,63,9],[62.5,63,9],[63.5,63,9],[64.5,63,9],[65.5,63,8],[66.5,63,4],[67.5,63,6],[68.5,63,9],[69.5,63,9],[70.5,63,8],[71.5,63,8],[72.5,63,9],[73.5,63,8],[74.5,63,8],[75.5,63,9],[76.5,63,8],[77.5,63,8],[78.5,63,7],[79.5,63,7],[80.5,63,5],[82.5,63,5],[83.5,63,3],[84.5,63,1],[35.0,64,4],[36.0,64,7],[37.0,64,7],[38.0,64,4],[39.0,64,1],[40.0,64,6],[41.0,64,9],[42.0,64,9],[43.0,64,8],[44.0,64,7],[45.0,64,7],[46.0,64,8],[47.0,64,8],[48.0,64,8],[49.0,64,8],[50.0,64,8],[51.0,64,9],[52.0,64,9],[53.0,64,8],[54.0,64,7],[55.0,64,5],[56.0,64,7],[57.0,64,9],[58.0,64,9],[59.0,64,7],[60.0,64,8],[61.0,64,9],[62.0,64,9],[63.0,64,9],[64.0,64,8],[65.0,64,8],[66.0,64,8],[67.0,64,6],[68.0,64,8],[69.0,64,9],[70.0,64,9],[71.0,64,9],[72.0,64,9],[73.0,64,8],[74.0,64,9],[75.0,64,8],[76.0,64,8],[77.0,64,8],[78.0,64,8],[79.0,64,7],[80.0,64,4],[81.0,64,1],[82.0,64,7],[83.0,64,4],[84.0,64,1],[35.5,65,3],[36.5,65,8],[37.5,65,7],[38.5,65,4],[39.5,65,3],[40.5,65,7],[41.5,65,9],[42.5,65,9],[43.5,65,8],[44.5,65,8],[45.5,65,8],[46.5,65,8],[47.5,65,8],[48.5,65,8],[49.5,65,8],[50.5,65,8],[51.5,65,8],[52.5,65,8],[53.5,65,8],[54.5,65,7],[55.5,65,5],[56.5,65,8],[57.5,65,7],[58.5,65,6],[59.5,65,5],[60.5,65,6],[61.5,65,7],[62.5,65,8],[63.5,65,7],[64.5,65,5],[65.5,65,7],[66.5,65,9],[67.5,65,7],[68.5,65,7],[69.5,65,9],[70.5,65,9],[71.5,65,8],[72.5,65,8],[73.5,65,9],[74.5,65,8],[75.5,65,8],[76.5,65,8],[77.5,65,8],[78.5,65,7],[79.5,65,7],[80.5,65,4],[81.5,65,2],[82.5,65,8],[83.5,65,3],[84.5,65,1],[35.0,66,4],[36.0,66,7],[37.0,66,7],[38.0,66,5],[39.0,66,5],[40.0,66,8],[41.0,66,9],[42.0,66,9],[43.0,66,7],[44.0,66,7],[45.0,66,7],[46.0,66,7],[47.0,66,8],[48.0,66,8],[49.0,66,8],[50.0,66,8],[51.0,66,8],[52.0,66,8],[53.0,66,8],[54.0,66,7],[55.0,66,6],[56.0,66,6],[57.0,66,2],[60.0,66,4],[61.0,66,7],[62.0,66,6],[63.0,66,4],[64.0,66,1],[65.0,66,1],[66.0,66,6],[67.0,66,6],[68.0,66,7],[69.0,66,9],[70.0,66,8],[71.0,66,8],[72.0,66,8],[73.0,66,8],[74.0,66,8],[75.0,66,8],[76.0,66,8],[77.0,66,8],[78.0,66,7],[79.0,66,6],[80.0,66,3],[81.0,66,4],[82.0,66,8],[83.0,66,3],[35.5,67,1],[36.5,67,7],[37.5,67,8],[38.5,67,4],[39.5,67,5],[40.5,67,7],[41.5,67,9],[42.5,67,9],[43.5,67,8],[44.5,67,7],[45.5,67,7],[46.5,67,8],[47.5,67,8],[48.5,67,8],[49.5,67,8],[50.5,67,8],[51.5,67,8],[52.5,67,8],[53.5,67,8],[54.5,67,9],[55.5,67,6],[56.5,67,4],[57.5,67,2],[58.5,67,1],[59.5,67,2],[60.5,67,3],[61.5,67,2],[62.5,67,2],[63.5,67,1],[66.5,67,4],[67.5,67,6],[68.5,67,8],[69.5,67,8],[70.5,67,8],[71.5,67,9],[72.5,67,8],[73.5,67,8],[74.5,67,8],[75.5,67,8],[76.5,67,8],[77.5,67,7],[78.5,67,7],[79.5,67,6],[80.5,67,2],[81.5,67,3],[82.5,67,7],[83.5,67,4],[36.0,68,5],[37.0,68,7],[38.0,68,7],[39.0,68,5],[40.0,68,6],[41.0,68,9],[42.0,68,8],[43.0,68,8],[44.0,68,7],[45.0,68,7],[46.0,68,7],[47.0,68,7],[48.0,68,8],[49.0,68,8],[50.0,68,8],[51.0,68,8],[52.0,68,8],[53.0,68,8],[54.0,68,9],[55.0,68,8],[56.0,68,5],[57.0,68,3],[58.0,68,5],[59.0,68,8],[60.0,68,8],[61.0,68,3],[62.0,68,4],[63.0,68,7],[64.0,68,4],[65.0,68,1],[66.0,68,3],[67.0,68,5],[68.0,68,7],[69.0,68,8],[70.0,68,8],[71.0,68,9],[72.0,68,8],[73.0,68,8],[74.0,68,8],[75.0,68,8],[76.0,68,8],[77.0,68,7],[78.0,68,6],[79.0,68,5],[80.0,68,3],[81.0,68,2],[82.0,68,5],[83.0,68,4],[36.5,69,3],[37.5,69,7],[38.5,69,5],[39.5,69,7],[40.5,69,7],[41.5,69,9],[42.5,69,9],[43.5,69,8],[44.5,69,7],[45.5,69,6],[46.5,69,7],[47.5,69,7],[48.5,69,7],[49.5,69,8],[50.5,69,7],[51.5,69,7],[52.5,69,8],[53.5,69,8],[54.5,69,8],[55.5,69,8],[56.5,69,8],[57.5,69,8],[58.5,69,6],[59.5,69,4],[60.5,69,8],[61.5,69,9],[62.5,69,7],[63.5,69,6],[64.5,69,5],[65.5,69,6],[66.5,69,6],[67.5,69,7],[68.5,69,8],[69.5,69,8],[70.5,69,8],[71.5,69,8],[72.5,69,8],[73.5,69,8],[74.5,69,8],[75.5,69,8],[76.5,69,7],[77.5,69,6],[78.5,69,5],[79.5,69,4],[80.5,69,1],[81.5,69,2],[82.5,69,7],[83.5,69,3],[37.0,70,7],[38.0,70,7],[39.0,70,7],[40.0,70,6],[41.0,70,9],[42.0,70,9],[43.0,70,8],[44.0,70,7],[45.0,70,6],[46.0,70,7],[47.0,70,7],[48.0,70,7],[49.0,70,7],[50.0,70,8],[51.0,70,8],[52.0,70,8],[53.0,70,8],[54.0,70,8],[55.0,70,8],[56.0,70,7],[57.0,70,5],[58.0,70,2],[59.0,70,5],[60.0,70,6],[61.0,70,7],[62.0,70,8],[63.0,70,5],[64.0,70,3],[65.0,70,6],[66.0,70,8],[67.0,70,8],[68.0,70,8],[69.0,70,9],[70.0,70,8],[71.0,70,8],[72.0,70,8],[73.0,70,8],[74.0,70,8],[75.0,70,8],[76.0,70,7],[77.0,70,6],[78.0,70,6],[79.0,70,3],[80.0,70,3],[81.0,70,6],[82.0,70,6],[83.0,70,2],[37.5,71,5],[38.5,71,9],[39.5,71,7],[40.5,71,6],[41.5,71,9],[42.5,71,9],[43.5,71,8],[44.5,71,7],[45.5,71,6],[46.5,71,6],[47.5,71,6],[48.5,71,7],[49.5,71,7],[50.5,71,7],[51.5,71,8],[52.5,71,8],[53.5,71,8],[54.5,71,8],[55.5,71,7],[56.5,71,5],[57.5,71,4],[58.5,71,6],[59.5,71,8],[60.5,71,8],[61.5,71,7],[62.5,71,8],[63.5,71,8],[64.5,71,7],[65.5,71,4],[66.5,71,5],[67.5,71,8],[68.5,71,8],[69.5,71,9],[70.5,71,8],[71.5,71,8],[72.5,71,8],[73.5,71,8],[74.5,71,8],[75.5,71,7],[76.5,71,6],[77.5,71,5],[78.5,71,5],[79.5,71,3],[80.5,71,5],[81.5,71,5],[82.5,71,4],[37.0,72,2],[38.0,72,8],[39.0,72,6],[40.0,72,8],[41.0,72,9],[42.0,72,9],[43.0,72,8],[44.0,72,7],[45.0,72,6],[46.0,72,6],[47.0,72,6],[48.0,72,7],[49.0,72,7],[50.0,72,7],[51.0,72,7],[52.0,72,8],[53.0,72,8],[54.0,72,7],[55.0,72,6],[56.0,72,7],[57.0,72,7],[58.0,72,7],[59.0,72,7],[60.0,72,5],[61.0,72,6],[62.0,72,6],[63.0,72,7],[64.0,72,7],[65.0,72,8],[66.0,72,6],[67.0,72,6],[68.0,72,6],[69.0,72,9],[70.0,72,8],[71.0,72,8],[72.0,72,8],[73.0,72,8],[74.0,72,7],[75.0,72,7],[76.0,72,6],[77.0,72,5],[78.0,72,4],[79.0,72,3],[80.0,72,4],[81.0,72,6],[82.0,72,4],[38.5,73,7],[39.5,73,9],[40.5,73,7],[41.5,73,8],[42.5,73,9],[43.5,73,8],[44.5,73,7],[45.5,73,6],[46.5,73,6],[47.5,73,6],[48.5,73,6],[49.5,73,6],[50.5,73,6],[51.5,73,7],[52.5,73,6],[53.5,73,5],[54.5,73,7],[55.5,73,7],[56.5,73,5],[57.5,73,3],[58.5,73,3],[59.5,73,3],[60.5,73,2],[61.5,73,5],[62.5,73,3],[63.5,73,4],[64.5,73,4],[65.5,73,4],[66.5,73,6],[67.5,73,8],[68.5,73,6],[69.5,73,6],[70.5,73,7],[71.5,73,7],[72.5,73,8],[73.5,73,7],[74.5,73,7],[75.5,73,6],[76.5,73,6],[77.5,73,5],[78.5,73,4],[79.5,73,3],[80.5,73,4],[81.5,73,7],[82.5,73,3],[38.0,74,1],[39.0,74,5],[40.0,74,4],[41.0,74,6],[42.0,74,9],[43.0,74,8],[44.0,74,7],[45.0,74,6],[46.0,74,5],[47.0,74,6],[48.0,74,6],[49.0,74,6],[50.0,74,6],[51.0,74,7],[52.0,74,4],[53.0,74,6],[54.0,74,6],[55.0,74,3],[56.0,74,1],[57.0,74,1],[58.0,74,2],[59.0,74,1],[60.0,74,2],[61.0,74,3],[62.0,74,2],[64.0,74,1],[65.0,74,2],[66.0,74,1],[67.0,74,5],[68.0,74,7],[69.0,74,5],[70.0,74,7],[71.0,74,7],[72.0,74,7],[73.0,74,7],[74.0,74,6],[75.0,74,6],[76.0,74,5],[77.0,74,4],[78.0,74,4],[79.0,74,3],[80.0,74,6],[81.0,74,8],[82.0,74,2],[41.5,75,4],[42.5,75,9],[43.5,75,8],[44.5,75,7],[45.5,75,6],[46.5,75,6],[47.5,75,6],[48.5,75,6],[49.5,75,6],[50.5,75,6],[51.5,75,6],[52.5,75,6],[53.5,75,5],[54.5,75,1],[56.5,75,2],[57.5,75,5],[58.5,75,6],[59.5,75,6],[60.5,75,5],[61.5,75,4],[62.5,75,4],[63.5,75,5],[64.5,75,5],[65.5,75,3],[68.5,75,4],[69.5,75,6],[70.5,75,6],[71.5,75,7],[72.5,75,7],[73.5,75,7],[74.5,75,6],[75.5,75,5],[76.5,75,4],[77.5,75,4],[78.5,75,3],[79.5,75,3],[80.5,75,7],[81.5,75,6],[41.0,76,2],[42.0,76,9],[43.0,76,9],[44.0,76,7],[45.0,76,6],[46.0,76,6],[47.0,76,5],[48.0,76,6],[49.0,76,6],[50.0,76,6],[51.0,76,5],[52.0,76,5],[53.0,76,5],[54.0,76,6],[55.0,76,5],[56.0,76,6],[57.0,76,7],[58.0,76,8],[59.0,76,9],[60.0,76,9],[61.0,76,8],[62.0,76,9],[63.0,76,9],[64.0,76,9],[65.0,76,8],[66.0,76,6],[67.0,76,3],[68.0,76,4],[69.0,76,6],[70.0,76,6],[71.0,76,7],[72.0,76,7],[73.0,76,6],[74.0,76,5],[75.0,76,5],[76.0,76,4],[77.0,76,4],[78.0,76,5],[79.0,76,2],[80.0,76,1],[81.0,76,1],[42.5,77,8],[43.5,77,9],[44.5,77,8],[45.5,77,7],[46.5,77,6],[47.5,77,6],[48.5,77,6],[49.5,77,6],[50.5,77,6],[51.5,77,6],[52.5,77,5],[53.5,77,5],[54.5,77,7],[55.5,77,7],[56.5,77,5],[57.5,77,3],[58.5,77,4],[59.5,77,7],[60.5,77,8],[61.5,77,9],[62.5,77,9],[63.5,77,8],[64.5,77,7],[65.5,77,5],[66.5,77,7],[67.5,77,8],[68.5,77,7],[69.5,77,6],[70.5,77,6],[71.5,77,7],[72.5,77,7],[73.5,77,6],[74.5,77,5],[75.5,77,5],[76.5,77,4],[77.5,77,4],[78.5,77,5],[79.5,77,1],[42.0,78,5],[43.0,78,9],[44.0,78,8],[45.0,78,7],[46.0,78,6],[47.0,78,6],[48.0,78,6],[49.0,78,5],[50.0,78,6],[51.0,78,6],[52.0,78,6],[53.0,78,7],[54.0,78,7],[55.0,78,6],[56.0,78,5],[57.0,78,5],[58.0,78,5],[59.0,78,4],[60.0,78,4],[61.0,78,5],[62.0,78,5],[63.0,78,5],[64.0,78,4],[65.0,78,4],[66.0,78,5],[67.0,78,7],[68.0,78,7],[69.0,78,7],[70.0,78,7],[71.0,78,7],[72.0,78,6],[73.0,78,6],[74.0,78,6],[75.0,78,5],[76.0,78,4],[77.0,78,5],[78.0,78,4],[42.5,79,3],[43.5,79,9],[44.5,79,8],[45.5,79,7],[46.5,79,6],[47.5,79,5],[48.5,79,5],[49.5,79,6],[50.5,79,6],[51.5,79,5],[52.5,79,5],[53.5,79,6],[54.5,79,6],[55.5,79,5],[56.5,79,4],[57.5,79,4],[58.5,79,4],[59.5,79,4],[60.5,79,3],[61.5,79,3],[62.5,79,4],[63.5,79,4],[64.5,79,3],[65.5,79,3],[66.5,79,4],[67.5,79,6],[68.5,79,7],[69.5,79,7],[70.5,79,7],[71.5,79,6],[72.5,79,6],[73.5,79,5],[74.5,79,5],[75.5,79,5],[76.5,79,5],[77.5,79,5],[78.5,79,4],[43.0,80,8],[44.0,80,8],[45.0,80,7],[46.0,80,6],[47.0,80,5],[48.0,80,5],[49.0,80,6],[50.0,80,6],[51.0,80,5],[52.0,80,5],[53.0,80,6],[54.0,80,6],[55.0,80,5],[56.0,80,5],[57.0,80,3],[58.0,80,1],[63.0,80,1],[64.0,80,2],[65.0,80,4],[66.0,80,5],[67.0,80,5],[68.0,80,7],[69.0,80,7],[70.0,80,6],[71.0,80,6],[72.0,80,6],[73.0,80,5],[74.0,80,4],[75.0,80,5],[76.0,80,5],[77.0,80,5],[78.0,80,1],[43.5,81,5],[44.5,81,9],[45.5,81,7],[46.5,81,7],[47.5,81,5],[48.5,81,5],[49.5,81,5],[50.5,81,5],[51.5,81,5],[52.5,81,6],[53.5,81,6],[54.5,81,5],[55.5,81,5],[56.5,81,5],[57.5,81,4],[58.5,81,3],[59.5,81,3],[60.5,81,3],[61.5,81,3],[62.5,81,4],[63.5,81,4],[64.5,81,5],[65.5,81,5],[66.5,81,5],[67.5,81,6],[68.5,81,6],[69.5,81,6],[70.5,81,6],[71.5,81,5],[72.5,81,5],[73.5,81,5],[74.5,81,4],[75.5,81,4],[76.5,81,5],[77.5,81,5],[43.0,82,3],[44.0,82,9],[45.0,82,8],[46.0,82,6],[47.0,82,5],[48.0,82,5],[49.0,82,5],[50.0,82,5],[51.0,82,5],[52.0,82,5],[53.0,82,5],[54.0,82,5],[55.0,82,5],[56.0,82,5],[57.0,82,5],[58.0,82,5],[59.0,82,6],[60.0,82,6],[61.0,82,8],[62.0,82,7],[63.0,82,7],[64.0,82,6],[65.0,82,6],[66.0,82,6],[67.0,82,6],[68.0,82,5],[69.0,82,5],[70.0,82,5],[71.0,82,5],[72.0,82,4],[73.0,82,4],[74.0,82,4],[75.0,82,4],[76.0,82,4],[77.0,82,2],[43.5,83,2],[44.5,83,9],[45.5,83,7],[46.5,83,7],[47.5,83,6],[48.5,83,5],[49.5,83,5],[50.5,83,5],[51.5,83,5],[52.5,83,5],[53.5,83,5],[54.5,83,5],[55.5,83,5],[56.5,83,6],[57.5,83,6],[58.5,83,6],[59.5,83,7],[60.5,83,7],[61.5,83,7],[62.5,83,8],[63.5,83,8],[64.5,83,7],[65.5,83,7],[66.5,83,7],[67.5,83,6],[68.5,83,5],[69.5,83,4],[70.5,83,4],[71.5,83,4],[72.5,83,4],[73.5,83,4],[74.5,83,4],[75.5,83,4],[76.5,83,3],[43.0,84,1],[44.0,84,9],[45.0,84,8],[46.0,84,7],[47.0,84,6],[48.0,84,5],[49.0,84,5],[50.0,84,5],[51.0,84,5],[52.0,84,5],[53.0,84,5],[54.0,84,5],[55.0,84,6],[56.0,84,6],[57.0,84,7],[58.0,84,7],[59.0,84,7],[60.0,84,6],[61.0,84,6],[62.0,84,7],[63.0,84,8],[64.0,84,7],[65.0,84,7],[66.0,84,7],[67.0,84,6],[68.0,84,5],[69.0,84,5],[70.0,84,3],[71.0,84,4],[72.0,84,4],[73.0,84,4],[74.0,84,3],[75.0,84,3],[76.0,84,1],[44.5,85,8],[45.5,85,9],[46.5,85,8],[47.5,85,6],[48.5,85,5],[49.5,85,5],[50.5,85,5],[51.5,85,5],[52.5,85,5],[53.5,85,5],[54.5,85,6],[55.5,85,7],[56.5,85,7],[57.5,85,7],[58.5,85,8],[59.5,85,5],[60.5,85,4],[61.5,85,5],[62.5,85,6],[63.5,85,8],[64.5,85,7],[65.5,85,7],[66.5,85,7],[67.5,85,6],[68.5,85,6],[69.5,85,5],[70.5,85,4],[71.5,85,3],[72.5,85,2],[73.5,85,3],[74.5,85,2],[75.5,85,2],[76.5,85,2],[44.0,86,8],[45.0,86,9],[46.0,86,8],[47.0,86,7],[48.0,86,5],[49.0,86,4],[50.0,86,4],[51.0,86,5],[52.0,86,5],[53.0,86,5],[54.0,86,6],[55.0,86,7],[56.0,86,8],[57.0,86,7],[58.0,86,7],[59.0,86,4],[60.0,86,5],[61.0,86,6],[62.0,86,6],[63.0,86,7],[64.0,86,7],[65.0,86,7],[66.0,86,7],[67.0,86,6],[68.0,86,5],[69.0,86,4],[70.0,86,3],[71.0,86,3],[72.0,86,2],[73.0,86,2],[74.0,86,1],[75.0,86,2],[76.0,86,3],[44.5,87,7],[45.5,87,9],[46.5,87,8],[47.5,87,7],[48.5,87,6],[49.5,87,5],[50.5,87,4],[51.5,87,4],[52.5,87,5],[53.5,87,6],[54.5,87,6],[55.5,87,7],[56.5,87,7],[57.5,87,6],[58.5,87,4],[59.5,87,4],[60.5,87,4],[61.5,87,4],[62.5,87,5],[63.5,87,6],[64.5,87,7],[65.5,87,7],[66.5,87,7],[67.5,87,5],[68.5,87,6],[69.5,87,4],[70.5,87,2],[71.5,87,2],[72.5,87,2],[73.5,87,1],[74.5,87,1],[75.5,87,4],[76.5,87,2],[43.0,88,1],[44.0,88,7],[45.0,88,9],[46.0,88,8],[47.0,88,6],[48.0,88,6],[49.0,88,6],[50.0,88,3],[51.0,88,3],[52.0,88,4],[53.0,88,5],[54.0,88,6],[55.0,88,6],[56.0,88,7],[57.0,88,6],[58.0,88,4],[59.0,88,4],[60.0,88,4],[61.0,88,4],[62.0,88,5],[63.0,88,5],[64.0,88,6],[65.0,88,6],[66.0,88,6],[67.0,88,5],[68.0,88,4],[69.0,88,3],[70.0,88,1],[71.0,88,1],[72.0,88,1],[74.0,88,3],[75.0,88,5],[76.0,88,2],[42.5,89,1],[44.5,89,6],[45.5,89,9],[46.5,89,8],[47.5,89,5],[48.5,89,3],[49.5,89,4],[50.5,89,5],[51.5,89,3],[52.5,89,3],[53.5,89,4],[54.5,89,4],[55.5,89,5],[56.5,89,6],[57.5,89,4],[58.5,89,4],[59.5,89,3],[60.5,89,3],[61.5,89,3],[62.5,89,4],[63.5,89,5],[64.5,89,5],[65.5,89,5],[66.5,89,4],[67.5,89,3],[68.5,89,2],[69.5,89,2],[70.5,89,1],[73.5,89,1],[74.5,89,4],[75.5,89,5],[76.5,89,2],[41.0,90,1],[42.0,90,1],[44.0,90,6],[45.0,90,9],[46.0,90,8],[47.0,90,6],[48.0,90,3],[49.0,90,1],[50.0,90,3],[51.0,90,4],[52.0,90,2],[53.0,90,2],[54.0,90,3],[55.0,90,3],[56.0,90,4],[57.0,90,4],[58.0,90,3],[59.0,90,3],[60.0,90,2],[61.0,90,3],[62.0,90,3],[63.0,90,4],[64.0,90,3],[65.0,90,3],[66.0,90,3],[67.0,90,1],[68.0,90,1],[69.0,90,1],[72.0,90,1],[73.0,90,3],[74.0,90,4],[75.0,90,5],[76.0,90,2],[41.5,91,3],[44.5,91,6],[45.5,91,9],[46.5,91,8],[47.5,91,6],[48.5,91,4],[49.5,91,2],[51.5,91,1],[52.5,91,1],[53.5,91,1],[54.5,91,1],[55.5,91,2],[56.5,91,1],[57.5,91,1],[58.5,91,1],[59.5,91,1],[60.5,91,1],[61.5,91,1],[62.5,91,1],[63.5,91,1],[64.5,91,1],[65.5,91,1],[66.5,91,1],[67.5,91,1],[71.5,91,1],[72.5,91,2],[73.5,91,4],[74.5,91,4],[75.5,91,5],[76.5,91,2],[40.0,92,2],[41.0,92,2],[44.0,92,6],[45.0,92,9],[46.0,92,8],[47.0,92,7],[48.0,92,5],[49.0,92,3],[50.0,92,2],[55.0,92,1],[57.0,92,1],[62.0,92,1],[70.0,92,1],[71.0,92,2],[72.0,92,4],[73.0,92,5],[74.0,92,5],[75.0,92,5],[76.0,92,1],[28.5,93,1],[29.5,93,4],[30.5,93,3],[39.5,93,2],[40.5,93,4],[44.5,93,5],[45.5,93,9],[46.5,93,8],[47.5,93,5],[48.5,93,4],[49.5,93,4],[50.5,93,4],[51.5,93,2],[69.5,93,1],[70.5,93,3],[71.5,93,3],[72.5,93,4],[73.5,93,5],[74.5,93,5],[75.5,93,4],[76.5,93,1],[27.0,94,3],[28.0,94,8],[29.0,94,8],[30.0,94,8],[31.0,94,7],[32.0,94,5],[33.0,94,4],[34.0,94,1],[39.0,94,5],[40.0,94,2],[44.0,94,5],[45.0,94,9],[46.0,94,8],[47.0,94,5],[48.0,94,5],[49.0,94,5],[50.0,94,5],[51.0,94,4],[52.0,94,2],[53.0,94,1],[67.0,94,1],[68.0,94,1],[69.0,94,3],[70.0,94,3],[71.0,94,4],[72.0,94,5],[73.0,94,6],[74.0,94,5],[75.0,94,4],[76.0,94,1],[27.5,95,8],[28.5,95,9],[29.5,95,8],[30.5,95,9],[31.5,95,9],[32.5,95,9],[33.5,95,9],[34.5,95,8],[35.5,95,4],[36.5,95,2],[38.5,95,3],[39.5,95,4],[44.5,95,3],[45.5,95,9],[46.5,95,8],[47.5,95,6],[48.5,95,6],[49.5,95,5],[50.5,95,5],[51.5,95,5],[52.5,95,4],[53.5,95,2],[54.5,95,1],[55.5,95,1],[66.5,95,1],[67.5,95,2],[68.5,95,4],[69.5,95,3],[70.5,95,4],[71.5,95,6],[72.5,95,6],[73.5,95,5],[74.5,95,5],[75.5,95,4],[26.0,96,3],[27.0,96,9],[28.0,96,8],[29.0,96,9],[30.0,96,9],[31.0,96,9],[32.0,96,9],[33.0,96,9],[34.0,96,9],[35.0,96,9],[36.0,96,8],[37.0,96,7],[38.0,96,4],[39.0,96,2],[44.0,96,1],[45.0,96,8],[46.0,96,8],[47.0,96,6],[48.0,96,5],[49.0,96,5],[50.0,96,5],[51.0,96,6],[52.0,96,4],[53.0,96,3],[54.0,96,2],[55.0,96,1],[65.0,96,1],[66.0,96,2],[67.0,96,3],[68.0,96,4],[69.0,96,5],[70.0,96,6],[71.0,96,6],[72.0,96,6],[73.0,96,5],[74.0,96,5],[75.0,96,2],[24.5,97,1],[25.5,97,5],[26.5,97,8],[27.5,97,9],[28.5,97,8],[29.5,97,8],[30.5,97,9],[31.5,97,8],[32.5,97,8],[33.5,97,8],[34.5,97,8],[35.5,97,8],[36.5,97,8],[37.5,97,8],[38.5,97,8],[39.5,97,3],[44.5,97,1],[45.5,97,6],[46.5,97,8],[47.5,97,6],[48.5,97,5],[49.5,97,5],[50.5,97,6],[51.5,97,5],[52.5,97,4],[53.5,97,4],[54.5,97,3],[55.5,97,2],[56.5,97,1],[57.5,97,1],[58.5,97,1],[59.5,97,1],[62.5,97,1],[63.5,97,1],[64.5,97,1],[65.5,97,3],[66.5,97,4],[67.5,97,4],[68.5,97,5],[69.5,97,6],[70.5,97,6],[71.5,97,6],[72.5,97,5],[73.5,97,4],[74.5,97,4],[75.5,97,1],[23.0,98,3],[24.0,98,9],[25.0,98,9],[26.0,98,9],[27.0,98,9],[28.0,98,8],[29.0,98,8],[30.0,98,9],[31.0,98,9],[32.0,98,8],[33.0,98,7],[34.0,98,7],[35.0,98,8],[36.0,98,8],[37.0,98,8],[38.0,98,8],[39.0,98,7],[40.0,98,2],[44.0,98,1],[45.0,98,3],[46.0,98,7],[47.0,98,6],[48.0,98,5],[49.0,98,5],[50.0,98,6],[51.0,98,6],[52.0,98,5],[53.0,98,5],[54.0,98,4],[55.0,98,2],[56.0,98,1],[57.0,98,1],[58.0,98,1],[59.0,98,1],[61.0,98,1],[62.0,98,1],[63.0,98,1],[64.0,98,3],[65.0,98,4],[66.0,98,5],[67.0,98,5],[68.0,98,6],[69.0,98,6],[70.0,98,6],[71.0,98,5],[72.0,98,5],[73.0,98,4],[74.0,98,2],[22.5,99,1],[23.5,99,9],[24.5,99,9],[25.5,99,9],[26.5,99,9],[27.5,99,9],[28.5,99,9],[29.5,99,9],[30.5,99,9],[31.5,99,8],[32.5,99,8],[33.5,99,7],[34.5,99,6],[35.5,99,6],[36.5,99,7],[37.5,99,7],[38.5,99,7],[39.5,99,6],[40.5,99,4],[45.5,99,2],[46.5,99,4],[47.5,99,5],[48.5,99,6],[49.5,99,5],[50.5,99,5],[51.5,99,6],[52.5,99,6],[53.5,99,5],[54.5,99,5],[55.5,99,4],[56.5,99,3],[57.5,99,1],[58.5,99,1],[59.5,99,1],[60.5,99,1],[61.5,99,2],[62.5,99,2],[63.5,99,4],[64.5,99,5],[65.5,99,5],[66.5,99,5],[67.5,99,5],[68.5,99,5],[69.5,99,5],[70.5,99,5],[71.5,99,5],[72.5,99,4],[73.5,99,3],[74.5,99,1],[22.0,100,3],[23.0,100,7],[24.0,100,8],[25.0,100,7],[26.0,100,8],[27.0,100,8],[28.0,100,8],[29.0,100,8],[30.0,100,8],[31.0,100,8],[32.0,100,8],[33.0,100,7],[34.0,100,6],[35.0,100,7],[36.0,100,7],[37.0,100,8],[38.0,100,7],[39.0,100,6],[40.0,100,6],[41.0,100,1],[45.0,100,2],[46.0,100,3],[47.0,100,4],[48.0,100,5],[49.0,100,4],[50.0,100,6],[51.0,100,6],[52.0,100,6],[53.0,100,6],[54.0,100,5],[55.0,100,5],[56.0,100,5],[57.0,100,4],[58.0,100,3],[59.0,100,2],[60.0,100,2],[61.0,100,3],[62.0,100,3],[63.0,100,5],[64.0,100,5],[65.0,100,5],[66.0,100,5],[67.0,100,5],[68.0,100,5],[69.0,100,5],[70.0,100,5],[71.0,100,4],[72.0,100,4],[73.0,100,2],[20.5,101,1],[22.5,101,4],[23.5,101,7],[24.5,101,8],[25.5,101,9],[26.5,101,9],[27.5,101,9],[28.5,101,8],[29.5,101,7],[30.5,101,6],[31.5,101,7],[32.5,101,7],[33.5,101,7],[34.5,101,7],[35.5,101,7],[36.5,101,7],[37.5,101,8],[38.5,101,7],[39.5,101,6],[40.5,101,7],[41.5,101,3],[45.5,101,2],[46.5,101,3],[47.5,101,3],[48.5,101,4],[49.5,101,5],[50.5,101,5],[51.5,101,6],[52.5,101,6],[53.5,101,6],[54.5,101,6],[55.5,101,5],[56.5,101,5],[57.5,101,5],[58.5,101,5],[59.5,101,4],[60.5,101,3],[61.5,101,3],[62.5,101,4],[63.5,101,5],[64.5,101,5],[65.5,101,5],[66.5,101,4],[67.5,101,4],[68.5,101,4],[69.5,101,4],[70.5,101,4],[71.5,101,4],[72.5,101,3],[73.5,101,1],[17.0,102,1],[18.0,102,1],[19.0,102,1],[21.0,102,4],[22.0,102,8],[23.0,102,9],[24.0,102,9],[25.0,102,9],[26.0,102,9],[27.0,102,9],[28.0,102,8],[29.0,102,8],[30.0,102,8],[31.0,102,7],[32.0,102,8],[33.0,102,7],[34.0,102,7],[35.0,102,7],[36.0,102,8],[37.0,102,8],[38.0,102,8],[39.0,102,6],[40.0,102,7],[41.0,102,5],[45.0,102,1],[46.0,102,2],[47.0,102,4],[48.0,102,4],[49.0,102,4],[50.0,102,5],[51.0,102,6],[52.0,102,6],[53.0,102,6],[54.0,102,6],[55.0,102,6],[56.0,102,6],[57.0,102,5],[58.0,102,5],[59.0,102,4],[60.0,102,4],[61.0,102,3],[62.0,102,3],[63.0,102,3],[64.0,102,4],[65.0,102,4],[66.0,102,3],[67.0,102,4],[68.0,102,4],[69.0,102,4],[70.0,102,4],[71.0,102,3],[72.0,102,2],[14.5,103,1],[15.5,103,1],[16.5,103,1],[17.5,103,1],[18.5,103,1],[20.5,103,4],[21.5,103,9],[22.5,103,9],[23.5,103,9],[24.5,103,9],[25.5,103,9],[26.5,103,9],[27.5,103,8],[28.5,103,8],[29.5,103,7],[30.5,103,8],[31.5,103,7],[32.5,103,7],[33.5,103,8],[34.5,103,8],[35.5,103,8],[36.5,103,7],[37.5,103,8],[38.5,103,8],[39.5,103,7],[40.5,103,6],[41.5,103,7],[42.5,103,1],[45.5,103,1],[46.5,103,2],[47.5,103,3],[48.5,103,4],[49.5,103,4],[50.5,103,5],[51.5,103,6],[52.5,103,6],[53.5,103,6],[54.5,103,5],[55.5,103,5],[56.5,103,5],[57.5,103,5],[58.5,103,5],[59.5,103,4],[60.5,103,4],[61.5,103,3],[62.5,103,3],[63.5,103,3],[64.5,103,3],[65.5,103,3],[66.5,103,3],[67.5,103,4],[68.5,103,4],[69.5,103,3],[70.5,103,3],[71.5,103,2],[12.0,104,1],[13.0,104,3],[14.0,104,3],[15.0,104,1],[17.0,104,1],[19.0,104,2],[20.0,104,9],[21.0,104,9],[22.0,104,8],[23.0,104,8],[24.0,104,9],[25.0,104,9],[26.0,104,8],[27.0,104,8],[28.0,104,8],[29.0,104,8],[30.0,104,8],[31.0,104,7],[32.0,104,7],[33.0,104,8],[34.0,104,8],[35.0,104,8],[36.0,104,8],[37.0,104,8],[38.0,104,8],[39.0,104,8],[40.0,104,6],[41.0,104,7],[42.0,104,4],[45.0,104,1],[46.0,104,2],[47.0,104,3],[48.0,104,4],[49.0,104,4],[50.0,104,5],[51.0,104,5],[52.0,104,6],[53.0,104,6],[54.0,104,5],[55.0,104,5],[56.0,104,4],[57.0,104,4],[58.0,104,5],[59.0,104,5],[60.0,104,4],[61.0,104,4],[62.0,104,4],[63.0,104,3],[64.0,104,3],[65.0,104,4],[66.0,104,4],[67.0,104,4],[68.0,104,4],[69.0,104,3],[70.0,104,3],[71.0,104,1],[97.0,104,1],[9.5,105,2],[10.5,105,2],[11.5,105,2],[12.5,105,4],[13.5,105,3],[14.5,105,1],[19.5,105,3],[20.5,105,8],[21.5,105,8],[22.5,105,7],[23.5,105,8],[24.5,105,9],[25.5,105,9],[26.5,105,8],[27.5,105,7],[28.5,105,7],[29.5,105,8],[30.5,105,8],[31.5,105,8],[32.5,105,8],[33.5,105,8],[34.5,105,7],[35.5,105,7],[36.5,105,8],[37.5,105,7],[38.5,105,8],[39.5,105,8],[40.5,105,7],[41.5,105,6],[42.5,105,6],[45.5,105,1],[46.5,105,2],[47.5,105,2],[48.5,105,3],[49.5,105,3],[50.5,105,4],[51.5,105,5],[52.5,105,6],[53.5,105,5],[54.5,105,5],[55.5,105,6],[56.5,105,4],[57.5,105,4],[58.5,105,4],[59.5,105,4],[60.5,105,5],[61.5,105,5],[62.5,105,5],[63.5,105,4],[64.5,105,4],[65.5,105,4],[66.5,105,4],[67.5,105,4],[68.5,105,4],[69.5,105,3],[70.5,105,1],[71.5,105,1],[94.5,105,1],[6.0,106,1],[7.0,106,2],[8.0,106,2],[9.0,106,3],[10.0,106,2],[12.0,106,2],[13.0,106,2],[19.0,106,5],[20.0,106,9],[21.0,106,9],[22.0,106,9],[23.0,106,9],[24.0,106,9],[25.0,106,9],[26.0,106,8],[27.0,106,8],[28.0,106,7],[29.0,106,7],[30.0,106,7],[31.0,106,8],[32.0,106,8],[33.0,106,8],[34.0,106,8],[35.0,106,8],[36.0,106,8],[37.0,106,7],[38.0,106,8],[39.0,106,8],[40.0,106,7],[41.0,106,6],[42.0,106,6],[43.0,106,2],[45.0,106,1],[46.0,106,2],[47.0,106,2],[48.0,106,2],[49.0,106,3],[50.0,106,4],[51.0,106,5],[52.0,106,6],[53.0,106,5],[54.0,106,5],[55.0,106,5],[56.0,106,5],[57.0,106,5],[58.0,106,4],[59.0,106,4],[60.0,106,4],[61.0,106,5],[62.0,106,5],[63.0,106,5],[64.0,106,5],[65.0,106,4],[66.0,106,3],[67.0,106,3],[68.0,106,3],[69.0,106,2],[70.0,106,1],[91.0,106,1],[93.0,106,1],[4.5,107,1],[5.5,107,3],[6.5,107,3],[7.5,107,3],[8.5,107,3],[9.5,107,1],[12.5,107,3],[13.5,107,1],[18.5,107,5],[19.5,107,9],[20.5,107,9],[21.5,107,9],[22.5,107,9],[23.5,107,8],[24.5,107,8],[25.5,107,8],[26.5,107,8],[27.5,107,7],[28.5,107,7],[29.5,107,8],[30.5,107,8],[31.5,107,8],[32.5,107,8],[33.5,107,8],[34.5,107,7],[35.5,107,7],[36.5,107,8],[37.5,107,7],[38.5,107,7],[39.5,107,7],[40.5,107,7],[41.5,107,6],[42.5,107,7],[43.5,107,4],[46.5,107,2],[47.5,107,3],[48.5,107,3],[49.5,107,2],[50.5,107,2],[51.5,107,4],[52.5,107,6],[53.5,107,6],[54.5,107,5],[55.5,107,5],[56.5,107,5],[57.5,107,5],[58.5,107,4],[59.5,107,5],[60.5,107,5],[61.5,107,6],[62.5,107,6],[63.5,107,6],[64.5,107,6],[65.5,107,6],[66.5,107,5],[67.5,107,3],[68.5,107,2],[69.5,107,1],[70.5,107,1],[73.5,107,1],[100.5,107,1],[101.5,107,1],[103.5,107,1],[104.5,107,1],[2.0,108,1],[3.0,108,3],[4.0,108,4],[5.0,108,1],[6.0,108,1],[7.0,108,3],[8.0,108,3],[11.0,108,1],[12.0,108,3],[17.0,108,4],[18.0,108,9],[19.0,108,9],[20.0,108,8],[21.0,108,9],[22.0,108,8],[23.0,108,8],[24.0,108,8],[25.0,108,8],[26.0,108,8],[27.0,108,8],[28.0,108,8],[29.0,108,8],[30.0,108,8],[31.0,108,8],[32.0,108,8],[33.0,108,8],[34.0,108,8],[35.0,108,8],[36.0,108,8],[37.0,108,7],[38.0,108,6],[39.0,108,7],[40.0,108,7],[41.0,108,6],[42.0,108,6],[43.0,108,5],[46.0,108,3],[47.0,108,4],[48.0,108,3],[49.0,108,3],[50.0,108,3],[51.0,108,4],[52.0,108,5],[53.0,108,6],[54.0,108,6],[55.0,108,6],[56.0,108,6],[57.0,108,5],[58.0,108,6],[59.0,108,6],[60.0,108,6],[61.0,108,7],[62.0,108,7],[63.0,108,6],[64.0,108,6],[65.0,108,6],[66.0,108,5],[67.0,108,3],[68.0,108,2],[69.0,108,1],[96.0,108,1],[99.0,108,1],[101.0,108,1],[103.0,108,1],[0.5,109,1],[1.5,109,3],[2.5,109,3],[3.5,109,5],[4.5,109,2],[6.5,109,1],[7.5,109,4],[8.5,109,1],[11.5,109,1],[12.5,109,1],[17.5,109,6],[18.5,109,9],[19.5,109,8],[20.5,109,8],[21.5,109,7],[22.5,109,7],[23.5,109,8],[24.5,109,8],[25.5,109,8],[26.5,109,8],[27.5,109,8],[28.5,109,8],[29.5,109,8],[30.5,109,8],[31.5,109,8],[32.5,109,8],[33.5,109,8],[34.5,109,8],[35.5,109,7],[36.5,109,8],[37.5,109,8],[38.5,109,6],[39.5,109,7],[40.5,109,8],[41.5,109,7],[42.5,109,6],[43.5,109,5],[44.5,109,1],[46.5,109,1],[47.5,109,5],[48.5,109,4],[49.5,109,4],[50.5,109,3],[51.5,109,4],[52.5,109,5],[53.5,109,6],[54.5,109,6],[55.5,109,5],[56.5,109,5],[57.5,109,5],[58.5,109,5],[59.5,109,6],[60.5,109,6],[61.5,109,5],[62.5,109,6],[63.5,109,6],[64.5,109,6],[65.5,109,5],[66.5,109,5],[67.5,109,3],[68.5,109,3],[69.5,109,1],[72.5,109,1],[74.5,109,1],[97.5,109,1],[0.0,110,5],[1.0,110,4],[2.0,110,4],[3.0,110,4],[6.0,110,1],[7.0,110,4],[17.0,110,5],[18.0,110,8],[19.0,110,6],[20.0,110,6],[21.0,110,7],[22.0,110,6],[23.0,110,8],[24.0,110,8],[25.0,110,8],[26.0,110,9],[27.0,110,8],[28.0,110,8],[29.0,110,8],[30.0,110,8],[31.0,110,8],[32.0,110,8],[33.0,110,8],[34.0,110,8],[35.0,110,8],[36.0,110,8],[37.0,110,8],[38.0,110,7],[39.0,110,7],[40.0,110,8],[41.0,110,7],[42.0,110,6],[43.0,110,6],[44.0,110,2],[46.0,110,1],[47.0,110,5],[48.0,110,6],[49.0,110,5],[50.0,110,4],[51.0,110,5],[52.0,110,5],[53.0,110,6],[54.0,110,6],[55.0,110,5],[56.0,110,5],[57.0,110,6],[58.0,110,5],[59.0,110,5],[60.0,110,6],[61.0,110,6],[62.0,110,7],[63.0,110,7],[64.0,110,6],[65.0,110,5],[66.0,110,4],[67.0,110,4],[68.0,110,3],[72.0,110,1],[73.0,110,1],[74.0,110,1],[104.0,110,1],[106.0,110,1],[107.0,110,1],[0.5,111,5],[1.5,111,4],[2.5,111,5],[3.5,111,2],[6.5,111,1],[7.5,111,3],[17.5,111,5],[18.5,111,6],[19.5,111,4],[20.5,111,4],[21.5,111,6],[22.5,111,7],[23.5,111,8],[24.5,111,8],[25.5,111,8],[26.5,111,8],[27.5,111,9],[28.5,111,9],[29.5,111,9],[30.5,111,8],[31.5,111,8],[32.5,111,8],[33.5,111,8],[34.5,111,7],[35.5,111,8],[36.5,111,7],[37.5,111,7],[38.5,111,8],[39.5,111,7],[40.5,111,7],[41.5,111,8],[42.5,111,6],[43.5,111,6],[44.5,111,4],[47.5,111,4],[48.5,111,8],[49.5,111,6],[50.5,111,6],[51.5,111,6],[52.5,111,6],[53.5,111,6],[54.5,111,7],[55.5,111,7],[56.5,111,7],[57.5,111,7],[58.5,111,6],[59.5,111,6],[60.5,111,7],[61.5,111,7],[62.5,111,8],[63.5,111,7],[64.5,111,6],[65.5,111,5],[66.5,111,5],[67.5,111,4],[68.5,111,1],[73.5,111,1],[74.5,111,1],[75.5,111,1],[103.5,111,1],[0.0,112,3],[1.0,112,4],[2.0,112,2],[6.0,112,1],[7.0,112,2],[17.0,112,2],[18.0,112,4],[19.0,112,1],[21.0,112,3],[22.0,112,8],[23.0,112,8],[24.0,112,8],[25.0,112,8],[26.0,112,8],[27.0,112,9],[28.0,112,9],[29.0,112,9],[30.0,112,8],[31.0,112,8],[32.0,112,8],[33.0,112,8],[34.0,112,8],[35.0,112,7],[36.0,112,8],[37.0,112,7],[38.0,112,7],[39.0,112,7],[40.0,112,7],[41.0,112,7],[42.0,112,6],[43.0,112,7],[44.0,112,5],[48.0,112,4],[49.0,112,7],[50.0,112,7],[51.0,112,7],[52.0,112,7],[53.0,112,7],[54.0,112,7],[55.0,112,8],[56.0,112,8],[57.0,112,8],[58.0,112,7],[59.0,112,8],[60.0,112,8],[61.0,112,8],[62.0,112,8],[63.0,112,8],[64.0,112,7],[65.0,112,7],[66.0,112,4],[75.0,112,1],[83.0,112,1],[102.0,112,1],[109.0,112,1],[0.5,113,1],[1.5,113,3],[6.5,113,2],[7.5,113,1],[17.5,113,1],[18.5,113,5],[19.5,113,2],[20.5,113,1],[22.5,113,5],[23.5,113,8],[24.5,113,8],[25.5,113,8],[26.5,113,8],[27.5,113,8],[28.5,113,8],[29.5,113,8],[30.5,113,8],[31.5,113,8],[32.5,113,8],[33.5,113,8],[34.5,113,8],[35.5,113,8],[36.5,113,7],[37.5,113,7],[38.5,113,7],[39.5,113,7],[40.5,113,8],[41.5,113,7],[42.5,113,7],[43.5,113,6],[44.5,113,6],[45.5,113,1],[49.5,113,5],[50.5,113,8],[51.5,113,8],[52.5,113,8],[53.5,113,8],[54.5,113,8],[55.5,113,8],[56.5,113,8],[57.5,113,8],[58.5,113,8],[59.5,113,8],[60.5,113,8],[61.5,113,8],[62.5,113,8],[63.5,113,7],[64.5,113,7],[65.5,113,3],[75.5,113,1],[76.5,113,1],[84.5,113,1],[85.5,113,1],[101.5,113,1],[1.0,114,2],[2.0,114,1],[6.0,114,1],[7.0,114,1],[18.0,114,3],[19.0,114,5],[20.0,114,2],[21.0,114,1],[23.0,114,5],[24.0,114,7],[25.0,114,8],[26.0,114,8],[27.0,114,9],[28.0,114,8],[29.0,114,8],[30.0,114,8],[31.0,114,8],[32.0,114,8],[33.0,114,8],[34.0,114,8],[35.0,114,8],[36.0,114,8],[37.0,114,7],[38.0,114,7],[39.0,114,7],[40.0,114,7],[41.0,114,7],[42.0,114,7],[43.0,114,7],[44.0,114,6],[45.0,114,3],[50.0,114,7],[51.0,114,8],[52.0,114,8],[53.0,114,8],[54.0,114,8],[55.0,114,8],[56.0,114,8],[57.0,114,8],[58.0,114,8],[59.0,114,8],[60.0,114,8],[61.0,114,8],[62.0,114,8],[63.0,114,7],[64.0,114,1],[98.0,114,1],[100.0,114,1],[1.5,115,1],[2.5,115,1],[6.5,115,1],[7.5,115,1],[19.5,115,4],[20.5,115,1],[23.5,115,3],[24.5,115,7],[25.5,115,7],[26.5,115,8],[27.5,115,8],[28.5,115,8],[29.5,115,8],[30.5,115,9],[31.5,115,8],[32.5,115,8],[33.5,115,8],[34.5,115,8],[35.5,115,8],[36.5,115,8],[37.5,115,8],[38.5,115,8],[39.5,115,8],[40.5,115,8],[41.5,115,8],[42.5,115,7],[43.5,115,7],[44.5,115,6],[45.5,115,5],[48.5,115,1],[50.5,115,2],[51.5,115,8],[52.5,115,8],[53.5,115,8],[54.5,115,8],[55.5,115,8],[56.5,115,8],[57.5,115,8],[58.5,115,8],[59.5,115,9],[60.5,115,8],[61.5,115,8],[62.5,115,6],[63.5,115,1],[78.5,115,1],[82.5,115,1],[84.5,115,1],[111.5,115,1],[1.0,116,1],[2.0,116,1],[6.0,116,1],[7.0,116,1],[19.0,116,1],[20.0,116,4],[21.0,116,2],[23.0,116,1],[24.0,116,6],[25.0,116,7],[26.0,116,8],[27.0,116,8],[28.0,116,8],[29.0,116,9],[30.0,116,9],[31.0,116,8],[32.0,116,9],[33.0,116,9],[34.0,116,8],[35.0,116,9],[36.0,116,8],[37.0,116,8],[38.0,116,8],[39.0,116,8],[40.0,116,8],[41.0,116,8],[42.0,116,8],[43.0,116,7],[44.0,116,6],[45.0,116,6],[46.0,116,3],[51.0,116,5],[52.0,116,8],[53.0,116,8],[54.0,116,8],[55.0,116,8],[56.0,116,8],[57.0,116,8],[58.0,116,8],[59.0,116,8],[60.0,116,9],[61.0,116,7],[80.0,116,1],[112.0,116,1],[2.5,117,1],[6.5,117,1],[7.5,117,1],[20.5,117,2],[21.5,117,5],[22.5,117,2],[24.5,117,3],[25.5,117,7],[26.5,117,7],[27.5,117,8],[28.5,117,8],[29.5,117,9],[30.5,117,9],[31.5,117,8],[32.5,117,8],[33.5,117,9],[34.5,117,8],[35.5,117,8],[36.5,117,8],[37.5,117,8],[38.5,117,8],[39.5,117,8],[40.5,117,8],[41.5,117,8],[42.5,117,8],[43.5,117,7],[44.5,117,8],[45.5,117,7],[46.5,117,5],[51.5,117,1],[52.5,117,7],[53.5,117,8],[54.5,117,8],[55.5,117,8],[56.5,117,8],[57.5,117,8],[58.5,117,8],[59.5,117,8],[60.5,117,7],[61.5,117,2],[82.5,117,1],[85.5,117,1],[112.5,117,1],[6.0,118,1],[21.0,118,1],[22.0,118,4],[23.0,118,2],[24.0,118,1],[25.0,118,6],[26.0,118,7],[27.0,118,7],[28.0,118,8],[29.0,118,9],[30.0,118,9],[31.0,118,9],[32.0,118,9],[33.0,118,9],[34.0,118,8],[35.0,118,9],[36.0,118,9],[37.0,118,9],[38.0,118,9],[39.0,118,8],[40.0,118,8],[41.0,118,8],[42.0,118,8],[43.0,118,8],[44.0,118,8],[45.0,118,7],[46.0,118,7],[47.0,118,4],[52.0,118,4],[53.0,118,8],[54.0,118,8],[55.0,118,8],[56.0,118,8],[57.0,118,8],[58.0,118,8],[59.0,118,5],[84.0,118,1],[85.0,118,1],[96.0,118,1],[114.0,118,1],[115.0,118,1],[6.5,119,1],[22.5,119,1],[23.5,119,2],[24.5,119,1],[25.5,119,2],[26.5,119,7],[27.5,119,7],[28.5,119,8],[29.5,119,8],[30.5,119,8],[31.5,119,8],[32.5,119,8],[33.5,119,8],[34.5,119,9],[35.5,119,9],[36.5,119,9],[37.5,119,9],[38.5,119,8],[39.5,119,9],[40.5,119,8],[41.5,119,8],[42.5,119,8],[43.5,119,8],[44.5,119,8],[45.5,119,8],[46.5,119,8],[47.5,119,7],[48.5,119,1],[53.5,119,6],[54.5,119,8],[55.5,119,7],[56.5,119,8],[57.5,119,7],[58.5,119,3],[104.5,119,1],[26.0,120,4],[27.0,120,7],[28.0,120,7],[29.0,120,8],[30.0,120,8],[31.0,120,8],[32.0,120,8],[33.0,120,8],[34.0,120,9],[35.0,120,8],[36.0,120,9],[37.0,120,9],[38.0,120,8],[39.0,120,9],[40.0,120,8],[41.0,120,8],[42.0,120,8],[43.0,120,8],[44.0,120,8],[45.0,120,8],[46.0,120,7],[47.0,120,7],[48.0,120,5],[53.0,120,3],[54.0,120,8],[55.0,120,8],[56.0,120,6],[57.0,120,1],[26.5,121,1],[27.5,121,6],[28.5,121,6],[29.5,121,7],[30.5,121,8],[31.5,121,8],[32.5,121,8],[33.5,121,8],[34.5,121,8],[35.5,121,8],[36.5,121,9],[37.5,121,9],[38.5,121,9],[39.5,121,9],[40.5,121,9],[41.5,121,9],[42.5,121,9],[43.5,121,8],[44.5,121,8],[45.5,121,8],[46.5,121,8],[47.5,121,7],[48.5,121,7],[49.5,121,3],[54.5,121,6],[55.5,121,5],[27.0,122,2],[28.0,122,6],[29.0,122,6],[30.0,122,8],[31.0,122,8],[32.0,122,8],[33.0,122,8],[34.0,122,8],[35.0,122,8],[36.0,122,9],[37.0,122,9],[38.0,122,8],[39.0,122,9],[40.0,122,9],[41.0,122,9],[42.0,122,9],[43.0,122,9],[44.0,122,8],[45.0,122,8],[46.0,122,8],[47.0,122,8],[48.0,122,8],[49.0,122,7],[50.0,122,1],[54.0,122,1],[85.0,122,1],[99.0,122,1],[100.0,122,1],[28.5,123,5],[29.5,123,5],[30.5,123,5],[31.5,123,7],[32.5,123,7],[33.5,123,8],[34.5,123,8],[35.5,123,8],[36.5,123,9],[37.5,123,9],[38.5,123,9],[39.5,123,9],[40.5,123,9],[41.5,123,9],[42.5,123,8],[43.5,123,9],[44.5,123,8],[45.5,123,8],[46.5,123,8],[47.5,123,8],[48.5,123,8],[49.5,123,8],[50.5,123,4],[97.5,123,1],[98.5,123,1],[99.5,123,1],[29.0,124,5],[30.0,124,6],[31.0,124,5],[32.0,124,6],[33.0,124,7],[34.0,124,7],[35.0,124,8],[36.0,124,8],[37.0,124,8],[38.0,124,9],[39.0,124,9],[40.0,124,9],[41.0,124,9],[42.0,124,8],[43.0,124,8],[44.0,124,8],[45.0,124,8],[46.0,124,8],[47.0,124,7],[48.0,124,5],[49.0,124,5],[50.0,124,5],[51.0,124,1],[76.0,124,1],[98.0,124,1],[106.0,124,1],[107.0,124,1],[29.5,125,1],[30.5,125,5],[31.5,125,5],[32.5,125,5],[33.5,125,6],[34.5,125,6],[35.5,125,7],[36.5,125,8],[37.5,125,8],[38.5,125,8],[39.5,125,9],[40.5,125,9],[41.5,125,9],[42.5,125,9],[43.5,125,8],[44.5,125,9],[45.5,125,6],[46.5,125,4],[47.5,125,6],[48.5,125,3],[49.5,125,1],[50.5,125,2],[51.5,125,3],[52.5,125,3],[97.5,125,1],[98.5,125,1],[30.0,126,1],[31.0,126,5],[32.0,126,4],[33.0,126,4],[34.0,126,6],[35.0,126,6],[36.0,126,7],[37.0,126,8],[38.0,126,8],[39.0,126,8],[40.0,126,9],[41.0,126,9],[42.0,126,9],[43.0,126,9],[44.0,126,8],[45.0,126,6],[46.0,126,5],[47.0,126,4],[49.0,126,1],[50.0,126,1],[52.0,126,3],[53.0,126,2],[90.0,126,1],[96.0,126,1],[97.0,126,1],[103.0,126,1],[31.5,127,1],[32.5,127,4],[33.5,127,4],[34.5,127,4],[35.5,127,5],[36.5,127,6],[37.5,127,7],[38.5,127,8],[39.5,127,8],[40.5,127,8],[41.5,127,8],[42.5,127,9],[43.5,127,9],[44.5,127,6],[45.5,127,3],[46.5,127,7],[47.5,127,3],[48.5,127,1],[49.5,127,2],[50.5,127,1],[51.5,127,1],[52.5,127,2],[53.5,127,2],[54.5,127,1],[73.5,127,1],[89.5,127,1],[90.5,127,1],[95.5,127,1],[102.5,127,1],[111.5,127,1],[33.0,128,2],[34.0,128,2],[35.0,128,3],[36.0,128,6],[37.0,128,7],[38.0,128,7],[39.0,128,8],[40.0,128,8],[41.0,128,8],[42.0,128,9],[43.0,128,9],[44.0,128,7],[45.0,128,7],[46.0,128,7],[47.0,128,2],[48.0,128,1],[49.0,128,2],[50.0,128,1],[51.0,128,1],[52.0,128,2],[53.0,128,1],[54.0,128,6],[55.0,128,2],[95.0,128,1],[35.5,129,4],[36.5,129,6],[37.5,129,6],[38.5,129,7],[39.5,129,7],[40.5,129,8],[41.5,129,8],[42.5,129,8],[43.5,129,8],[44.5,129,9],[45.5,129,9],[46.5,129,7],[47.5,129,5],[48.5,129,1],[49.5,129,2],[50.5,129,1],[51.5,129,3],[52.5,129,2],[53.5,129,2],[54.5,129,4],[55.5,129,4],[85.5,129,1],[86.5,129,1],[89.5,129,1],[107.5,129,1],[116.5,129,1],[36.0,130,4],[37.0,130,6],[38.0,130,6],[39.0,130,7],[40.0,130,7],[41.0,130,7],[42.0,130,8],[43.0,130,7],[44.0,130,3],[45.0,130,6],[46.0,130,9],[47.0,130,6],[49.0,130,2],[50.0,130,3],[51.0,130,5],[52.0,130,3],[53.0,130,1],[55.0,130,5],[84.0,130,1],[85.0,130,1],[88.0,130,1],[111.0,130,1],[118.0,130,1],[36.5,131,1],[37.5,131,5],[38.5,131,6],[39.5,131,7],[40.5,131,7],[41.5,131,8],[42.5,131,7],[43.5,131,8],[44.5,131,5],[45.5,131,4],[46.5,131,7],[47.5,131,5],[48.5,131,4],[49.5,131,2],[50.5,131,3],[51.5,131,3],[52.5,131,3],[53.5,131,2],[54.5,131,1],[55.5,131,5],[56.5,131,2],[70.5,131,1],[82.5,131,1],[83.5,131,1],[84.5,131,1],[106.5,131,1],[37.0,132,3],[38.0,132,6],[39.0,132,7],[40.0,132,8],[41.0,132,7],[42.0,132,5],[43.0,132,8],[44.0,132,7],[45.0,132,5],[46.0,132,3],[47.0,132,5],[48.0,132,5],[49.0,132,2],[50.0,132,1],[51.0,132,3],[52.0,132,4],[53.0,132,2],[54.0,132,1],[55.0,132,4],[56.0,132,5],[82.0,132,1],[83.0,132,1],[37.5,133,1],[38.5,133,6],[39.5,133,7],[40.5,133,8],[41.5,133,7],[42.5,133,1],[43.5,133,3],[44.5,133,4],[45.5,133,7],[46.5,133,5],[47.5,133,6],[48.5,133,5],[49.5,133,5],[50.5,133,2],[52.5,133,2],[53.5,133,1],[54.5,133,1],[55.5,133,5],[56.5,133,2],[81.5,133,1],[82.5,133,1],[38.0,134,4],[39.0,134,7],[40.0,134,6],[41.0,134,7],[42.0,134,5],[43.0,134,4],[44.0,134,4],[45.0,134,4],[46.0,134,6],[47.0,134,4],[48.0,134,7],[49.0,134,5],[50.0,134,6],[51.0,134,4],[52.0,134,1],[53.0,134,2],[54.0,134,3],[55.0,134,6],[56.0,134,2],[82.0,134,1],[38.5,135,1],[39.5,135,6],[40.5,135,3],[41.5,135,4],[42.5,135,1],[43.5,135,6],[44.5,135,4],[45.5,135,5],[46.5,135,6],[47.5,135,3],[48.5,135,6],[49.5,135,8],[50.5,135,6],[51.5,135,6],[52.5,135,6],[53.5,135,4],[54.5,135,7],[55.5,135,3],[56.5,135,5],[57.5,135,3],[81.5,135,1],[101.5,135,1],[39.0,136,3],[40.0,136,5],[41.0,136,5],[42.0,136,4],[43.0,136,3],[44.0,136,5],[45.0,136,5],[46.0,136,9],[47.0,136,5],[48.0,136,5],[49.0,136,2],[50.0,136,2],[51.0,136,2],[52.0,136,2],[53.0,136,1],[54.0,136,1],[55.0,136,4],[56.0,136,5],[57.0,136,6],[58.0,136,2],[81.0,136,1],[105.0,136,1],[38.5,137,2],[39.5,137,3],[40.5,137,2],[41.5,137,5],[42.5,137,6],[43.5,137,3],[44.5,137,4],[45.5,137,2],[46.5,137,2],[48.5,137,1],[49.5,137,1],[50.5,137,2],[51.5,137,2],[52.5,137,2],[53.5,137,3],[54.5,137,6],[55.5,137,7],[56.5,137,7],[57.5,137,7],[58.5,137,5],[38.0,138,1],[39.0,138,3],[40.0,138,5],[41.0,138,2],[42.0,138,5],[43.0,138,5],[44.0,138,7],[45.0,138,2],[47.0,138,4],[48.0,138,7],[49.0,138,7],[50.0,138,8],[51.0,138,8],[52.0,138,8],[53.0,138,8],[54.0,138,8],[55.0,138,8],[56.0,138,8],[57.0,138,7],[58.0,138,7],[59.0,138,4],[77.0,138,1],[40.5,139,5],[41.5,139,4],[42.5,139,3],[43.5,139,3],[44.5,139,4],[46.5,139,6],[47.5,139,8],[48.5,139,8],[49.5,139,8],[50.5,139,8],[51.5,139,8],[52.5,139,8],[53.5,139,8],[54.5,139,8],[55.5,139,8],[56.5,139,7],[57.5,139,7],[58.5,139,7],[59.5,139,6],[60.5,139,2],[39.0,140,2],[40.0,140,2],[41.0,140,3],[42.0,140,6],[43.0,140,3],[45.0,140,4],[46.0,140,7],[47.0,140,8],[48.0,140,8],[49.0,140,8],[50.0,140,8],[51.0,140,8],[52.0,140,8],[53.0,140,8],[54.0,140,8],[55.0,140,8],[56.0,140,8],[57.0,140,8],[58.0,140,7],[59.0,140,7],[60.0,140,5],[74.0,140,1],[75.0,140,1],[40.5,141,2],[41.5,141,2],[42.5,141,2],[43.5,141,1],[44.5,141,5],[45.5,141,7],[46.5,141,8],[47.5,141,8],[48.5,141,8],[49.5,141,8],[50.5,141,8],[51.5,141,8],[52.5,141,8],[53.5,141,9],[54.5,141,8],[55.5,141,8],[56.5,141,8],[57.5,141,8],[58.5,141,8],[59.5,141,7],[60.5,141,7],[61.5,141,3],[75.5,141,1],[40.0,142,1],[41.0,142,4],[43.0,142,2],[44.0,142,6],[45.0,142,7],[46.0,142,7],[47.0,142,8],[48.0,142,8],[49.0,142,8],[50.0,142,8],[51.0,142,8],[52.0,142,8],[53.0,142,9],[54.0,142,8],[55.0,142,8],[56.0,142,8],[57.0,142,8],[58.0,142,8],[59.0,142,7],[60.0,142,7],[61.0,142,6],[62.0,142,1],[40.5,143,1],[41.5,143,2],[43.5,143,5],[44.5,143,6],[45.5,143,7],[46.5,143,7],[47.5,143,8],[48.5,143,8],[49.5,143,8],[50.5,143,8],[51.5,143,8],[52.5,143,8],[53.5,143,8],[54.5,143,8],[55.5,143,8],[56.5,143,8],[57.5,143,8],[58.5,143,8],[59.5,143,7],[60.5,143,7],[61.5,143,7],[62.5,143,6],[93.5,143,1],[41.0,144,1],[42.0,144,1],[43.0,144,6],[44.0,144,7],[45.0,144,7],[46.0,144,7],[47.0,144,8],[48.0,144,7],[49.0,144,8],[50.0,144,8],[51.0,144,9],[52.0,144,8],[53.0,144,8],[54.0,144,8],[55.0,144,8],[56.0,144,8],[57.0,144,8],[58.0,144,8],[59.0,144,8],[60.0,144,8],[61.0,144,7],[62.0,144,6],[63.0,144,4],[42.5,145,1],[43.5,145,5],[44.5,145,7],[45.5,145,7],[46.5,145,7],[47.5,145,7],[48.5,145,8],[49.5,145,8],[50.5,145,8],[51.5,145,9],[52.5,145,8],[53.5,145,8],[54.5,145,8],[55.5,145,8],[56.5,145,8],[57.5,145,8],[58.5,145,8],[59.5,145,8],[60.5,145,8],[61.5,145,7],[62.5,145,7],[63.5,145,6],[64.5,145,2],[43.0,146,4],[44.0,146,6],[45.0,146,7],[46.0,146,7],[47.0,146,7],[48.0,146,8],[49.0,146,8],[50.0,146,8],[51.0,146,8],[52.0,146,8],[53.0,146,8],[54.0,146,9],[55.0,146,8],[56.0,146,8],[57.0,146,8],[58.0,146,8],[59.0,146,8],[60.0,146,7],[61.0,146,8],[62.0,146,7],[63.0,146,7],[64.0,146,6],[65.0,146,1],[91.0,146,1],[92.0,146,1],[94.0,146,1],[109.0,146,1],[110.0,146,1],[43.5,147,2],[44.5,147,5],[45.5,147,6],[46.5,147,6],[47.5,147,7],[48.5,147,7],[49.5,147,7],[50.5,147,8],[51.5,147,8],[52.5,147,8],[53.5,147,8],[54.5,147,8],[55.5,147,8],[56.5,147,8],[57.5,147,8],[58.5,147,8],[59.5,147,8],[60.5,147,8],[61.5,147,8],[62.5,147,8],[63.5,147,7],[64.5,147,7],[65.5,147,5],[92.5,147,1],[93.5,147,1],[105.5,147,1],[44.0,148,5],[45.0,148,6],[46.0,148,6],[47.0,148,7],[48.0,148,7],[49.0,148,7],[50.0,148,8],[51.0,148,8],[52.0,148,8],[53.0,148,8],[54.0,148,8],[55.0,148,8],[56.0,148,8],[57.0,148,8],[58.0,148,8],[59.0,148,8],[60.0,148,8],[61.0,148,7],[62.0,148,7],[63.0,148,8],[64.0,148,7],[65.0,148,6],[66.0,148,3],[98.0,148,1],[100.0,148,1],[104.0,148,1],[44.5,149,3],[45.5,149,6],[46.5,149,6],[47.5,149,6],[48.5,149,7],[49.5,149,7],[50.5,149,7],[51.5,149,8],[52.5,149,8],[53.5,149,8],[54.5,149,8],[55.5,149,8],[56.5,149,8],[57.5,149,8],[58.5,149,8],[59.5,149,8],[60.5,149,8],[61.5,149,8],[62.5,149,8],[63.5,149,8],[64.5,149,8],[65.5,149,7],[66.5,149,6],[67.5,149,1],[98.5,149,1],[99.5,149,1],[101.5,149,1],[102.5,149,1],[44.0,150,1],[45.0,150,5],[46.0,150,6],[47.0,150,6],[48.0,150,7],[49.0,150,7],[50.0,150,7],[51.0,150,8],[52.0,150,8],[53.0,150,8],[54.0,150,8],[55.0,150,8],[56.0,150,8],[57.0,150,8],[58.0,150,8],[59.0,150,8],[60.0,150,8],[61.0,150,8],[62.0,150,8],[63.0,150,8],[64.0,150,7],[65.0,150,7],[66.0,150,7],[67.0,150,6],[68.0,150,1],[45.5,151,4],[46.5,151,6],[47.5,151,6],[48.5,151,6],[49.5,151,7],[50.5,151,7],[51.5,151,8],[52.5,151,8],[53.5,151,8],[54.5,151,8],[55.5,151,8],[56.5,151,8],[57.5,151,8],[58.5,151,8],[59.5,151,8],[60.5,151,8],[61.5,151,8],[62.5,151,8],[63.5,151,8],[64.5,151,8],[65.5,151,7],[66.5,151,8],[67.5,151,7],[68.5,151,5],[45.0,152,2],[46.0,152,5],[47.0,152,6],[48.0,152,6],[49.0,152,7],[50.0,152,7],[51.0,152,8],[52.0,152,7],[53.0,152,7],[54.0,152,8],[55.0,152,8],[56.0,152,8],[57.0,152,8],[58.0,152,9],[59.0,152,8],[60.0,152,8],[61.0,152,9],[62.0,152,8],[63.0,152,8],[64.0,152,8],[65.0,152,8],[66.0,152,8],[67.0,152,7],[68.0,152,7],[69.0,152,4],[94.0,152,1],[95.0,152,1],[46.5,153,4],[47.5,153,5],[48.5,153,5],[49.5,153,7],[50.5,153,7],[51.5,153,7],[52.5,153,7],[53.5,153,7],[54.5,153,8],[55.5,153,7],[56.5,153,8],[57.5,153,8],[58.5,153,8],[59.5,153,8],[60.5,153,8],[61.5,153,8],[62.5,153,8],[63.5,153,8],[64.5,153,8],[65.5,153,8],[66.5,153,8],[67.5,153,8],[68.5,153,7],[69.5,153,7],[70.5,153,4],[93.5,153,1],[94.5,153,1],[46.0,154,3],[47.0,154,5],[48.0,154,6],[49.0,154,6],[50.0,154,7],[51.0,154,7],[52.0,154,7],[53.0,154,8],[54.0,154,7],[55.0,154,8],[56.0,154,8],[57.0,154,8],[58.0,154,8],[59.0,154,8],[60.0,154,8],[61.0,154,8],[62.0,154,8],[63.0,154,8],[64.0,154,8],[65.0,154,8],[66.0,154,8],[67.0,154,8],[68.0,154,8],[69.0,154,7],[70.0,154,6],[71.0,154,2],[90.0,154,1],[91.0,154,1],[46.5,155,1],[47.5,155,5],[48.5,155,6],[49.5,155,6],[50.5,155,7],[51.5,155,7],[52.5,155,7],[53.5,155,7],[54.5,155,7],[55.5,155,7],[56.5,155,8],[57.5,155,8],[58.5,155,8],[59.5,155,9],[60.5,155,8],[61.5,155,8],[62.5,155,8],[63.5,155,8],[64.5,155,8],[65.5,155,8],[66.5,155,8],[67.5,155,8],[68.5,155,8],[69.5,155,8],[70.5,155,7],[71.5,155,7],[72.5,155,3],[90.5,155,1],[41.0,156,1],[47.0,156,3],[48.0,156,5],[49.0,156,6],[50.0,156,6],[51.0,156,6],[52.0,156,7],[53.0,156,7],[54.0,156,7],[55.0,156,7],[56.0,156,8],[57.0,156,7],[58.0,156,8],[59.0,156,8],[60.0,156,8],[61.0,156,8],[62.0,156,8],[63.0,156,8],[64.0,156,8],[65.0,156,8],[66.0,156,8],[67.0,156,8],[68.0,156,8],[69.0,156,8],[70.0,156,8],[71.0,156,7],[72.0,156,7],[73.0,156,4],[38.5,157,1],[39.5,157,1],[41.5,157,2],[47.5,157,2],[48.5,157,5],[49.5,157,5],[50.5,157,6],[51.5,157,6],[52.5,157,7],[53.5,157,7],[54.5,157,7],[55.5,157,7],[56.5,157,7],[57.5,157,8],[58.5,157,8],[59.5,157,8],[60.5,157,8],[61.5,157,8],[62.5,157,8],[63.5,157,8],[64.5,157,8],[65.5,157,8],[66.5,157,8],[67.5,157,8],[68.5,157,8],[69.5,157,8],[70.5,157,8],[71.5,157,8],[72.5,157,7],[73.5,157,3],[75.5,157,1],[88.5,157,1],[90.5,157,1],[93.5,157,1],[94.5,157,1],[40.0,158,1],[41.0,158,1],[48.0,158,5],[49.0,158,5],[50.0,158,6],[51.0,158,7],[52.0,158,7],[53.0,158,7],[54.0,158,7],[55.0,158,7],[56.0,158,7],[57.0,158,7],[58.0,158,8],[59.0,158,8],[60.0,158,8],[61.0,158,8],[62.0,158,8],[63.0,158,8],[64.0,158,8],[65.0,158,8],[66.0,158,8],[67.0,158,8],[68.0,158,8],[69.0,158,8],[70.0,158,8],[71.0,158,8],[72.0,158,3],[88.0,158,1],[90.0,158,1],[96.0,158,1],[97.0,158,1],[98.0,158,1],[48.5,159,3],[49.5,159,6],[50.5,159,6],[51.5,159,6],[52.5,159,6],[53.5,159,6],[54.5,159,7],[55.5,159,7],[56.5,159,7],[57.5,159,7],[58.5,159,8],[59.5,159,8],[60.5,159,8],[61.5,159,8],[62.5,159,8],[63.5,159,8],[64.5,159,8],[65.5,159,8],[66.5,159,8],[67.5,159,8],[68.5,159,8],[69.5,159,8],[70.5,159,8],[71.5,159,5],[77.5,159,1],[111.5,159,1],[49.0,160,5],[50.0,160,5],[51.0,160,6],[52.0,160,6],[53.0,160,7],[54.0,160,7],[55.0,160,6],[56.0,160,7],[57.0,160,7],[58.0,160,7],[59.0,160,8],[60.0,160,8],[61.0,160,8],[62.0,160,8],[63.0,160,8],[64.0,160,8],[65.0,160,8],[66.0,160,8],[67.0,160,8],[68.0,160,8],[69.0,160,8],[70.0,160,7],[71.0,160,1],[97.0,160,1],[102.0,160,1],[49.5,161,3],[50.5,161,5],[51.5,161,6],[52.5,161,6],[53.5,161,7],[54.5,161,6],[55.5,161,6],[56.5,161,6],[57.5,161,7],[58.5,161,7],[59.5,161,7],[60.5,161,7],[61.5,161,8],[62.5,161,8],[63.5,161,8],[64.5,161,8],[65.5,161,9],[66.5,161,8],[67.5,161,8],[68.5,161,8],[69.5,161,8],[70.5,161,3],[77.5,161,1],[96.5,161,1],[97.5,161,1],[98.5,161,1],[99.5,161,1],[101.5,161,1],[103.5,161,1],[49.0,162,1],[50.0,162,5],[51.0,162,5],[52.0,162,6],[53.0,162,6],[54.0,162,7],[55.0,162,6],[56.0,162,7],[57.0,162,7],[58.0,162,7],[59.0,162,7],[60.0,162,7],[61.0,162,8],[62.0,162,8],[63.0,162,8],[64.0,162,8],[65.0,162,8],[66.0,162,8],[67.0,162,8],[68.0,162,8],[69.0,162,7],[76.0,162,1],[79.0,162,1],[82.0,162,1],[96.0,162,1],[98.0,162,1],[99.0,162,1],[100.0,162,1],[102.0,162,1],[50.5,163,3],[51.5,163,5],[52.5,163,6],[53.5,163,6],[54.5,163,6],[55.5,163,6],[56.5,163,6],[57.5,163,6],[58.5,163,6],[59.5,163,6],[60.5,163,7],[61.5,163,7],[62.5,163,8],[63.5,163,8],[64.5,163,8],[65.5,163,8],[66.5,163,8],[67.5,163,8],[68.5,163,8],[69.5,163,3],[79.5,163,1],[101.5,163,1],[102.5,163,1],[103.5,163,1],[50.0,164,1],[51.0,164,5],[52.0,164,5],[53.0,164,5],[54.0,164,6],[55.0,164,6],[56.0,164,7],[57.0,164,7],[58.0,164,7],[59.0,164,7],[60.0,164,7],[61.0,164,7],[62.0,164,7],[63.0,164,8],[64.0,164,8],[65.0,164,8],[66.0,164,8],[67.0,164,8],[68.0,164,7],[69.0,164,1],[75.0,164,1],[76.0,164,1],[85.0,164,1],[103.0,164,1],[104.0,164,1],[105.0,164,1],[51.5,165,4],[52.5,165,5],[53.5,165,6],[54.5,165,6],[55.5,165,6],[56.5,165,6],[57.5,165,6],[58.5,165,6],[59.5,165,6],[60.5,165,7],[61.5,165,7],[62.5,165,7],[63.5,165,7],[64.5,165,8],[65.5,165,8],[66.5,165,8],[67.5,165,8],[68.5,165,3],[70.5,165,1],[77.5,165,1],[78.5,165,1],[86.5,165,1],[105.5,165,1],[106.5,165,1],[51.0,166,2],[52.0,166,5],[53.0,166,6],[54.0,166,6],[55.0,166,6],[56.0,166,6],[57.0,166,6],[58.0,166,6],[59.0,166,6],[60.0,166,6],[61.0,166,7],[62.0,166,8],[63.0,166,8],[64.0,166,8],[65.0,166,8],[66.0,166,8],[67.0,166,7],[68.0,166,1],[73.0,166,1],[76.0,166,1],[82.0,166,1],[85.0,166,1],[105.0,166,1],[106.0,166,1],[51.5,167,1],[52.5,167,4],[53.5,167,6],[54.5,167,5],[55.5,167,6],[56.5,167,6],[57.5,167,6],[58.5,167,6],[59.5,167,6],[60.5,167,6],[61.5,167,6],[62.5,167,7],[63.5,167,7],[64.5,167,8],[65.5,167,8],[66.5,167,8],[67.5,167,5],[84.5,167,1],[85.5,167,1],[108.5,167,1],[52.0,168,3],[53.0,168,5],[54.0,168,5],[55.0,168,6],[56.0,168,6],[57.0,168,6],[58.0,168,6],[59.0,168,6],[60.0,168,6],[61.0,168,7],[62.0,168,7],[63.0,168,7],[64.0,168,7],[65.0,168,7],[66.0,168,7],[67.0,168,2],[75.0,168,1],[76.0,168,1],[80.0,168,1],[82.0,168,1],[83.0,168,1],[99.0,168,1],[108.0,168,1],[53.5,169,5],[54.5,169,5],[55.5,169,6],[56.5,169,6],[57.5,169,6],[58.5,169,6],[59.5,169,6],[60.5,169,6],[61.5,169,6],[62.5,169,6],[63.5,169,7],[64.5,169,7],[65.5,169,7],[66.5,169,6],[79.5,169,1],[82.5,169,1],[83.5,169,1],[87.5,169,1],[88.5,169,1],[91.5,169,1],[109.5,169,1],[53.0,170,4],[54.0,170,5],[55.0,170,5],[56.0,170,6],[57.0,170,6],[58.0,170,7],[59.0,170,6],[60.0,170,6],[61.0,170,6],[62.0,170,7],[63.0,170,7],[64.0,170,7],[65.0,170,7],[66.0,170,4],[82.0,170,1],[85.0,170,1],[86.0,170,1],[87.0,170,1],[91.0,170,1],[92.0,170,1],[98.0,170,1],[99.0,170,1],[101.0,170,1],[110.0,170,1],[53.5,171,1],[54.5,171,5],[55.5,171,5],[56.5,171,5],[57.5,171,6],[58.5,171,6],[59.5,171,6],[60.5,171,6],[61.5,171,7],[62.5,171,7],[63.5,171,7],[64.5,171,6],[65.5,171,7],[66.5,171,2],[77.5,171,1],[81.5,171,1],[85.5,171,1],[86.5,171,1],[87.5,171,1],[90.5,171,1],[102.5,171,1],[111.5,171,1],[38.0,172,1],[54.0,172,5],[55.0,172,5],[56.0,172,6],[57.0,172,6],[58.0,172,6],[59.0,172,6],[60.0,172,6],[61.0,172,7],[62.0,172,7],[63.0,172,7],[64.0,172,7],[65.0,172,5],[79.0,172,1],[84.0,172,1],[86.0,172,1],[90.0,172,1],[101.0,172,1]] };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // ---------- Toast ----------
+      const toastEl = document.getElementById('toast');
+      let toastTimer = 0;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2300);
+      }
+
+      // ---------- Live IST Clock (HH:MM:SS) ----------
+      const clockEl = document.getElementById('istClock');
+      function tickClock() {
+        if (!clockEl) return;
+        try {
+          clockEl.textContent = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(new Date());
+        } catch (_) {}
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // ---------- Theme Switch (Dark <-> Monochrome Light) ----------
+      const themeBtn = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('ak_theme', theme); } catch (_) {}
+        if (iconSun && iconMoon) {
+          iconSun.style.display = theme === 'light' ? 'block' : 'none';
+          iconMoon.style.display = theme === 'light' ? 'none' : 'block';
+        }
+      }
+      try {
+        const saved = localStorage.getItem('ak_theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      } catch (_) {}
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          applyTheme(cur === 'light' ? 'dark' : 'light');
+        });
+      }
+
+      // ---------- Unified Dot-Matrix Loader -> Hero Morph State ----------
+      const curtain = document.getElementById('loaderCurtain');
+      const ptBar = document.getElementById('ptBar');
+      const ptPct = document.getElementById('ptPct');
+      const ptLd = document.getElementById('ptLd');
+      const ptMeta = curtain ? curtain.querySelector('.pt-meta') : null;
+      const ptCols = Array.from(document.querySelectorAll('#ptCols i'));
+      const portraitDock = document.getElementById('portraitDock');
+      const portraitHud = document.getElementById('portraitHud');
+      const heroSideLeft = document.querySelector('#hero .side.left');
+      const heroSideRight = document.querySelector('#hero .side.right');
+
+      // Shared timeline state driving the dot-matrix canvas from Loader -> Hero
+      let loaderPhase = reducedMotion ? 'hero' : 'loading'; // 'loading' | 'docking' | 'hero'
+      let loaderProgress = reducedMotion ? 1 : 0;
+
+      if (reducedMotion || !curtain) {
+        if (curtain) curtain.classList.add('done');
+        if (portraitHud) portraitHud.classList.add('on');
+      } else {
+        document.documentElement.style.overflow = 'hidden';
+        window.scrollTo(0, 0);
+        if (heroSideLeft) heroSideLeft.style.opacity = '0';
+        if (heroSideRight) heroSideRight.style.opacity = '0';
+      }
+
+      // ---------- Per-letter Split & Reactive Hero Titles ----------
+      const titleChars = [];
+      document.querySelectorAll('[data-split="lines"] .line').forEach((lineEl) => {
+        const text = lineEl.textContent || '';
+        lineEl.textContent = '';
+        text.split(' ').forEach((w, wi, arr) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'word';
+          Array.from(w).forEach((ch) => {
+            const cSpan = document.createElement('span');
+            cSpan.className = 'char';
+            cSpan.textContent = ch;
+            wordSpan.appendChild(cSpan);
+            titleChars.push(cSpan);
+          });
+          lineEl.appendChild(wordSpan);
+          if (wi < arr.length - 1) lineEl.appendChild(document.createTextNode(' '));
+        });
+      });
+
+      if (!reducedMotion && finePointer && window.gsap) {
+        const heroEl = document.getElementById('hero');
+        if (heroEl) {
+          heroEl.addEventListener('pointermove', (e) => {
+            const R = 140;
+            for (const c of titleChars) {
+              const b = c.getBoundingClientRect();
+              const dx = e.clientX - (b.left + b.width / 2);
+              const dy = e.clientY - (b.top + b.height / 2);
+              const f = Math.max(0, 1 - Math.hypot(dx, dy) / R);
+              window.gsap.to(c, {
+                y: -f * 12,
+                skewX: f * -9 * Math.sign(dx || 1),
+                scale: 1 + f * 0.1,
+                duration: 0.4,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+          }, { passive: true });
+          heroEl.addEventListener('pointerleave', () => {
+            window.gsap.to(titleChars, { y: 0, skewX: 0, scale: 1, duration: 0.65, ease: 'elastic.out(1, 0.6)', overwrite: 'auto' });
+          });
+        }
+      }
+
+      // ---------- Typewriter Rotating Subtitle ----------
+      const rotEl = document.getElementById('rotWord');
+      const phrases = ['Android Apps.', 'AGSL Shaders.', 'MCP Tooling.', 'Open Source.'];
+      if (rotEl && !reducedMotion) {
+        let pIdx = 0;
+        let cIdx = phrases[0].length;
+        let deleting = true;
+        setTimeout(function typeStep() {
+          const cur = phrases[pIdx];
+          if (deleting) {
+            cIdx--;
+            rotEl.textContent = cur.slice(0, cIdx);
+            if (cIdx <= 0) {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(typeStep, 260);
+              return;
+            }
+            setTimeout(typeStep, 42);
+          } else {
+            cIdx++;
+            rotEl.textContent = cur.slice(0, cIdx);
+            if (cIdx >= cur.length) {
+              deleting = true;
+              setTimeout(typeStep, 1700);
+              return;
+            }
+            setTimeout(typeStep, 72);
+          }
+        }, 1800);
+      }
+
+      // ---------- Lenis Smooth Scroll + Navbar + Scroll Progress ----------
+      const navbar = document.getElementById('navbar');
+      const progressBar = document.getElementById('progressBar');
+      function updateScrollUI() {
+        if (navbar) navbar.classList.toggle('sc', window.scrollY > 24);
+        if (progressBar) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        }
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      if (!reducedMotion && typeof window.Lenis === 'function') {
+        const lenis = new window.Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        function rafLenis(time) {
+          lenis.raf(time);
+          requestAnimationFrame(rafLenis);
+        }
+        requestAnimationFrame(rafLenis);
+      }
+
+      // ---------- Global Spotlight, Custom Cursor, Card 3D Tilt, Magnetic CTAs ----------
+      if (!reducedMotion && finePointer) {
+        const spot = document.getElementById('spot');
+        const ring = document.getElementById('curRing');
+        const dot = document.getElementById('curDot');
+        const curLbl = document.getElementById('curLbl');
+        const pos = { x: innerWidth / 2, y: -400 };
+        const rp = { x: pos.x, y: pos.y };
+        let moved = false;
+
+        window.addEventListener('pointermove', (e) => {
+          pos.x = e.clientX;
+          pos.y = e.clientY;
+          if (!moved && ring && dot) {
+            moved = true;
+            rp.x = pos.x;
+            rp.y = pos.y;
+            ring.classList.add('on');
+            dot.classList.add('on');
+          }
+        }, { passive: true });
+
+        document.documentElement.addEventListener('pointerleave', () => {
+          if (ring) ring.classList.remove('on');
+          if (dot) dot.classList.remove('on');
+          moved = false;
+        });
+
+        function curLoop() {
+          if (spot) {
+            spot.style.transform = `translate3d(${pos.x - 260}px, ${pos.y - 260}px, 0)`;
+            spot.style.backgroundPosition = `${260 - pos.x}px ${260 - pos.y}px`;
+          }
+          rp.x += (pos.x - rp.x) * 0.2;
+          rp.y += (pos.y - rp.y) * 0.2;
+          if (ring) ring.style.transform = `translate3d(${rp.x}px, ${rp.y}px, 0)`;
+          if (dot) dot.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+          requestAnimationFrame(curLoop);
+        }
+        requestAnimationFrame(curLoop);
+
+        document.addEventListener('pointerover', (e) => {
+          if (!ring || !curLbl) return;
+          const cardEl = e.target.closest('[data-cur]');
+          if (cardEl) {
+            ring.classList.add('v');
+            ring.classList.remove('h');
+            curLbl.textContent = cardEl.dataset.cur || '';
+            return;
+          }
+          ring.classList.remove('v');
+          ring.classList.toggle('h', !!e.target.closest('a,button,.cloud button'));
+        });
+        document.addEventListener('pointerdown', () => ring && ring.classList.add('dn'));
+        document.addEventListener('pointerup', () => ring && ring.classList.remove('dn'));
+
+        // Card 3D tilt + spotlight
+        document.querySelectorAll('.card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            card.style.setProperty('--rx', ((0.5 - y) * 5.5).toFixed(2) + 'deg');
+            card.style.setProperty('--ry', ((x - 0.5) * 5.5).toFixed(2) + 'deg');
+            card.style.setProperty('--px', ((0.5 - x) * 14).toFixed(1) + 'px');
+            card.style.setProperty('--py', ((0.5 - y) * 10).toFixed(1) + 'px');
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+            card.style.setProperty('--px', '0px');
+            card.style.setProperty('--py', '0px');
+          });
+        });
+
+        // Magnetic CTAs
+        document.querySelectorAll('.cta, .cta-ghost, .nav-cta, .theme-btn').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.24}px)`;
+          });
+          btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+        });
+      }
+
+      // ---------- Mobile Menu ----------
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener('click', () => {
+          const open = mobileMenu.classList.toggle('open');
+          burgerBtn.classList.toggle('open', open);
+          burgerBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.querySelectorAll('.m-link').forEach((a) => {
+          a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            burgerBtn.classList.remove('open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // ---------- Scroll Reveal & Active Nav ----------
+      const rvObserver = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            rvObserver.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.rv').forEach((el) => rvObserver.observe(el));
+
+      const navSections = Array.from(document.querySelectorAll('section[id]'));
+      const navLinks = document.querySelectorAll('.nav-a');
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            const id = en.target.getAttribute('id');
+            navLinks.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === `#${id}`));
+          }
+        });
+      }, { rootMargin: '-32% 0px -55% 0px' });
+      navSections.forEach((s) => spy.observe(s));
+
+      // ---------- Scroll-Reactive Marquee ----------
+      const mqEl = document.getElementById('marqueeTrack');
+      if (mqEl && !reducedMotion) {
+        let mx = 0;
+        let dir = -1;
+        let vel = 0;
+        let lastY = window.scrollY;
+        let mqPaused = false;
+        window.addEventListener('scroll', () => {
+          const d = window.scrollY - lastY;
+          lastY = window.scrollY;
+          vel = Math.max(-36, Math.min(36, d));
+          if (d) dir = d > 0 ? -1 : 1;
+        }, { passive: true });
+        new IntersectionObserver(([en]) => {
+          mqPaused = !en.isIntersecting;
+          lastY = window.scrollY;
+        }, { rootMargin: '120px' }).observe(mqEl);
+        (function mqLoop() {
+          if (!mqPaused) {
+            vel *= 0.92;
+            mx += dir * (0.7 + Math.abs(vel) * 0.35);
+            const half = mqEl.scrollWidth / 2;
+            if (half > 0) {
+              if (mx <= -half) mx += half;
+              if (mx > 0) mx -= half;
+              mqEl.style.transform = `translate3d(${mx}px, 0, 0)`;
+            }
+          }
+          requestAnimationFrame(mqLoop);
+        })();
+      }
+
+      // =========================================================================
+      // HD HEX DOT PORTRAIT + REVERSE THANOS SNAP INTRO + LIQUID FINGER PHYSICS
+      // =========================================================================
+      const portraitRoot = document.getElementById('portraitRoot');
+      const dotCanvas = document.getElementById('dotCanvas');
+      const replayBtn = document.getElementById('replayBtn');
+      const hudStatus = document.getElementById('hudStatus');
+
+      if (portraitRoot && dotCanvas) {
+        const ctx = dotCanvas.getContext('2d');
+        const ROW = 0.866;
+        const GW = PORTRAIT_HEX.w;
+        const GH = PORTRAIT_HEX.h * ROW;
+        const N = PORTRAIT_HEX.d.length;
+
+        const hx = new Float32Array(N);
+        const hy = new Float32Array(N);
+        const sRaw = new Uint8Array(N);
+        const sz = new Float32Array(N);
+        const bucket = new Uint8Array(N);
+        const dotBucket = new Int8Array(N);
+        const dotScale = new Float32Array(N);
+        const homeX = new Float32Array(N);
+        const homeY = new Float32Array(N);
+        const px = new Float32Array(N);
+        const py = new Float32Array(N);
+        const vx = new Float32Array(N);
+        const vy = new Float32Array(N);
+        const dustX = new Float32Array(N);
+        const dustY = new Float32Array(N);
+        const perpX = new Float32Array(N);
+        const perpY = new Float32Array(N);
+        const turbAmp = new Float32Array(N);
+        const turbFreq = new Float32Array(N);
+        const turbPhase = new Float32Array(N);
+        const dl = new Float32Array(N);
+        const snapDl = new Float32Array(N);
+        const isSpark = new Uint8Array(N);
+
+        // Deterministic seeded per-dot values (stable across frames and resizes)
+        const seedRand = (idx, salt) => {
+          const v = Math.sin((idx + 1) * 12.9898 + salt * 78.233) * 43758.5453;
+          return v - Math.floor(v);
+        };
+
+        for (let i = 0; i < N; i++) {
+          const [gx, gy, s] = PORTRAIT_HEX.d[i];
+          hx[i] = gx;
+          hy[i] = gy * ROW;
+          sRaw[i] = s;
+        }
+
+        const DARK_BUCKETS = [
+          'rgba(255,255,255,0.42)',
+          'rgba(255,255,255,0.62)',
+          'rgba(255,255,255,0.78)',
+          'rgba(255,255,255,0.92)',
+          'rgba(255,255,255,1.00)'
+        ];
+        const LIGHT_BUCKETS = [
+          'rgba(8,8,10,0.34)',
+          'rgba(8,8,10,0.54)',
+          'rgba(8,8,10,0.74)',
+          'rgba(8,8,10,0.90)',
+          'rgba(8,8,10,1.00)'
+        ];
+
+        let W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0, hoverR = 95;
+        let introDone = false;
+        let animMode = 'assembling'; // 'assembling' | 'snapping' | 'settled'
+        let t0 = performance.now();
+        let lastInvert = null;
+        const waves = [];
+
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+        function readPalette() {
+          const cs = getComputedStyle(document.documentElement);
+          const color = cs.getPropertyValue('--dot-color').trim() || '#ffffff';
+          const invert = cs.getPropertyValue('--dot-invert').trim() === '1';
+          if (invert !== lastInvert) {
+            lastInvert = invert;
+            for (let i = 0; i < N; i++) {
+              const norm = sRaw[i] / 9;
+              if (invert) {
+                const ink = 1 - norm;
+                sz[i] = ink;
+                bucket[i] = Math.min(4, Math.floor(ink * 4.99));
+              } else {
+                sz[i] = norm;
+                bucket[i] = Math.min(4, Math.floor(norm * 4.99));
+              }
+            }
+          }
+          return {
+            color,
+            invert,
+            buckets: invert ? LIGHT_BUCKETS : DARK_BUCKETS,
+            fillFactor: invert ? 0.39 : 0.42,
+            minFrac: invert ? 0.16 : 0.30
+          };
+        }
+
+        function layoutPortrait() {
+          const r = portraitRoot.getBoundingClientRect();
+          const boxW = portraitRoot.classList.contains('floating')
+            ? parseFloat(portraitRoot.style.width) || r.width
+            : r.width;
+          const boxH = portraitRoot.classList.contains('floating')
+            ? parseFloat(portraitRoot.style.height) || r.height
+            : r.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = Math.max(1, boxW);
+          H = Math.max(1, boxH);
+          dotCanvas.width = Math.round(W * dpr);
+          dotCanvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scale = Math.min(W / GW, H / GH) * 0.95;
+          ox = (W - GW * scale) / 2;
+          oy = (H - GH * scale) / 2;
+          hoverR = GH * scale * 0.20;
+
+          const baseWindAngle = -Math.PI * 0.24; // up and to the right
+          for (let i = 0; i < N; i++) {
+            const nx = ox + hx[i] * scale;
+            const ny = oy + hy[i] * scale;
+            if (introDone && animMode === 'settled') {
+              px[i] += nx - homeX[i];
+              py[i] += ny - homeY[i];
+            }
+            homeX[i] = nx;
+            homeY[i] = ny;
+
+            // Seeded wind vector (up-right), distance 120..420px, perpendicular turbulence
+            const r1 = seedRand(i, 1);
+            const r2 = seedRand(i, 2);
+            const r3 = seedRand(i, 3);
+            const r4 = seedRand(i, 4);
+            const r5 = seedRand(i, 5);
+            const r6 = seedRand(i, 6);
+
+            const angle = baseWindAngle + (r1 - 0.5) * 0.48;
+            const wx = Math.cos(angle);
+            const wy = Math.sin(angle);
+            const dist = 120 + r2 * 300;
+            dustX[i] = nx + wx * dist;
+            dustY[i] = ny + wy * dist;
+            perpX[i] = -wy;
+            perpY[i] = wx;
+
+            turbAmp[i] = (14 + r3 * 24) * (i % 2 === 0 ? 1 : -1);
+            turbFreq[i] = Math.PI * (2.0 + r4 * 1.8);
+            turbPhase[i] = r5 * Math.PI * 2;
+
+            // Diagonal wave: top-right (0) -> bottom-left (1) for reverse snap assembly
+            const normX = hx[i] / GW;
+            const normY = hy[i] / GH;
+            const diag = (1 - normX) * 0.5 + normY * 0.5;
+            const spark = (sRaw[i] >= 7 && r6 < 0.22) ? 1 : 0;
+            isSpark[i] = spark;
+            dl[i] = Math.max(0, Math.min(0.56, diag * 0.48 + r5 * 0.08 - (spark ? 0.09 : 0)));
+            // Opposite wave for forward Thanos snap: bottom-left (0) -> top-right (1)
+            snapDl[i] = Math.max(0, Math.min(0.50, (1 - diag) * 0.42 + r6 * 0.08));
+          }
+        }
+
+        function seedReverseSnapIntro() {
+          introDone = false;
+          animMode = 'assembling';
+          t0 = performance.now();
+          for (let i = 0; i < N; i++) {
+            px[i] = dustX[i];
+            py[i] = dustY[i];
+            vx[i] = 0;
+            vy[i] = 0;
+          }
+          if (hudStatus) hudStatus.textContent = 'ASSEMBLING...';
+        }
+
+        function startForwardSnapThenReassemble() {
+          introDone = false;
+          animMode = 'snapping';
+          t0 = performance.now();
+          ptr.active = false;
+          for (let i = 0; i < N; i++) {
+            px[i] = homeX[i];
+            py[i] = homeY[i];
+            vx[i] = 0;
+            vy[i] = 0;
+          }
+          if (hudStatus) hudStatus.textContent = 'SNAPPING...';
+        }
+
+        const ptr = { x: -9999, y: -9999, lastX: -9999, lastY: -9999, vx: 0, vy: 0, speed: 0, active: false };
+
+        function setPtr(e) {
+          if (loaderPhase !== 'hero' || animMode !== 'settled') return;
+          const r = portraitRoot.getBoundingClientRect();
+          const nx = e.clientX - r.left;
+          const ny = e.clientY - r.top;
+          if (ptr.active) {
+            ptr.vx = Math.max(-32, Math.min(32, nx - ptr.lastX));
+            ptr.vy = Math.max(-32, Math.min(32, ny - ptr.lastY));
+            ptr.speed = Math.hypot(ptr.vx, ptr.vy);
+          } else {
+            ptr.vx = 0;
+            ptr.vy = 0;
+            ptr.speed = 0;
+          }
+          ptr.x = nx;
+          ptr.y = ny;
+          ptr.lastX = nx;
+          ptr.lastY = ny;
+          ptr.active = true;
+          if (hudStatus) hudStatus.textContent = 'TOUCH FIELD ACTIVE';
+        }
+
+        portraitRoot.addEventListener('pointerdown', (e) => {
+          if (loaderPhase !== 'hero' || animMode !== 'settled') return;
+          if (portraitRoot.setPointerCapture) {
+            try { portraitRoot.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          setPtr(e);
+          const maxR = Math.max(W, H) * 0.72;
+          waves.push({ x: ptr.x, y: ptr.y, t: performance.now(), maxR });
+        });
+
+        portraitRoot.addEventListener('pointermove', (e) => {
+          if (loaderPhase !== 'hero' || animMode !== 'settled') return;
+          if (e.pointerType === 'touch' && !ptr.active) return;
+          setPtr(e);
+        });
+
+        const clearPtr = () => {
+          ptr.active = false;
+          ptr.vx = 0;
+          ptr.vy = 0;
+          ptr.speed = 0;
+          if (hudStatus && introDone && animMode === 'settled') hudStatus.textContent = 'TOUCH & DRAG DOTS';
+        };
+        portraitRoot.addEventListener('pointerup', clearPtr);
+        portraitRoot.addEventListener('pointercancel', clearPtr);
+        portraitRoot.addEventListener('pointerleave', clearPtr);
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (loaderPhase !== 'hero') return;
+            layoutPortrait();
+            startForwardSnapThenReassemble();
+          });
+        }
+
+        // Float portraitRoot in center of loader screen when loading, then dock into Hero
+        let floatTransform = 'none';
+        if (!reducedMotion && curtain && portraitDock && loaderPhase === 'loading') {
+          const dockRect = portraitDock.getBoundingClientRect();
+          const targetH = Math.min(window.innerHeight * 0.56, dockRect.height * 0.94, (window.innerWidth * 0.84) / 0.847);
+          const s0 = dockRect.height > 0 ? targetH / dockRect.height : 0.8;
+          const dx = (window.innerWidth / 2) - (dockRect.left + dockRect.width / 2);
+          const dy = (window.innerHeight * 0.49) - (dockRect.top + dockRect.height / 2);
+          floatTransform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s0.toFixed(4)})`;
+
+          portraitRoot.classList.add('floating');
+          portraitRoot.style.left = `${dockRect.left}px`;
+          portraitRoot.style.top = `${dockRect.top}px`;
+          portraitRoot.style.width = `${dockRect.width}px`;
+          portraitRoot.style.height = `${dockRect.height}px`;
+          portraitRoot.style.transform = floatTransform;
+          document.body.appendChild(portraitRoot);
+        }
+
+        readPalette();
+        layoutPortrait();
+        seedReverseSnapIntro();
+
+        if (reducedMotion) {
+          for (let i = 0; i < N; i++) { px[i] = homeX[i]; py[i] = homeY[i]; }
+          introDone = true;
+          animMode = 'settled';
+          loaderPhase = 'hero';
+        }
+
+        // Orchestrate 0% -> 100% Reverse-Snap Assembly on Loader -> Seamless Glide to Hero
+        let loaderDoneFlag = false;
+        let loaderRaf = 0;
+        let pauseTimer = 0;
+        let failsafeTimer = 0;
+        let activeGlide = null;
+
+        function finishLoaderToHero(instant) {
+          if (loaderDoneFlag) return;
+          loaderDoneFlag = true;
+          if (loaderRaf) cancelAnimationFrame(loaderRaf);
+          if (pauseTimer) clearTimeout(pauseTimer);
+          if (failsafeTimer) clearTimeout(failsafeTimer);
+          if (activeGlide) {
+            try { activeGlide.cancel(); } catch (_) {}
+          }
+
+          loaderProgress = 1;
+          introDone = true;
+          animMode = 'settled';
+          loaderPhase = 'hero';
+          for (let i = 0; i < N; i++) {
+            px[i] = homeX[i];
+            py[i] = homeY[i];
+            vx[i] = 0;
+            vy[i] = 0;
+          }
+
+          portraitRoot.classList.remove('floating');
+          portraitRoot.style.left = '';
+          portraitRoot.style.top = '';
+          portraitRoot.style.width = '';
+          portraitRoot.style.height = '';
+          portraitRoot.style.transform = '';
+          if (portraitDock && portraitRoot.parentNode !== portraitDock) {
+            portraitDock.appendChild(portraitRoot);
+          }
+          if (heroSideLeft) heroSideLeft.style.opacity = '1';
+          if (heroSideRight) heroSideRight.style.opacity = '1';
+          document.documentElement.style.overflow = '';
+          if (curtain) curtain.classList.add('done');
+          if (portraitHud) portraitHud.classList.add('on');
+          if (hudStatus) hudStatus.textContent = 'TOUCH & DRAG DOTS';
+          if (instant) layoutPortrait();
+        }
+
+        if (!reducedMotion && curtain && loaderPhase === 'loading') {
+          const tLoadStart = performance.now();
+          const loadDur = 2400;
+
+          // 9-second failsafe so loader can never stick permanently
+          failsafeTimer = setTimeout(() => finishLoaderToHero(true), 9000);
+
+          // Click or tap anywhere on the loader skips straight to final Hero state
+          curtain.addEventListener('click', () => finishLoaderToHero(true), { once: true });
+
+          function tickUnifiedLoader(now) {
+            if (loaderDoneFlag) return;
+            const p = Math.min(1, (now - tLoadStart) / loadDur);
+            loaderProgress = p;
+            if (ptPct) ptPct.textContent = String(Math.round(p * 100));
+            if (ptBar) ptBar.style.transform = `scaleX(${p})`;
+
+            if (p < 1) {
+              loaderRaf = requestAnimationFrame(tickUnifiedLoader);
+            } else {
+              introDone = true;
+              animMode = 'settled';
+              // 240ms pause at 100% before gliding into Hero dock
+              pauseTimer = setTimeout(() => {
+                if (loaderDoneFlag) return;
+                loaderPhase = 'docking';
+                if (ptLd) {
+                  ptLd.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-24px)' }], {
+                    duration: 340,
+                    easing: 'ease',
+                    fill: 'forwards'
+                  });
+                }
+                if (ptMeta) {
+                  ptMeta.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px)' }], {
+                    duration: 300,
+                    easing: 'ease',
+                    fill: 'forwards'
+                  });
+                }
+
+                ptCols.forEach((col, idx) => {
+                  col.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], {
+                    duration: 720,
+                    delay: 110 + idx * 55,
+                    easing: 'cubic-bezier(0.76, 0, 0.24, 1)',
+                    fill: 'forwards'
+                  });
+                });
+
+                [heroSideLeft, heroSideRight].forEach((side, idx) => {
+                  if (!side) return;
+                  side.animate(
+                    [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 760, delay: 260 + idx * 110, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                  );
+                });
+
+                activeGlide = portraitRoot.animate(
+                  [{ transform: floatTransform }, { transform: 'translate3d(0px, 0px, 0) scale(1)' }],
+                  { duration: 920, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                );
+
+                activeGlide.finished.catch(() => {}).then(() => finishLoaderToHero(false));
+              }, 240);
+            }
+          }
+          loaderRaf = requestAnimationFrame(tickUnifiedLoader);
+        }
+
+        let running = true;
+        let last = performance.now();
+        const replayIntroMs = 2400;
+        const snapOutMs = 1600;
+
+        function renderFrame(now) {
+          if (running) requestAnimationFrame(renderFrame);
+          const dt = Math.min(2.2, (now - last) / 16.67);
+          last = now;
+
+          if (animMode === 'snapping') {
+            const sp = Math.min(1, (now - t0) / snapOutMs);
+            if (sp >= 1) {
+              seedReverseSnapIntro();
+              if (hudStatus) hudStatus.textContent = 'REASSEMBLING...';
+            }
+          } else if (animMode === 'assembling') {
+            const ipCheck = loaderPhase === 'loading'
+              ? loaderProgress
+              : Math.min(1, (now - t0) / replayIntroMs);
+            if (loaderPhase !== 'loading' && ipCheck >= 1) {
+              introDone = true;
+              animMode = 'settled';
+              if (hudStatus && !ptr.active) hudStatus.textContent = 'TOUCH & DRAG DOTS';
+            }
+          }
+
+          ctx.clearRect(0, 0, W, H);
+          const pal = readPalette();
+
+          ptr.vx *= 0.86;
+          ptr.vy *= 0.86;
+          ptr.speed *= 0.86;
+
+          for (let w = waves.length - 1; w >= 0; w--) {
+            waves[w].p = (now - waves[w].t) / 950;
+            if (waves[w].p >= 1) waves.splice(w, 1);
+          }
+
+          const base = scale * pal.fillFactor;
+          const R = hoverR;
+          const R2 = R * R;
+          const tm = now / 1000;
+          const damp = Math.pow(0.83, dt);
+          const springK = 0.085 * dt;
+          const swirlFactor = Math.min(1.6, ptr.speed * 0.08);
+          const ip = loaderPhase === 'loading'
+            ? loaderProgress
+            : Math.min(1, (now - t0) / replayIntroMs);
+          const sp = Math.min(1, (now - t0) / snapOutMs);
+
+          // Step 1: Physics & Reverse/Forward Snap trajectory
+          for (let i = 0; i < N; i++) {
+            if (animMode === 'assembling') {
+              const local = Math.min(1, Math.max(0, (ip - dl[i]) / (1 - dl[i] + 1e-4)));
+              if (local <= 0) {
+                px[i] = dustX[i];
+                py[i] = dustY[i];
+                dotBucket[i] = -1;
+                dotScale[i] = 0;
+              } else {
+                const u = easeOut(local);
+                const wobble = Math.sin(u * turbFreq[i] + turbPhase[i]) * turbAmp[i] * (1 - u);
+                px[i] = dustX[i] + (homeX[i] - dustX[i]) * u + perpX[i] * wobble;
+                py[i] = dustY[i] + (homeY[i] - dustY[i]) * u + perpY[i] * wobble;
+
+                let sMult = (isSpark[i] ? 0.42 : 0.30) + (isSpark[i] ? 0.58 : 0.70) * local;
+                if (local > 0.94 && local < 1.0) {
+                  sMult *= 1 + Math.sin(((local - 0.94) / 0.06) * Math.PI) * 0.16;
+                }
+                dotScale[i] = sMult;
+                const fadeFrac = Math.min(1, local * (isSpark[i] ? 1.8 : 1.45));
+                dotBucket[i] = Math.min(4, Math.floor(bucket[i] * fadeFrac));
+              }
+              vx[i] = 0;
+              vy[i] = 0;
+            } else if (animMode === 'snapping') {
+              const local = Math.min(1, Math.max(0, (sp - snapDl[i]) / (1 - snapDl[i] + 1e-4)));
+              if (local <= 0) {
+                px[i] = homeX[i];
+                py[i] = homeY[i];
+                dotBucket[i] = bucket[i];
+                dotScale[i] = 1;
+              } else {
+                const fadeOut = 1 - local * 1.12;
+                if (fadeOut <= 0) {
+                  dotBucket[i] = -1;
+                  dotScale[i] = 0;
+                } else {
+                  const u = local * local * local; // ease-in cubic into the wind
+                  const wobble = Math.sin(local * turbFreq[i] + turbPhase[i]) * turbAmp[i] * local;
+                  px[i] = homeX[i] + (dustX[i] - homeX[i]) * u + perpX[i] * wobble;
+                  py[i] = homeY[i] + (dustY[i] - homeY[i]) * u + perpY[i] * wobble;
+                  dotScale[i] = 1 - 0.72 * local;
+                  dotBucket[i] = Math.min(4, Math.floor(bucket[i] * fadeOut));
+                }
+              }
+              vx[i] = 0;
+              vy[i] = 0;
+            } else {
+              let ax = (homeX[i] - px[i]) * springK;
+              let ay = (homeY[i] - py[i]) * springK;
+
+              if (ptr.active) {
+                const dx = px[i] - ptr.x;
+                const dy = py[i] - ptr.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < R2) {
+                  const d = Math.sqrt(d2) + 0.001;
+                  const f = 1 - d / R;
+                  const f2 = f * f;
+                  const ux = dx / d;
+                  const uy = dy / d;
+                  const push = f2 * 3.4 * dt;
+                  ax += ux * push + ptr.vx * f2 * 0.52 - uy * f2 * swirlFactor * 1.4;
+                  ay += uy * push + ptr.vy * f2 * 0.52 + ux * f2 * swirlFactor * 1.4;
+                }
+              }
+
+              for (let w = 0; w < waves.length; w++) {
+                const wv = waves[w];
+                const waveR = wv.maxR * easeOut(wv.p);
+                const dx = px[i] - wv.x;
+                const dy = py[i] - wv.y;
+                const d = Math.hypot(dx, dy);
+                const band = 26;
+                const diff = Math.abs(d - waveR);
+                if (diff < band && d > 0.01) {
+                  const wf = (1 - diff / band) * (1 - wv.p) * 3.2 * dt;
+                  ax += (dx / d) * wf;
+                  ay += (dy / d) * wf;
+                }
+              }
+
+              vx[i] = (vx[i] + ax) * damp;
+              vy[i] = (vy[i] + ay) * damp;
+              px[i] += vx[i] * dt;
+              py[i] += vy[i] * dt;
+              dotBucket[i] = bucket[i];
+              dotScale[i] = 1;
+            }
+          }
+
+          // Step 2: Crisp 5-bucket alpha batch render (bright dark mode / black-ink light mode)
+          const mf = pal.minFrac;
+          for (let b = 0; b < 5; b++) {
+            ctx.fillStyle = pal.buckets[b];
+            ctx.beginPath();
+            for (let i = 0; i < N; i++) {
+              if (dotBucket[i] !== b) continue;
+              const localScale = dotScale[i];
+              if (localScale <= 0) continue;
+
+              let boost = 0;
+              if (ptr.active) {
+                const dist = Math.hypot(px[i] - ptr.x, py[i] - ptr.y);
+                if (dist < R) boost = 1 - dist / R;
+              }
+
+              const shimmer = reducedMotion ? 0 : Math.sin(tm * 1.45 - hy[i] * 0.055 + hx[i] * 0.03) * 0.07;
+              const r = base * (mf + (1 - mf) * sz[i]) * (1 + shimmer + boost * 0.55) * localScale;
+              if (r < 0.14) continue;
+              ctx.moveTo(px[i] + r, py[i]);
+              ctx.arc(px[i], py[i], r, 0, 6.2832);
+            }
+            ctx.fill();
+          }
+
+          // Crisp shockwave halo
+          for (let w = 0; w < waves.length; w++) {
+            const wv = waves[w];
+            const rr = wv.maxR * easeOut(wv.p);
+            ctx.save();
+            ctx.globalAlpha = (1 - wv.p) * 0.35;
+            ctx.strokeStyle = pal.color;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.arc(wv.x, wv.y, rr, 0, 6.2832);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(renderFrame);
+
+        let rTimer = 0;
+        new ResizeObserver(() => {
+          if (loaderPhase !== 'hero') return;
+          clearTimeout(rTimer);
+          rTimer = setTimeout(layoutPortrait, 60);
+        }).observe(portraitRoot);
+
+        new IntersectionObserver(([en]) => {
+          const vis = en.isIntersecting || loaderPhase !== 'hero';
+          if (vis && !running) {
+            running = true;
+            last = performance.now();
+            requestAnimationFrame(renderFrame);
+          }
+          running = vis;
+        }, { threshold: 0.01 }).observe(portraitRoot);
+      }
+
+      // ---------- Live GitHub Contribution Heatmap (Real Data + Neighbor Glow) ----------
+      const hmGrid = document.getElementById('heatmapGrid');
+      const ghTotalEl = document.getElementById('ghTotal');
+      const ghStreakEl = document.getElementById('ghStreak');
+      const ghNoteEl = document.getElementById('ghNote');
+      const heroCommitCountEl = document.getElementById('heroCommitCount');
+      const hmTip = document.getElementById('hmTip');
+
+      function renderHeatmap(days, isLive) {
+        if (!hmGrid || !days.length) return;
+        let tot = 0, run = 0, best = 0;
+        days.forEach((d) => {
+          tot += d.count;
+          run = d.count > 0 ? run + 1 : 0;
+          if (run > best) best = run;
+        });
+        if (ghTotalEl) ghTotalEl.textContent = String(tot);
+        if (ghStreakEl) ghStreakEl.textContent = String(best);
+        if (heroCommitCountEl) heroCommitCountEl.textContent = `${tot}+`;
+
+        const first = days[0];
+        const off = first ? new Date(first.date + 'T00:00:00Z').getUTCDay() : 0;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < off; i++) {
+          const pad = document.createElement('i');
+          pad.style.visibility = 'hidden';
+          frag.appendChild(pad);
+        }
+        days.forEach((d) => {
+          const cell = document.createElement('i');
+          cell.setAttribute('data-l', String(d.level));
+          cell.setAttribute('data-tip', `${d.count} contribution${d.count === 1 ? '' : 's'} · ${d.date}`);
+          frag.appendChild(cell);
+        });
+        hmGrid.innerHTML = '';
+        hmGrid.appendChild(frag);
+
+        const cells = Array.from(hmGrid.querySelectorAll('i[data-tip]'));
+        hmGrid.addEventListener('pointermove', (e) => {
+          const c = e.target.closest('i[data-tip]');
+          if (!c) return;
+          const k = cells.indexOf(c);
+          cells.forEach((x) => x.classList.remove('h0', 'h1', 'h2'));
+          c.classList.add('h0');
+          [k - 1, k + 1, k - 7, k + 7].forEach((j) => cells[j] && cells[j].classList.add('h1'));
+          [k - 2, k + 2, k - 14, k + 14, k - 8, k - 6, k + 6, k + 8].forEach((j) => cells[j] && cells[j].classList.add('h2'));
+          if (hmTip) {
+            const r = c.getBoundingClientRect();
+            hmTip.textContent = c.getAttribute('data-tip') || '';
+            hmTip.style.display = 'block';
+            hmTip.style.transform = `translate(${r.left + r.width / 2}px, ${r.top}px) translate(-50%, -135%)`;
+          }
+        });
+        hmGrid.addEventListener('pointerleave', () => {
+          cells.forEach((x) => x.classList.remove('h0', 'h1', 'h2'));
+          if (hmTip) hmTip.style.display = 'none';
+        });
+
+        if (ghNoteEl) {
+          ghNoteEl.innerHTML = isLive
+            ? 'Live data from <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer">github.com/aswadhkrishna</a>.'
+            : 'Offline preview grid &mdash; visit <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer">github.com/aswadhkrishna</a> for live activity.';
+        }
+      }
+
+      fetch('https://github-contributions-api.jogruber.de/v4/aswadhkrishna?y=last')
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((data) => {
+          if (!data || !Array.isArray(data.contributions) || !data.contributions.length) throw new Error();
+          renderHeatmap(data.contributions, true);
+        })
+        .catch(() => {
+          const fallback = [];
+          const now = new Date();
+          let s = 11;
+          const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+          for (let i = 364; i >= 0; i--) {
+            const d = new Date(now.getTime() - i * 864e5);
+            const r = rnd();
+            const c = r > 0.56 ? Math.floor(r * 6) : 0;
+            fallback.push({
+              date: d.toISOString().slice(0, 10),
+              count: c,
+              level: c === 0 ? 0 : c < 2 ? 1 : c < 4 ? 2 : c < 6 ? 3 : 4
+            });
+          }
+          renderHeatmap(fallback, false);
+        });
+
+      // ---------- Interactive Fleeing Skill Cloud + Ripple ----------
+      const cloud = document.getElementById('skillCloud');
+      if (cloud) {
+        const btns = Array.from(cloud.querySelectorAll('button'));
+        if (finePointer && !reducedMotion) {
+          cloud.addEventListener('pointermove', (e) => {
+            btns.forEach((b) => {
+              const r = b.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              const d = Math.hypot(dx, dy);
+              const R = 125;
+              if (d < R && d > 0.1) {
+                const f = (1 - d / R) * 24;
+                b.style.setProperty('--tx', ((-dx / d) * f).toFixed(1) + 'px');
+                b.style.setProperty('--ty', ((-dy / d) * f).toFixed(1) + 'px');
+              } else {
+                b.style.setProperty('--tx', '0px');
+                b.style.setProperty('--ty', '0px');
+              }
+            });
+          });
+          cloud.addEventListener('pointerleave', () => {
+            btns.forEach((b) => {
+              b.style.setProperty('--tx', '0px');
+              b.style.setProperty('--ty', '0px');
+            });
+          });
+        }
+        cloud.addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          const r = cloud.getBoundingClientRect();
+          const rp = document.createElement('i');
+          rp.className = 'rp';
+          rp.style.left = (e.clientX - r.left) + 'px';
+          rp.style.top = (e.clientY - r.top) + 'px';
+          cloud.appendChild(rp);
+          b.classList.add('pop');
+          setTimeout(() => b.classList.remove('pop'), 450);
+          setTimeout(() => rp.remove(), 780);
+        });
+      }
+
+      // ---------- Project Detail Modal ----------
+      const projects = {
+        ozone: {
+          title: 'Ozone Player',
+          type: '01 / Android Music Player',
+          desc: 'Native Kotlin & Jetpack Compose open-source Android music player featuring custom AGSL shaders, Dual Play split view, artwork drag skip, and double-tap ripple seek.',
+          tags: ['Kotlin', 'Jetpack Compose', 'AGSL Shaders', 'Dual Play', 'Open Source'],
+          repo: 'https://github.com/aswadhkrishna/OzonePlayer'
+        },
+        telvique: {
+          title: 'Telvique',
+          type: '02 / Android Dialer App',
+          desc: 'Minimalist custom Kotlin default Android dialer and in-call interface built around high-contrast dark aesthetics, dual-SIM handling, and crisp call controls.',
+          tags: ['Kotlin', 'Android Telecom', 'Dual-SIM', 'Monochrome UI'],
+          repo: 'https://github.com/aswadhkrishna/Telvique'
+        },
+        yougram: {
+          title: 'Yougram',
+          type: '03 / Privacy Media Client',
+          desc: 'Kotlin Android YouTube client built on LibreTube foundations with Piped & NewPipeExtractor support, SponsorBlock, Return YouTube Dislike, and OLED pitch-black UI.',
+          tags: ['Kotlin', 'Piped / NewPipe', 'SponsorBlock', 'OLED Black'],
+          repo: 'https://github.com/aswadhkrishna/Yougram'
+        },
+        ozoneradar: {
+          title: 'Ozone Radar',
+          type: '04 / AI & MCP Platform',
+          desc: 'Repository feature scanner, baseline comparison engine, and autonomous AI research bridge integrated with Model Context Protocol (MCP) tooling.',
+          tags: ['MCP Server', 'AI Agents', 'Automation', 'Repo Scanner'],
+          repo: 'https://github.com/aswadhkrishna/OzoneRadar'
+        }
+      };
+
+      const projectModal = document.getElementById('projectModal');
+      const contactModal = document.getElementById('contactModal');
+      function setScrollLock(lock) { document.body.style.overflow = lock ? 'hidden' : ''; }
+
+      document.querySelectorAll('[data-project]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const p = projects[card.dataset.project];
+          if (!p || !projectModal) return;
+          document.getElementById('mType').textContent = p.type;
+          document.getElementById('mTitle').textContent = p.title;
+          document.getElementById('mDesc').textContent = p.desc;
+          document.getElementById('mRepo').href = p.repo;
+          document.getElementById('mTags').innerHTML = p.tags.map((t) => `<span class="chip">${t}</span>`).join('');
+          projectModal.classList.add('open');
+          setScrollLock(true);
+        });
+      });
+
+      const closeP = () => { if (projectModal) { projectModal.classList.remove('open'); setScrollLock(false); } };
+      document.getElementById('closeProjectModal')?.addEventListener('click', closeP);
+      projectModal?.addEventListener('click', (e) => { if (e.target === projectModal) closeP(); });
+
+      const openC = () => { if (contactModal) { contactModal.classList.add('open'); setScrollLock(true); } };
+      const closeC = () => { if (contactModal) { contactModal.classList.remove('open'); setScrollLock(false); } };
+      ['openContactNav', 'openContactHero', 'openContactQuick', 'openContactFooter'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', openC);
+      });
+      document.getElementById('closeContactModal')?.addEventListener('click', closeC);
+      contactModal?.addEventListener('click', (e) => { if (e.target === contactModal) closeC(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeP(); closeC(); }
+      });
+
+      // ---------- Copy & Contact Form ----------
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy');
+          if (!text) return;
+          if (navigator.clipboard && window.isSecureContext) {
+            try { await navigator.clipboard.writeText(text); showToast('Copied to clipboard'); return; } catch (_) {}
+          }
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.cssText = 'position:fixed;opacity:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (_) { showToast('Unable to copy'); }
+          document.body.removeChild(ta);
+        });
+      });
+
+      const form = document.getElementById('contactForm');
+      const fErr = document.getElementById('fErr');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const email = document.getElementById('fEmail').value.trim();
+        const msg = document.getElementById('fMsg').value.trim();
+        if (!name || !email || !msg) {
+          fErr.textContent = 'Please complete all fields.';
+          fErr.style.display = 'block';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          fErr.textContent = 'Please enter a valid email address.';
+          fErr.style.display = 'block';
+          return;
+        }
+        fErr.style.display = 'none';
+        const target = document.getElementById('emailVal').textContent.trim();
+        window.location.href = `mailto:${target}?subject=${encodeURIComponent(`Portfolio Inquiry from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${msg}`)}`;
+        form.reset();
+        closeC();
+        showToast('Opening email client');
+      });
+    });
+  </script>
+</body>
+</html>
