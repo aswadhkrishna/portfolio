@@ -1336,7 +1336,25 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .rv { opacity: 1; translate: none; }
     }
-  </style>
+  
+/* FAQ accordion — editorial glass panels with a calm, accessible reveal */
+#faq .faq-list{display:grid;grid-template-columns:1fr;gap:12px;max-width:920px;margin:2rem auto 0}
+#faq .faq-item{display:block;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card-bg);transition:border-color .28s ease,background .28s ease,transform .28s ease}
+#faq .faq-item:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+#faq .faq-item[open]{border-color:rgba(130,190,255,.42);background:color-mix(in srgb,var(--card-bg) 88%,#8abfff 12%)}
+#faq .faq-question{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:21px 23px;cursor:pointer;list-style:none;color:var(--text-strong);font:600 1rem/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+#faq .faq-question::-webkit-details-marker{display:none}
+#faq .faq-question::marker{content:""}
+#faq .faq-icon{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;color:var(--text);font:400 19px/1 system-ui;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+#faq .faq-item[open] .faq-icon{transform:rotate(45deg);background:rgba(130,190,255,.12);border-color:rgba(130,190,255,.5)}
+#faq .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}
+#faq .faq-item[open] .faq-answer{grid-template-rows:1fr}
+#faq .faq-answer-inner{overflow:hidden;min-height:0}
+#faq .faq-answer p{margin:0;padding:0 23px 22px;color:var(--muted);line-height:1.8;font-size:.94rem}
+#faq .faq-answer-inner:before{content:"";display:block;height:1px;margin:0 23px 15px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+@media(prefers-reduced-motion:reduce){#faq .faq-item,#faq .faq-icon,#faq .faq-answer{transition:none!important}}
+
+</style>
 
 <script type="application/ld+json">
 {
@@ -1817,35 +1835,35 @@
     <section class="sec" id="faq">
       <div class="kick rv">06 / FAQ</div>
       <h2 class="sec-title rv">Frequently Asked Questions</h2>
-      <div class="fg">
-        <article class="fbox rv">
-          <h3>Who is Aswadh Krishna?</h3>
-          <p>Aswadh Krishna is a student developer whose portfolio documents work in Android application development, Kotlin, Jetpack Compose, graphics, and practical AI and Model Context Protocol tooling.</p>
-        </article>
-        <article class="fbox rv">
-          <h3>What kind of projects does Aswadh Krishna build?</h3>
-          <p>The portfolio highlights Android applications, open-source software, AI and MCP workflows, and interactive product interfaces.</p>
-        </article>
-        <article class="fbox rv">
-          <h3>Which Android technologies are listed in the portfolio?</h3>
-          <p>The portfolio lists Kotlin, Java, Jetpack Compose, Android SDK, Android Telecom, and Android Graphics Shading Language (AGSL).</p>
-        </article>
-        <article class="fbox rv">
-          <h3>What is Ozone Player?</h3>
-          <p>Ozone Player is an open-source Android music player project. The portfolio describes its Kotlin and Jetpack Compose implementation, AGSL shaders, Dual Play split view, artwork drag-to-skip, and double-tap ripple seek.</p>
-        </article>
-        <article class="fbox rv">
-          <h3>What is Telvique?</h3>
-          <p>Telvique is a Kotlin-based Android dialer and in-call interface project. The portfolio describes custom call controls and dual-SIM support.</p>
-        </article>
-        <article class="fbox rv">
-          <h3>What AI and MCP work is featured?</h3>
-          <p>The portfolio describes practical Model Context Protocol bridges, multi-provider AI routers, and automated repository analysis tools.</p>
-        </article>
-        <article class="fbox rv">
-          <h3>Where can I see the source code?</h3>
-          <p>Public project repositories are linked from the portfolio project cards and from Aswadh Krishna's GitHub profile.</p>
-        </article>
+      <div class="faq-list">
+        <details class="faq-item">
+      <summary class="faq-question"><span>Who is Aswadh Krishna?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>Aswadh Krishna is a student developer whose portfolio documents work in Android application development, Kotlin, Jetpack Compose, graphics, and practical AI and Model Context Protocol tooling.</p></div></div>
+    </details>
+        <details class="faq-item">
+      <summary class="faq-question"><span>What kind of projects does Aswadh Krishna build?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>The portfolio highlights Android applications, open-source software, AI and MCP workflows, and interactive product interfaces.</p></div></div>
+    </details>
+        <details class="faq-item">
+      <summary class="faq-question"><span>Which Android technologies are listed in the portfolio?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>The portfolio lists Kotlin, Java, Jetpack Compose, Android SDK, Android Telecom, and Android Graphics Shading Language (AGSL).</p></div></div>
+    </details>
+        <details class="faq-item">
+      <summary class="faq-question"><span>What is Ozone Player?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>Ozone Player is an open-source Android music player project. The portfolio describes its Kotlin and Jetpack Compose implementation, AGSL shaders, Dual Play split view, artwork drag-to-skip, and double-tap ripple seek.</p></div></div>
+    </details>
+        <details class="faq-item">
+      <summary class="faq-question"><span>What is Telvique?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>Telvique is a Kotlin-based Android dialer and in-call interface project. The portfolio describes custom call controls and dual-SIM support.</p></div></div>
+    </details>
+        <details class="faq-item">
+      <summary class="faq-question"><span>What AI and MCP work is featured?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>The portfolio describes practical Model Context Protocol bridges, multi-provider AI routers, and automated repository analysis tools.</p></div></div>
+    </details>
+        <details class="faq-item">
+      <summary class="faq-question"><span>Where can I see the source code?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><div class="faq-answer-inner"><p>Public project repositories are linked from the portfolio project cards and from Aswadh Krishna's GitHub profile.</p></div></div>
+    </details>
       </div>
     </section>
 
@@ -3135,5 +3153,21 @@
       });
     });
   </script>
+
+  <script>
+    // FAQ accordion: keep one answer open at a time; native details remains keyboard accessible.
+    document.addEventListener('DOMContentLoaded', function () {
+      const faq = document.querySelector('#faq .faq-list');
+      if (!faq) return;
+      faq.addEventListener('toggle', function (event) {
+        const current = event.target;
+        if (!(current instanceof HTMLDetailsElement) || !current.open) return;
+        faq.querySelectorAll('details.faq-item[open]').forEach(function (item) {
+          if (item !== current) item.open = false;
+        });
+      }, true);
+    });
+  </script>
+
 </body>
 </html>
