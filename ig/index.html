@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome — Aswadh Krishna</title>
+  <meta name="description" content="A personalized welcome for visitors arriving from Aswadh Krishna's Instagram." />
+  <meta name="robots" content="noindex" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EAK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #08080a;
+      --bg-elevated: rgba(255, 255, 255, 0.032);
+      --bg-focus: rgba(255, 255, 255, 0.055);
+      --text: #f4f4f5;
+      --text-strong: #ffffff;
+      --muted: rgba(255, 255, 255, 0.58);
+      --subtle: rgba(255, 255, 255, 0.36);
+      --line: rgba(255, 255, 255, 0.13);
+      --line-strong: rgba(255, 255, 255, 0.44);
+      --ring: rgba(255, 255, 255, 0.12);
+      --err: #ff6b7a;
+      --err-bg: rgba(255, 107, 122, 0.08);
+      --err-line: rgba(255, 107, 122, 0.42);
+      --ok: rgba(255, 255, 255, 0.78);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100svh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: opacity 0.28s var(--ease);
+    }
+
+    body.leaving {
+      opacity: 0;
+    }
+
+    /* Subtle architectural dot matrix matching main portfolio */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(#ffffff 1px, transparent 1.4px);
+      background-size: 30px 30px;
+      opacity: 0.055;
+    }
+
+    /* Ambient breathing Apple-inspired radial lighting */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient::before {
+      content: "";
+      position: absolute;
+      width: min(88vw, 760px);
+      height: min(88vw, 760px);
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.03) 38%,
+        transparent 72%);
+      filter: blur(18px);
+      animation: breathe 9s ease-in-out infinite;
+    }
+
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: min(70vw, 520px);
+      height: min(50vh, 420px);
+      left: 50%;
+      bottom: -14%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center,
+        rgba(180, 195, 255, 0.055) 0%,
+        transparent 70%);
+      pointer-events: none;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+      50% { transform: translate(-50%, -48%) scale(1.06); opacity: 1; }
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Minimal Top Bar */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(1.1rem, env(safe-area-inset-top)) clamp(1.25rem, 4vw, 3.5rem) 0.75rem;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.03em;
+      color: var(--text-strong);
+      text-decoration: none;
+    }
+
+    .brand span.dot {
+      opacity: 0.42;
+    }
+
+    .ig-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ig-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-strong);
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+      animation: pulse 2.4s infinite;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.25rem, 5vw, 2rem) max(2rem, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .intro-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: riseIn 0.65s var(--ease) 0.05s forwards;
+    }
+
+    .welcome-form {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.65rem, 4vh, 2.35rem);
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .field-block.step-1 {
+      animation: riseIn 0.7s var(--ease) 0.12s forwards;
+    }
+
+    .field-block.step-2 {
+      animation: riseIn 0.7s var(--ease) 0.24s forwards;
+    }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .prompt-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+
+    .step-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      transition: color 0.28s var(--ease);
+    }
+
+    .field-block.active .step-tag,
+    .field-block:focus-within .step-tag {
+      color: var(--muted);
+    }
+
+    .prompt-title {
+      font-size: clamp(1.5rem, 4.6vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text-strong);
+      transition: opacity 0.28s var(--ease);
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition:
+        border-color 0.25s var(--ease),
+        background-color 0.25s var(--ease),
+        box-shadow 0.28s var(--ease),
+        transform 0.25s var(--ease);
+    }
+
+    .input-shell:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .input-shell:focus-within {
+      border-color: var(--line-strong);
+      background: var(--bg-focus);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    .input-shell.invalid {
+      border-color: var(--err-line);
+      background: var(--err-bg);
+      box-shadow: 0 0 0 4px rgba(255, 107, 122, 0.1);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 3.35rem;
+      padding: 0.85rem 1.15rem;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .field-input::placeholder {
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
+    .char-count {
+      padding-right: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--subtle);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    .char-count.warn {
+      color: var(--err);
+    }
+
+    .field-feedback {
+      min-height: 1.25rem;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--muted);
+      transition: color 0.2s, opacity 0.2s, transform 0.25s var(--ease);
+    }
+
+    .field-feedback.error {
+      color: var(--err);
+    }
+
+    .field-feedback.preview {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      color: var(--ok);
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: riseIn 0.7s var(--ease) 0.34s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 3.35rem;
+      padding: 0 1.6rem;
+      border-radius: 999px;
+      border: 0;
+      background: var(--text-strong);
+      color: var(--bg);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.28s var(--ease), opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 34px rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .brand:focus-visible {
+      outline: 2px solid var(--text-strong);
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      align-self: center;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.22s, border-color 0.22s, background-color 0.22s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text-strong);
+      border-color: var(--line);
+      background: var(--bg-elevated);
+    }
+
+    .privacy-note {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      color: var(--subtle);
+      text-align: center;
+      opacity: 0;
+      animation: riseIn 0.7s var(--ease) 0.44s forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .intro-kicker, .field-block, .actions, .privacy-note {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="../" class="brand" id="brandHomeLink">
+      <span>ASWADH</span><span class="dot">.</span>
+    </a>
+    <span class="ig-pill">
+      <i aria-hidden="true"></i>
+      <span>Instagram Arrival</span>
+    </span>
+  </header>
+
+  <main class="stage">
+    <p class="intro-kicker">Welcome to my corner of the internet</p>
+
+    <form class="welcome-form" id="igWelcomeForm" novalidate>
+      <div class="field-block step-1 active" id="nameBlock">
+        <label class="prompt-label" for="visitorName">
+          <span class="step-tag">01 / Name</span>
+          <span class="prompt-title">What's your name, twin?</span>
+        </label>
+        <div class="input-shell" id="nameShell">
+          <input
+            id="visitorName"
+            name="visitorName"
+            class="field-input"
+            type="text"
+            placeholder="Enter your name"
+            autocomplete="given-name"
+            autocapitalize="words"
+            enterkeyhint="next"
+            maxlength="40"
+            autofocus
+          />
+        </div>
+        <p class="field-feedback" id="nameFeedback" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field-block step-2" id="igBlock">
+        <label class="prompt-label" for="igUsername">
+          <span class="step-tag">02 / Instagram</span>
+          <span class="prompt-title">What's your Instagram username?</span>
+        </label>
+        <div class="input-shell" id="igShell">
+          <input
+            id="igUsername"
+            name="igUsername"
+            class="field-input"
+            type="text"
+            placeholder="@username"
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="go"
+            maxlength="34"
+          />
+          <span class="char-count" id="igCount" aria-hidden="true">0/30</span>
+        </div>
+        <p class="field-feedback" id="igFeedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="submitBtn">
+          Let's go &rarr;
+        </button>
+        <button type="button" class="btn-secondary" id="skipIgBtn">
+          Continue without Instagram &rarr;
+        </button>
+      </div>
+    </form>
+
+    <p class="privacy-note">
+      Stored locally in this browser tab only (sessionStorage). Nothing is uploaded, tracked, or verified against Instagram.
+    </p>
+  </main>
+
+  <script src="../shared/prank-keywords.js"></script>
+  <script src="../shared/ig-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var siteRoot = window.IgCore ? window.IgCore.resolveSiteRoot(window.location.pathname) : '../';
+      var brandLink = document.getElementById('brandHomeLink');
+      if (brandLink) brandLink.setAttribute('href', siteRoot);
+
+      var form = document.getElementById('igWelcomeForm');
+      var nameInput = document.getElementById('visitorName');
+      var igInput = document.getElementById('igUsername');
+      var nameShell = document.getElementById('nameShell');
+      var igShell = document.getElementById('igShell');
+      var nameBlock = document.getElementById('nameBlock');
+      var igBlock = document.getElementById('igBlock');
+      var nameFeedback = document.getElementById('nameFeedback');
+      var igFeedback = document.getElementById('igFeedback');
+      var igCount = document.getElementById('igCount');
+      var skipBtn = document.getElementById('skipIgBtn');
+
+      function setFieldError(shell, feedbackEl, msg) {
+        if (shell) shell.classList.add('invalid');
+        if (feedbackEl) {
+          feedbackEl.className = 'field-feedback error';
+          feedbackEl.textContent = msg;
+        }
+      }
+
+      function clearFieldError(shell, feedbackEl) {
+        if (shell) shell.classList.remove('invalid');
+        if (feedbackEl) {
+          feedbackEl.className = 'field-feedback';
+          feedbackEl.textContent = '';
+        }
+      }
+
+      function updateIgPreview() {
+        var raw = igInput.value;
+        var trimmed = raw.trim();
+        var cleaned = trimmed.charAt(0) === '@' ? trimmed.slice(1) : trimmed;
+        var len = cleaned.length;
+
+        if (igCount) {
+          igCount.textContent = len + '/30';
+          igCount.classList.toggle('warn', len > 30);
+        }
+
+        if (!trimmed) {
+          clearFieldError(igShell, igFeedback);
+          return;
+        }
+
+        var check = window.IgCore.validateInstagramUsername(raw);
+        if (!check.valid) {
+          setFieldError(igShell, igFeedback, check.error);
+          return;
+        }
+
+        igShell.classList.remove('invalid');
+        igFeedback.className = 'field-feedback preview';
+        igFeedback.textContent = 'instagram.com/' + check.username + '/ \u00b7 Format valid (unverified)';
+      }
+
+      function navigateTo(targetPath) {
+        document.body.classList.add('leaving');
+        setTimeout(function () {
+          window.location.assign(targetPath);
+        }, 180);
+      }
+
+      function checkPrankAndRedirect(nameRaw, igRaw) {
+        if (!window.PrankKeywords) return false;
+        var prank = window.PrankKeywords.detectPrankInFields(nameRaw, igRaw);
+        if (prank.matched) {
+          if (window.IgCore) window.IgCore.clearVisitor();
+          navigateTo(siteRoot + 'devil/');
+          return true;
+        }
+        return false;
+      }
+
+      nameInput.addEventListener('input', function () {
+        if (nameInput.value.trim()) {
+          clearFieldError(nameShell, nameFeedback);
+          if (igBlock) igBlock.classList.add('active');
+        }
+      });
+
+      nameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          if (checkPrankAndRedirect(nameInput.value, igInput.value)) {
+            e.preventDefault();
+            return;
+          }
+          if (!igInput.value.trim()) {
+            e.preventDefault();
+            var nameCheck = window.IgCore.validateName(nameInput.value);
+            if (!nameCheck.valid) {
+              setFieldError(nameShell, nameFeedback, nameCheck.error);
+              return;
+            }
+            clearFieldError(nameShell, nameFeedback);
+            igInput.focus();
+          }
+        }
+      });
+
+      igInput.addEventListener('input', updateIgPreview);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var rawName = nameInput.value;
+        var rawIg = igInput.value;
+
+        // Priority: Pranking Devil keyword check runs before normal welcome flow
+        if (checkPrankAndRedirect(rawName, rawIg)) {
+          return;
+        }
+
+        var nameCheck = window.IgCore.validateName(rawName);
+        if (!nameCheck.valid) {
+          setFieldError(nameShell, nameFeedback, nameCheck.error);
+          nameInput.focus();
+          return;
+        }
+        clearFieldError(nameShell, nameFeedback);
+
+        var igCheck = window.IgCore.validateInstagramUsername(rawIg);
+        if (!igCheck.valid) {
+          setFieldError(igShell, igFeedback, igCheck.error);
+          igInput.focus();
+          return;
+        }
+
+        window.IgCore.saveVisitor({
+          name: nameCheck.value,
+          username: igCheck.username
+        });
+
+        navigateTo(siteRoot);
+      });
+
+      skipBtn.addEventListener('click', function () {
+        var rawName = nameInput.value;
+        var rawIg = igInput.value;
+
+        if (checkPrankAndRedirect(rawName, rawIg)) {
+          return;
+        }
+
+        var nameCheck = window.IgCore.validateName(rawName);
+        if (!nameCheck.valid) {
+          setFieldError(nameShell, nameFeedback, nameCheck.error);
+          nameInput.focus();
+          return;
+        }
+        clearFieldError(nameShell, nameFeedback);
+        clearFieldError(igShell, igFeedback);
+
+        window.IgCore.saveVisitor({
+          name: nameCheck.value,
+          username: ''
+        });
+
+        navigateTo(siteRoot);
+      });
+    })();
+  </script>
+</body>
+</html>
