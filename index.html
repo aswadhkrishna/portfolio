@@ -1364,6 +1364,34 @@
   #faq .faq-answer p.is-typing .faq-word { animation:none; }
 }
 
+  
+  /* FAQ answer panel — soft lift, depth and divider draw */
+  #faq .faq-answer-inner {
+    transform-origin: top center;
+  }
+  #faq .faq-item[open] .faq-answer-inner {
+    animation: faqPanelReveal .52s cubic-bezier(.2,.8,.2,1) both;
+  }
+  #faq .faq-answer-inner:before {
+    transform: scaleX(.18);
+    transform-origin: left center;
+    opacity: .35;
+    transition: transform .62s cubic-bezier(.2,.8,.2,1), opacity .42s ease;
+  }
+  #faq .faq-item[open] .faq-answer-inner:before {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  @keyframes faqPanelReveal {
+    0% { opacity: 0; transform: translate3d(0,10px,0) scale(.985); filter: blur(5px); }
+    65% { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #faq .faq-item[open] .faq-answer-inner { animation: none; }
+    #faq .faq-answer-inner:before { transform: none; opacity: 1; transition: none; }
+  }
+
 </style>
 
 <script type="application/ld+json">
