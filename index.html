@@ -1469,7 +1469,7 @@
     .chapters { height: 135svh; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .chapters, #field, .field-rail, .field-hud-left, .field-hud-right { display: none !important; }
+    .chapters, #field, .field-rail, .field-hud-left, .field-hud-right, .field-controls { display: none !important; }
   }
 
   /* M2: Chapter Rail, Scroll HUD, Lens Cursor, Debug */
@@ -1724,6 +1724,35 @@
     display: block;
     pointer-events: none;
     flex-shrink: 0;
+  }
+
+  /* M6: Mode Toggle (DOT / PIXEL / ASCII) & Optional Sound */
+  .field-controls {
+    position: fixed;
+    top: 4.5rem;
+    right: clamp(0.9rem, 3vw, 2.4rem);
+    z-index: 46;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    pointer-events: auto;
+  }
+  .fc-btn {
+    background: var(--hero-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.28rem 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .fc-btn:hover, .fc-btn.is-on {
+    color: var(--text-strong);
+    border-color: var(--line-strong);
   }
 </style>
 
@@ -2019,6 +2048,10 @@
     <div class="field-hud-right" id="fieldHudRight" aria-hidden="true">
       <span>VEL</span>
       <div class="vel-track"><i class="vel-fill" id="velFill"></i></div>
+    </div>
+    <div class="field-controls" id="fieldControls">
+      <button type="button" class="fc-btn" id="modeToggleBtn" aria-label="Toggle dot render mode">DOT</button>
+      <button type="button" class="fc-btn" id="soundToggleBtn" aria-label="Toggle sound effects">SFX OFF</button>
     </div>
 
     <!-- ==================== 01 / SELECTED PROJECTS ==================== -->
@@ -3400,6 +3433,7 @@
           fieldRail?.remove();
           document.getElementById('fieldHudLeft')?.remove();
           document.getElementById('fieldHudRight')?.remove();
+          document.getElementById('fieldControls')?.remove();
           return;
         }
 
@@ -4303,6 +4337,8 @@
             chaptersEl.style.height = `${Math.round((totalVh + 1.0) * 100)}svh`;
           }
 
+          let perfScale = 1.0;
+
           function rebuildField() {
             W = window.innerWidth;
             H = window.innerHeight;
@@ -4311,7 +4347,8 @@
             fieldCanvas.height = Math.round(H * dpr);
             fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            N = W < 900 ? Math.min(N_RAW, 3200) : Math.min(N_RAW, 5500);
+            const baseN = W < 900 ? Math.min(N_RAW, 3200) : Math.min(N_RAW, 5500);
+            N = Math.max(1800, Math.round(baseN * perfScale));
             pHx = new Float32Array(N);
             pHy = new Float32Array(N);
             pInk = new Float32Array(N);
@@ -4531,7 +4568,76 @@
           let lastScrollY = window.scrollY || 0;
           let smoothV = 0;
           let emaFrameMs = 16;
+          let slowFrames = 0;
+          let needPerfRebuild = false;
           let fieldVisible = false;
+
+          // M6: Mode toggle (DOT · PIXEL · ASCII) & Optional WebAudio Sound (OFF by default)
+          const MODES = ['DOT', 'PIXEL', 'ASCII'];
+          const ASCII_CHARS = ['·', ':', '+', '*', '#'];
+          let renderModeIdx = 0;
+          const modeBtn = document.getElementById('modeToggleBtn');
+          if (modeBtn) {
+            modeBtn.addEventListener('click', () => {
+              renderModeIdx = (renderModeIdx + 1) % MODES.length;
+              modeBtn.textContent = MODES[renderModeIdx];
+              modeBtn.classList.toggle('is-on', renderModeIdx !== 0);
+            });
+          }
+
+          let soundOn = false;
+          let audioCtx = null;
+          let humOsc = null;
+          let humGain = null;
+          let lastTickAudio = 0;
+          const soundBtn = document.getElementById('soundToggleBtn');
+          if (soundBtn) {
+            soundBtn.addEventListener('click', () => {
+              soundOn = !soundOn;
+              soundBtn.textContent = soundOn ? 'SFX ON' : 'SFX OFF';
+              soundBtn.classList.toggle('is-on', soundOn);
+              if (soundOn) {
+                try {
+                  if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AC();
+                    humOsc = audioCtx.createOscillator();
+                    humGain = audioCtx.createGain();
+                    humOsc.type = 'sine';
+                    humOsc.frequency.value = 64;
+                    humGain.gain.value = 0;
+                    humOsc.connect(humGain);
+                    humGain.connect(audioCtx.destination);
+                    humOsc.start();
+                  }
+                  if (audioCtx.state === 'suspended') audioCtx.resume();
+                } catch (_) {
+                  soundOn = false;
+                  soundBtn.textContent = 'SFX OFF';
+                }
+              } else if (humGain && audioCtx) {
+                humGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+              }
+            });
+          }
+
+          function playFlipTick(nowMs) {
+            if (!soundOn || !audioCtx || nowMs - lastTickAudio < 85) return;
+            lastTickAudio = nowMs;
+            try {
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(1100, audioCtx.currentTime);
+              osc.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.016);
+              g.gain.setValueAtTime(0.025, audioCtx.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.018);
+              osc.connect(g);
+              g.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + 0.02);
+            } catch (_) {}
+          }
 
           function drawCapsule(ctx, x, y, r, halfStreak) {
             if (halfStreak <= 0.3) {
@@ -4557,6 +4663,26 @@
               const instV = Math.abs(sy - lastScrollY) / Math.max(0.008, dt) * 0.012;
               lastScrollY = sy;
               smoothV = smoothV + (instV - smoothV) * 0.15;
+
+              // Perf auto-scaler: if EMA > 20ms for 30 frames, cut N by 25% (min 1800) on next idle
+              if (emaFrameMs > 20) {
+                slowFrames++;
+                if (slowFrames >= 30 && N > 1800) {
+                  perfScale *= 0.75;
+                  slowFrames = 0;
+                  needPerfRebuild = true;
+                }
+              } else {
+                slowFrames = Math.max(0, slowFrames - 1);
+              }
+              if (needPerfRebuild && smoothV < 0.4) {
+                needPerfRebuild = false;
+                rebuildField();
+              }
+              if (soundOn && humGain && audioCtx) {
+                const targetGain = fieldVisible ? Math.min(0.035, smoothV * 0.0014) : 0;
+                humGain.gain.setTargetAtTime(targetGain, audioCtx.currentTime, 0.06);
+              }
 
               // Fade hero sides on desktop only over first 55% of H
               if (W >= 900) {
@@ -4806,28 +4932,55 @@
                   }
                 }
 
-                for (let b = 0; b < 5; b++) {
-                  fctx.fillStyle = buckets[b];
-                  fctx.beginPath();
+                const mode = MODES[renderModeIdx];
+                if (mode === 'ASCII') {
+                  fctx.font = '700 8px "JetBrains Mono", monospace';
+                  fctx.textAlign = 'center';
+                  fctx.textBaseline = 'middle';
+                  const stepAscii = Math.max(1, Math.floor(N / 2200));
+                  for (let b = 0; b < 5; b++) {
+                    fctx.fillStyle = buckets[b];
+                    const ch = ASCII_CHARS[b];
+                    for (let k = 0; k < N; k += stepAscii) {
+                      if (cb[k] !== b || cr[k] < 0.2) continue;
+                      fctx.fillText(ch, cx[k], cy[k]);
+                    }
+                  }
+                } else {
+                  for (let b = 0; b < 5; b++) {
+                    fctx.fillStyle = buckets[b];
+                    fctx.beginPath();
+                    for (let k = 0; k < N; k++) {
+                      if (cb[k] !== b || flipActive[k]) continue;
+                      const r = cr[k];
+                      if (r < 0.14) continue;
+                      if (mode === 'PIXEL') {
+                        fctx.rect(cx[k] - r, cy[k] - r - halfStreak, r * 2, r * 2 + streakLen);
+                      } else {
+                        drawCapsule(fctx, cx[k], cy[k], r, halfStreak);
+                      }
+                    }
+                    fctx.fill();
+                  }
+
+                  let hadFlip = false;
                   for (let k = 0; k < N; k++) {
-                    if (cb[k] !== b || flipActive[k]) continue;
+                    if (!flipActive[k]) continue;
+                    hadFlip = true;
                     const r = cr[k];
                     if (r < 0.14) continue;
-                    drawCapsule(fctx, cx[k], cy[k], r, halfStreak);
+                    const cosF = Math.abs(Math.cos(Math.PI * flipT[k]));
+                    const rx = Math.max(0.25, r * cosF);
+                    fctx.fillStyle = cosF < 0.28 ? flashColor : buckets[cb[k]];
+                    fctx.beginPath();
+                    if (mode === 'PIXEL') {
+                      fctx.rect(cx[k] - rx, cy[k] - r, rx * 2, r * 2);
+                    } else {
+                      fctx.ellipse(cx[k], cy[k], rx, r, 0, 0, 6.2832);
+                    }
+                    fctx.fill();
                   }
-                  fctx.fill();
-                }
-
-                for (let k = 0; k < N; k++) {
-                  if (!flipActive[k]) continue;
-                  const r = cr[k];
-                  if (r < 0.14) continue;
-                  const cosF = Math.abs(Math.cos(Math.PI * flipT[k]));
-                  const rx = Math.max(0.25, r * cosF);
-                  fctx.fillStyle = cosF < 0.28 ? flashColor : buckets[cb[k]];
-                  fctx.beginPath();
-                  fctx.ellipse(cx[k], cy[k], rx, r, 0, 0, 6.2832);
-                  fctx.fill();
+                  if (hadFlip) playFlipTick(now);
                 }
 
                 // Shockwave rings (HELLO CTA click)
