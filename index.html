@@ -1656,6 +1656,75 @@
     right: 1.25rem;
     bottom: 1.1rem;
   }
+
+  /* M5: Heatmap HUD, HELLO Magnetic CTA, Footer Reverse-Snap Portrait */
+  .stage-hm-counter {
+    position: absolute;
+    top: clamp(4.5rem, 11vh, 6.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+    opacity: 0;
+    transition: opacity 0.25s var(--ease);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .stage-hm-tip {
+    position: fixed;
+    z-index: 60;
+    padding: 0.3rem 0.6rem;
+    background: var(--hero-bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -120%);
+    white-space: nowrap;
+  }
+  .stage-cta-btn {
+    position: absolute;
+    left: 50%;
+    top: 64%;
+    transform: translate(-50%, -50%) scale(0.92);
+    padding: 0.95rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--hero-bg);
+    color: var(--text-strong);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease), transform 0.35s cubic-bezier(0.22,1,0.36,1), background 0.25s, color 0.25s;
+  }
+  .stage-cta-btn.is-on {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .stage-cta-btn:hover {
+    background: var(--text-strong);
+    color: var(--hero-bg);
+  }
+  .ft-portrait {
+    width: 132px;
+    height: 156px;
+    display: block;
+    pointer-events: none;
+    flex-shrink: 0;
+  }
 </style>
 
 <script type="application/ld+json">
@@ -1921,6 +1990,9 @@
       <div class="stage" id="fieldStage">
         <div class="stage-blips" id="stageBlips"></div>
         <div class="stage-sponsor" id="stageSponsor">SKIP SPONSOR</div>
+        <div class="stage-hm-counter" id="stageHmCounter">0 CONTRIBUTIONS</div>
+        <div class="stage-hm-tip" id="stageHmTip"></div>
+        <button type="button" class="stage-cta-btn" id="stageCtaBtn">Get in touch &rarr;</button>
         <div class="stage-caption mono" id="stageCaption">01 / SELECTED WORK</div>
       </div>
     </div>
@@ -2216,11 +2288,14 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="ft" id="contact-cta">
     <div class="ft-top">
-      <h2 class="ft-big rv" id="footerTitle">Let&rsquo;s build something remarkable.</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.75rem;">
-        <button type="button" class="cta" id="openContactFooter">Get in touch &rarr;</button>
-        <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer" class="cta-ghost">GitHub &#8599;</a>
+      <div>
+        <h2 class="ft-big rv" id="footerTitle">Let&rsquo;s build something remarkable.</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem;">
+          <button type="button" class="cta" id="openContactFooter">Get in touch &rarr;</button>
+          <a href="https://github.com/aswadhkrishna" target="_blank" rel="noopener noreferrer" class="cta-ghost">GitHub &#8599;</a>
+        </div>
       </div>
+      <canvas id="footerPortraitCanvas" class="ft-portrait" aria-hidden="true"></canvas>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--line);">
       <span class="mono" style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);">
@@ -2235,6 +2310,7 @@
     </div>
     <div class="ft-bot">
       <span>&copy; 2026 ASWADH KRISHNA &middot; ANTIGRAVITY &middot; CLAUDE &amp; CHATGPT</span>
+      <span id="ftDotsTag"></span>
       <span>KERALA, IN &middot; OPEN SOURCE</span>
     </div>
   </footer>
@@ -4041,8 +4117,70 @@
               draw: 'dots',
               caption: 'GITHUB · CONTRIBUTIONS',
               pts: null,
+              meta: null,
               build(w, h, n) {
-                this.pts = sampleText(['668+', 'COMMITS'], w, h, n, 0.76);
+                const days = Array.isArray(window.__ghDays) && window.__ghDays.length
+                  ? window.__ghDays
+                  : Array.from({ length: 365 }, (_, i) => ({
+                      date: `day-${i + 1}`,
+                      count: (i % 7 === 0 || i % 11 === 0) ? 0 : (1 + ((i * 7) % 6)),
+                      level: (i % 7 === 0 || i % 11 === 0) ? 0 : (1 + ((i * 3) % 4))
+                    }));
+
+                const cols = 53;
+                const rows = 7;
+                const gridW = Math.min(w * 0.86, 840);
+                const cell = gridW / cols;
+                const gridH = cell * rows;
+                const left = (w - gridW) * 0.5;
+                const top = h * 0.5 - gridH * 0.5;
+                const baseR = clamp(cell * 0.28, 1.5, 4.6);
+
+                const pts = [];
+                const first = days[0];
+                const startRow = first && first.date && first.date.includes('-')
+                  ? new Date(first.date + 'T00:00:00Z').getUTCDay()
+                  : 0;
+
+                for (let i = 0; i < days.length && pts.length < n - 64; i++) {
+                  const pos = startRow + i;
+                  const col = Math.floor(pos / 7);
+                  const row = pos % 7;
+                  if (col >= cols) break;
+                  const d = days[i];
+                  const lv = d.level || 0;
+                  const kDots = 1 + Math.min(4, lv);
+                  const cxCell = left + (col + 0.5) * cell;
+                  const cyCell = top + (row + 0.5) * cell;
+                  for (let j = 0; j < kDots && pts.length < n; j++) {
+                    const ang = (j / kDots) * Math.PI * 2;
+                    const spread = kDots === 1 ? 0 : cell * 0.18;
+                    const ink = lv === 0 ? 0.22 : (0.42 + lv * 0.145);
+                    pts.push({
+                      x: cxCell + Math.cos(ang) * spread,
+                      y: cyCell + Math.sin(ang) * spread,
+                      s: ink,
+                      r: baseR * (lv === 0 ? 0.52 : (0.72 + lv * 0.14)),
+                      bg: 0
+                    });
+                  }
+                }
+
+                // Faint background grid for extra dots
+                let bi = 0;
+                while (pts.length < n) {
+                  pts.push({
+                    x: hash1(bi * 3 + 41) * w,
+                    y: hash1(bi * 5 + 53) * h,
+                    s: 0.16,
+                    r: 1.4,
+                    bg: 1
+                  });
+                  bi++;
+                }
+
+                this.pts = rankPts(pts, n);
+                this.meta = { left, top, cell, cols, rows, days, startRow, total: window.__ghTotal || 668 };
               }
             },
             {
@@ -4054,8 +4192,70 @@
               draw: 'dots',
               caption: 'GET IN TOUCH',
               pts: null,
+              meta: null,
               build(w, h, n) {
-                this.pts = sampleText(['HELLO'], w, h, n, 0.78);
+                const helloPts = sampleText(['HELLO'], w, h * 0.68, n, 0.78);
+                // Precompute magnetic "Get in touch" pill target for outer/lower 28% of dots
+                const btnX = w * 0.5;
+                const btnY = h * 0.64;
+                const btnW = Math.min(260, w * 0.68);
+                const btnH = 58;
+                const pillStart = Math.floor(n * 0.72);
+
+                const pillX = new Float32Array(n);
+                const pillY = new Float32Array(n);
+                const pillR = new Float32Array(n);
+                for (let k = 0; k < n; k++) {
+                  if (k < pillStart) {
+                    pillX[k] = helloPts.x[k];
+                    pillY[k] = helloPts.y[k] - h * 0.04;
+                    pillR[k] = helloPts.r[k];
+                  } else {
+                    const frac = (k - pillStart) / Math.max(1, n - pillStart);
+                    const perim = 2 * (btnW + btnH);
+                    const d = frac * perim;
+                    let px = btnX, py = btnY;
+                    if (d < btnW) {
+                      px = btnX - btnW * 0.5 + d;
+                      py = btnY - btnH * 0.5;
+                    } else if (d < btnW + btnH) {
+                      px = btnX + btnW * 0.5;
+                      py = btnY - btnH * 0.5 + (d - btnW);
+                    } else if (d < 2 * btnW + btnH) {
+                      px = btnX + btnW * 0.5 - (d - btnW - btnH);
+                      py = btnY + btnH * 0.5;
+                    } else {
+                      px = btnX - btnW * 0.5;
+                      py = btnY + btnH * 0.5 - (d - 2 * btnW - btnH);
+                    }
+                    pillX[k] = px;
+                    pillY[k] = py;
+                    pillR[k] = 2.4;
+                  }
+                }
+
+                this.pts = helloPts;
+                this.meta = {
+                  baseX: new Float32Array(helloPts.x),
+                  baseY: new Float32Array(helloPts.y),
+                  baseR: new Float32Array(helloPts.r),
+                  pillX,
+                  pillY,
+                  pillR,
+                  btnX,
+                  btnY
+                };
+              },
+              update(local) {
+                const m = this.meta;
+                const pts = this.pts;
+                if (!m || !pts) return;
+                const breakU = smoothstep(clamp((local - 0.35) / 0.45, 0, 1));
+                for (let k = 0; k < pts.x.length; k++) {
+                  pts.x[k] = m.baseX[k] + (m.pillX[k] - m.baseX[k]) * breakU;
+                  pts.y[k] = m.baseY[k] + (m.pillY[k] - m.baseY[k]) * breakU;
+                  pts.r[k] = m.baseR[k] + (m.pillR[k] - m.baseR[k]) * breakU;
+                }
               }
             }
           ];
@@ -4184,6 +4384,30 @@
           window.addEventListener('pointerup', clearLens, { passive: true });
           window.addEventListener('pointercancel', clearLens, { passive: true });
           window.addEventListener('mouseleave', clearLens, { passive: true });
+
+          // Rebuild heatmap scene when live GitHub fetch completes
+          window.addEventListener('gh-heatmap-ready', () => {
+            const hmSc = SCENES.find((s) => s.id === 'heatmap');
+            if (hmSc) hmSc.build(W, H, N);
+          });
+
+          // HELLO CTA button -> shockwave ring + open contact modal
+          const fieldWaves = [];
+          const stageCtaBtn = document.getElementById('stageCtaBtn');
+          if (stageCtaBtn) {
+            stageCtaBtn.addEventListener('click', () => {
+              const r = stageCtaBtn.getBoundingClientRect();
+              fieldWaves.push({
+                x: r.left + r.width * 0.5,
+                y: r.top + r.height * 0.5,
+                t: performance.now(),
+                maxR: Math.max(W, H) * 0.65
+              });
+              setTimeout(() => {
+                document.getElementById('openContactHero')?.click();
+              }, 220);
+            });
+          }
 
           // Chapter rail click -> Lenis scrollTo
           const railButtons = fieldRail ? Array.from(fieldRail.querySelectorAll('.rail-item')) : [];
@@ -4377,6 +4601,11 @@
                   if (spEl) spEl.style.opacity = '0';
                   const blEl = document.getElementById('stageBlips');
                   if (blEl) blEl.style.opacity = '0';
+                  const hmCnt = document.getElementById('stageHmCounter');
+                  if (hmCnt) hmCnt.style.opacity = '0';
+                  const hmTp = document.getElementById('stageHmTip');
+                  if (hmTp) hmTp.style.opacity = '0';
+                  if (stageCtaBtn) stageCtaBtn.classList.remove('is-on');
                 }
                 if (st.before && portraitRoot) {
                   portraitRoot.style.opacity = '';
@@ -4438,6 +4667,42 @@
                   }
                 }
 
+                // Sync Heatmap counter & hover tooltip
+                const hmCnt = document.getElementById('stageHmCounter');
+                const hmTp = document.getElementById('stageHmTip');
+                if (st.scB.id === 'heatmap' && st.scB.meta && st.u > 0.6) {
+                  const m = st.scB.meta;
+                  if (hmCnt) {
+                    const shown = Math.round(m.total * smoothstep(clamp(st.local / 0.75, 0, 1)));
+                    hmCnt.textContent = `${shown.toLocaleString()} CONTRIBUTIONS`;
+                    hmCnt.style.opacity = String(st.fade);
+                  }
+                  if (hmTp && lens.active) {
+                    const col = Math.floor((lens.x - m.left) / m.cell);
+                    const row = Math.floor((lens.y - m.top) / m.cell);
+                    const dayIdx = col * 7 + row - m.startRow;
+                    if (col >= 0 && col < m.cols && row >= 0 && row < m.rows && dayIdx >= 0 && dayIdx < m.days.length) {
+                      const d = m.days[dayIdx];
+                      hmTp.textContent = `${d.count} contribution${d.count === 1 ? '' : 's'} · ${d.date}`;
+                      hmTp.style.left = `${lens.x}px`;
+                      hmTp.style.top = `${lens.y}px`;
+                      hmTp.style.opacity = '1';
+                    } else {
+                      hmTp.style.opacity = '0';
+                    }
+                  } else if (hmTp) {
+                    hmTp.style.opacity = '0';
+                  }
+                } else {
+                  if (hmCnt) hmCnt.style.opacity = '0';
+                  if (hmTp) hmTp.style.opacity = '0';
+                }
+
+                // Sync HELLO magnetic CTA button
+                if (stageCtaBtn) {
+                  stageCtaBtn.classList.toggle('is-on', st.scB.id === 'hello' && st.local > 0.45 && st.fade > 0.35);
+                }
+
                 const ptsA = fromPortrait ? null : st.scA.pts;
                 const ptsB = st.scB.pts;
                 const isFlipScene = st.scB.draw === 'flip';
@@ -4496,15 +4761,17 @@
                   const rB = ptsB.r[k];
                   let r = rA + (rB - rA) * uk;
 
-                  // Pointer lens (90px radius: 1.6x magnification + 38px push)
+                  // Pointer lens (90px radius: 1.6x magnification + 38px push, or magnetic attract in HELLO)
                   if (lens.active) {
                     const ldx = x - lens.x;
                     const ldy = y - lens.y;
                     const ld = Math.hypot(ldx, ldy);
-                    if (ld < 90 && ld > 0.01) {
-                      const f = 1 - ld / 90;
+                    const mag = st.scB.id === 'hello';
+                    const rad = mag ? 130 : 90;
+                    if (ld < rad && ld > 0.01) {
+                      const f = 1 - ld / rad;
                       r *= (1 + 0.6 * f);
-                      const push = f * f * 38;
+                      const push = f * f * (mag ? -28 : 38);
                       x += (ldx / ld) * push;
                       y += (ldy / ld) * push;
                     }
@@ -4561,6 +4828,25 @@
                   fctx.beginPath();
                   fctx.ellipse(cx[k], cy[k], rx, r, 0, 0, 6.2832);
                   fctx.fill();
+                }
+
+                // Shockwave rings (HELLO CTA click)
+                for (let w = fieldWaves.length - 1; w >= 0; w--) {
+                  const wv = fieldWaves[w];
+                  const wp = (now - wv.t) / 680;
+                  if (wp >= 1) {
+                    fieldWaves.splice(w, 1);
+                    continue;
+                  }
+                  const rr = wv.maxR * (1 - Math.pow(1 - wp, 3));
+                  fctx.save();
+                  fctx.globalAlpha = (1 - wp) * 0.45 * st.fade;
+                  fctx.strokeStyle = flashColor;
+                  fctx.lineWidth = 1.4;
+                  fctx.beginPath();
+                  fctx.arc(wv.x, wv.y, rr, 0, 6.2832);
+                  fctx.stroke();
+                  fctx.restore();
                 }
               }
             }
@@ -4694,6 +4980,62 @@
               requestAnimationFrame(tickLogo);
             }, { threshold: 0.4 }).observe(card);
           });
+
+          // M5: Footer tagline & reverse-snap portrait (full circle)
+          const ftDotsTag = document.getElementById('ftDotsTag');
+          if (ftDotsTag) ftDotsTag.textContent = `Built from ${N_RAW.toLocaleString()} dots.`;
+
+          const ftCanvas = document.getElementById('footerPortraitCanvas');
+          const ftEl = document.getElementById('contact-cta');
+          if (ftCanvas && ftEl) {
+            const ftCtx = ftCanvas.getContext('2d');
+            if (ftCtx) {
+              let ftPlayed = false;
+              new IntersectionObserver(([en]) => {
+                if (!en.isIntersecting || ftPlayed) return;
+                ftPlayed = true;
+                const fw = 132, fh = 156;
+                const fdpr = Math.min(window.devicePixelRatio || 1, 2);
+                ftCanvas.width = Math.round(fw * fdpr);
+                ftCanvas.height = Math.round(fh * fdpr);
+                ftCtx.setTransform(fdpr, 0, 0, fdpr, 0, 0);
+                const fScale = Math.min(fw / GW, fh / GH) * 0.92;
+                const fOx = (fw - GW * fScale) * 0.5;
+                const fOy = (fh - GH * fScale) * 0.5;
+                const step = Math.max(1, Math.floor(N_RAW / 1400));
+                const tStart = performance.now();
+                const dur = 1400;
+
+                function tickFooterPortrait(tNow) {
+                  const p = clamp((tNow - tStart) / dur, 0, 1);
+                  const cs = getComputedStyle(document.documentElement);
+                  const invert = cs.getPropertyValue('--dot-invert').trim() === '1';
+                  ftCtx.clearRect(0, 0, fw, fh);
+                  ftCtx.fillStyle = invert ? 'rgba(8,8,10,0.88)' : 'rgba(255,255,255,0.90)';
+                  ftCtx.beginPath();
+                  for (let i = 0; i < N_RAW; i += step) {
+                    const [gx, gy, s] = PORTRAIT_HEX.d[i];
+                    const hx0 = fOx + gx * fScale;
+                    const hy0 = fOy + gy * ROW * fScale;
+                    const dly = ((1 - gx / GW) * 0.5 + (gy * ROW / GH) * 0.5) * 0.45;
+                    const uk = smoothstep(clamp(p * 1.45 - dly, 0, 1));
+                    const dustDx = 34 + hash1(i * 3) * 42;
+                    const dustDy = -32 - hash1(i * 5) * 40;
+                    const x = hx0 + dustDx * (1 - uk);
+                    const y = hy0 + dustDy * (1 - uk);
+                    const ink = invert ? (1 - s / 9) : (s / 9);
+                    const r = fScale * 0.42 * (0.25 + 0.75 * ink) * (0.5 + 0.5 * uk);
+                    if (r < 0.14) continue;
+                    ftCtx.moveTo(x + r, y);
+                    ftCtx.arc(x, y, r, 0, 6.2832);
+                  }
+                  ftCtx.fill();
+                  if (p < 1) requestAnimationFrame(tickFooterPortrait);
+                }
+                requestAnimationFrame(tickFooterPortrait);
+              }, { threshold: 0.25 }).observe(ftEl);
+            }
+          }
         } catch (_) {
           chaptersEl.remove();
         }
@@ -4718,6 +5060,9 @@
         if (ghTotalEl) ghTotalEl.textContent = String(tot);
         if (ghStreakEl) ghStreakEl.textContent = String(best);
         if (heroCommitCountEl) heroCommitCountEl.textContent = `${tot}+`;
+        window.__ghDays = days;
+        window.__ghTotal = tot;
+        window.dispatchEvent(new CustomEvent('gh-heatmap-ready'));
 
         const first = days[0];
         const off = first ? new Date(first.date + 'T00:00:00Z').getUTCDay() : 0;
