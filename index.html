@@ -1602,6 +1602,60 @@
     .rail-tick { width: 8px; }
     .rail-item.is-active .rail-tick { width: 20px; }
   }
+
+  /* M4: Stage Blips, Sponsor Flash & Card Dot-Matrix Logos */
+  .stage-blips {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .stage-blip {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+    background: var(--hero-bg);
+    border: 1px solid var(--line);
+    padding: 0.18rem 0.45rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.25s var(--ease);
+    white-space: nowrap;
+  }
+  .stage-sponsor {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hero-bg);
+    background: var(--text-strong);
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.18s var(--ease);
+  }
+  .pc-dm {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.8rem;
+    width: 88px;
+    height: 88px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .pc-big .pc-dm {
+    width: 116px;
+    height: 116px;
+    right: 1.25rem;
+    bottom: 1.1rem;
+  }
 </style>
 
 <script type="application/ld+json">
@@ -1865,6 +1919,8 @@
     <div id="chapters" class="chapters" aria-hidden="true">
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="stage" id="fieldStage">
+        <div class="stage-blips" id="stageBlips"></div>
+        <div class="stage-sponsor" id="stageSponsor">SKIP SPONSOR</div>
         <div class="stage-caption mono" id="stageCaption">01 / SELECTED WORK</div>
       </div>
     </div>
@@ -1918,6 +1974,7 @@
                 <div style="width:68%;height:100%;background:var(--text-strong);"></div>
               </div>
             </div>
+            <canvas class="pc-dm" data-logo="ozone" aria-hidden="true"></canvas>
           </div>
           <div class="pc-b">
             <h3>Ozone Player</h3>
@@ -1943,6 +2000,7 @@
               <div style="font-weight:800;font-size:1.25rem;letter-spacing:-.02em;">Minimalist Dialer &amp; In-Call UI</div>
               <div class="mono" style="font-size:.72rem;opacity:.65;">DUAL-SIM &middot; HIGH CONTRAST</div>
             </div>
+            <canvas class="pc-dm" data-logo="telvique" aria-hidden="true"></canvas>
           </div>
           <div class="pc-b">
             <h3>Telvique</h3>
@@ -1967,6 +2025,7 @@
               <div style="font-weight:800;font-size:1.25rem;letter-spacing:-.02em;">Privacy-First Video Client</div>
               <div class="mono" style="font-size:.72rem;opacity:.65;">PIPED &middot; SPONSORBLOCK &middot; RYD</div>
             </div>
+            <canvas class="pc-dm" data-logo="yougram" aria-hidden="true"></canvas>
           </div>
           <div class="pc-b">
             <h3>Yougram</h3>
@@ -1991,6 +2050,7 @@
               <div style="font-weight:800;font-size:1.25rem;letter-spacing:-.02em;">Autonomous Repo Intelligence</div>
               <div class="mono" style="font-size:.72rem;opacity:.65;">SCANNER &middot; PARITY &middot; MCP</div>
             </div>
+            <canvas class="pc-dm" data-logo="ozoneradar" aria-hidden="true"></canvas>
           </div>
           <div class="pc-b">
             <h3>Ozone Radar</h3>
@@ -3728,8 +3788,115 @@
               draw: 'dots',
               caption: 'YOUGRAM · PIPED · SPONSORBLOCK',
               pts: null,
+              meta: null,
+              sponsorOn: false,
               build(w, h, n) {
-                this.pts = sampleText(['YOUGRAM'], w, h, n, 0.78);
+                const cx0 = w * 0.5;
+                const cy0 = h * 0.48;
+                const scrW = Math.min(w * 0.78, h * 0.92);
+                const scrH = scrW * 0.58;
+                const bodyN = Math.floor(n * 0.66);
+                const barN = Math.floor(n * 0.24);
+                const bgN = n - bodyN - barN;
+
+                // Screen frame + play triangle
+                const bodyPts = sample((ctx, iw, ih) => {
+                  const mx = iw * 0.5;
+                  const my = ih * 0.5;
+                  const left = mx - scrW * 0.5;
+                  const top = my - scrH * 0.5;
+                  ctx.strokeStyle = '#ffffff';
+                  ctx.lineWidth = Math.max(3, scrW * 0.018);
+                  ctx.beginPath();
+                  ctx.roundRect(left, top, scrW, scrH, scrH * 0.09);
+                  ctx.stroke();
+
+                  // Play triangle
+                  const triR = scrH * 0.20;
+                  ctx.fillStyle = '#ffffff';
+                  ctx.beginPath();
+                  ctx.moveTo(mx - triR * 0.55, my - triR * 0.9 - scrH * 0.04);
+                  ctx.lineTo(mx + triR * 1.15, my - scrH * 0.04);
+                  ctx.lineTo(mx - triR * 0.55, my + triR * 0.9 - scrH * 0.04);
+                  ctx.closePath();
+                  ctx.fill();
+                }, w, h, bodyN);
+
+                const x = new Float32Array(n);
+                const y = new Float32Array(n);
+                const s = new Float32Array(n);
+                const r = new Float32Array(n);
+                const bg = new Uint8Array(n);
+                const baseR = new Float32Array(n);
+                const role = new Uint8Array(n); // 0 = screen+play, 1 = scrubber bar, 2 = bg
+                const barFrac = new Float32Array(n);
+
+                for (let k = 0; k < bodyN; k++) {
+                  x[k] = bodyPts.x[k];
+                  y[k] = bodyPts.y[k];
+                  s[k] = bodyPts.s[k];
+                  r[k] = baseR[k] = bodyPts.r[k];
+                  bg[k] = bodyPts.bg[k];
+                  role[k] = 0;
+                }
+
+                // Scrubber bar near bottom of screen (2 rows of dots for crispness)
+                const barLeft = cx0 - scrW * 0.40;
+                const barW = scrW * 0.80;
+                const barY = cy0 + scrH * 0.34;
+                const dotR = Math.max(1.8, Math.min(3.8, scrW * 0.008));
+                for (let k = 0; k < barN; k++) {
+                  const idx = bodyN + k;
+                  const frac = k / Math.max(1, barN - 1);
+                  const rowOff = (k % 2 === 0 ? -1 : 1) * dotR * 0.85;
+                  x[idx] = barLeft + frac * barW;
+                  y[idx] = barY + rowOff;
+                  s[idx] = 0.4;
+                  r[idx] = baseR[idx] = dotR;
+                  bg[idx] = 0;
+                  role[idx] = 1;
+                  barFrac[idx] = frac;
+                }
+
+                for (let k = 0; k < bgN; k++) {
+                  const idx = bodyN + barN + k;
+                  x[idx] = hash1(k * 3 + 11) * w;
+                  y[idx] = hash1(k * 5 + 19) * h;
+                  s[idx] = 0.18;
+                  r[idx] = baseR[idx] = 1.6;
+                  bg[idx] = 1;
+                  role[idx] = 2;
+                }
+
+                this.pts = { x, y, s, r, bg };
+                this.meta = { baseR, role, barFrac };
+              },
+              update(local) {
+                const m = this.meta;
+                const pts = this.pts;
+                if (!m || !pts) return;
+                const playhead = clamp(local, 0, 1);
+                this.sponsorOn = playhead >= 0.52 && playhead <= 0.74;
+
+                for (let k = 0; k < pts.x.length; k++) {
+                  if (m.role[k] !== 1) continue;
+                  const f = m.barFrac[k];
+                  const isSponsorSeg = f >= 0.55 && f <= 0.72;
+                  const nearHead = Math.abs(f - playhead) < 0.025;
+                  if (nearHead) {
+                    pts.r[k] = m.baseR[k] * 1.9;
+                    pts.s[k] = 1.0;
+                  } else if (isSponsorSeg && this.sponsorOn) {
+                    pts.r[k] = m.baseR[k] * 1.5;
+                    pts.s[k] = 1.0;
+                  } else if (f <= playhead) {
+                    pts.r[k] = m.baseR[k] * 1.15;
+                    pts.s[k] = 0.92;
+                  } else {
+                    pts.r[k] = m.baseR[k] * 0.65;
+                    pts.s[k] = 0.28;
+                  }
+                }
               }
             },
             {
@@ -3741,8 +3908,128 @@
               draw: 'dots',
               caption: 'OZONE RADAR · MCP',
               pts: null,
+              meta: null,
+              labels: [],
               build(w, h, n) {
-                this.pts = sampleText(['OZONE', 'RADAR'], w, h, n, 0.78);
+                const cx0 = w * 0.5;
+                const cy0 = h * 0.48;
+                const radR = Math.min(w, h) * 0.28;
+                const ringN = Math.floor(n * 0.45);
+                const sweepN = Math.floor(n * 0.45);
+                const bgN = n - ringN - sweepN;
+
+                // 3 concentric radar rings + crosshair
+                const ringPts = sample((ctx, iw, ih) => {
+                  const mx = iw * 0.5;
+                  const my = ih * 0.5;
+                  ctx.strokeStyle = '#ffffff';
+                  ctx.lineWidth = Math.max(2, radR * 0.02);
+                  for (const rf of [0.35, 0.68, 1.0]) {
+                    ctx.beginPath();
+                    ctx.arc(mx, my, radR * rf, 0, Math.PI * 2);
+                    ctx.stroke();
+                  }
+                  ctx.lineWidth = Math.max(1.5, radR * 0.012);
+                  ctx.beginPath();
+                  ctx.moveTo(mx - radR, my);
+                  ctx.lineTo(mx + radR, my);
+                  ctx.moveTo(mx, my - radR);
+                  ctx.lineTo(mx, my + radR);
+                  ctx.stroke();
+                }, w, h, ringN);
+
+                const x = new Float32Array(n);
+                const y = new Float32Array(n);
+                const s = new Float32Array(n);
+                const r = new Float32Array(n);
+                const bg = new Uint8Array(n);
+                const baseR = new Float32Array(n);
+                const role = new Uint8Array(n); // 0 = rings, 1 = sweepable field, 2 = bg
+                const dotAng = new Float32Array(n);
+
+                for (let k = 0; k < ringN; k++) {
+                  x[k] = ringPts.x[k];
+                  y[k] = ringPts.y[k];
+                  s[k] = ringPts.s[k];
+                  r[k] = baseR[k] = ringPts.r[k];
+                  bg[k] = ringPts.bg[k];
+                  role[k] = 0;
+                  dotAng[k] = Math.atan2(y[k] - cy0, x[k] - cx0);
+                }
+
+                // Interior radar field dots (boosted inside sweep wedge)
+                const fieldDotR = Math.max(1.6, Math.min(3.4, radR * 0.018));
+                for (let k = 0; k < sweepN; k++) {
+                  const idx = ringN + k;
+                  const rr = Math.sqrt(hash1(k * 7 + 3)) * radR * 0.96;
+                  const ang = hash1(k * 11 + 5) * Math.PI * 2 - Math.PI;
+                  x[idx] = cx0 + Math.cos(ang) * rr;
+                  y[idx] = cy0 + Math.sin(ang) * rr;
+                  s[idx] = 0.25;
+                  r[idx] = baseR[idx] = fieldDotR;
+                  bg[idx] = 0;
+                  role[idx] = 1;
+                  dotAng[idx] = ang;
+                }
+
+                for (let k = 0; k < bgN; k++) {
+                  const idx = ringN + sweepN + k;
+                  x[idx] = hash1(k * 3 + 23) * w;
+                  y[idx] = hash1(k * 5 + 31) * h;
+                  s[idx] = 0.18;
+                  r[idx] = baseR[idx] = 1.5;
+                  bg[idx] = 1;
+                  role[idx] = 2;
+                }
+
+                // 4 Repo blips
+                this.labels = [
+                  { text: 'OzonePlayer', ang: -Math.PI * 0.25, rf: 0.58 },
+                  { text: 'Telvique',    ang:  Math.PI * 0.28, rf: 0.74 },
+                  { text: 'Yougram',     ang:  Math.PI * 0.78, rf: 0.54 },
+                  { text: 'OzoneRadar',  ang: -Math.PI * 0.74, rf: 0.80 }
+                ].map((b) => ({
+                  text: b.text,
+                  ang: b.ang,
+                  x: cx0 + Math.cos(b.ang) * (radR * b.rf),
+                  y: cy0 + Math.sin(b.ang) * (radR * b.rf),
+                  vis: false
+                }));
+
+                this.pts = { x, y, s, r, bg };
+                this.meta = { baseR, role, dotAng };
+              },
+              update(local) {
+                const m = this.meta;
+                const pts = this.pts;
+                if (!m || !pts) return;
+                const sweepAng = -Math.PI * 0.5 + local * Math.PI * 2;
+                const wedge = 0.52;
+
+                for (let k = 0; k < pts.x.length; k++) {
+                  if (m.role[k] === 2) continue;
+                  // Signed angle behind sweepAng in [0, 2pi)
+                  let diff = (sweepAng - m.dotAng[k]) % (Math.PI * 2);
+                  if (diff < 0) diff += Math.PI * 2;
+                  if (diff <= wedge) {
+                    const f = 1 - diff / wedge;
+                    pts.r[k] = m.baseR[k] * (1 + 0.85 * f);
+                    pts.s[k] = 0.45 + 0.55 * f;
+                  } else if (m.role[k] === 1) {
+                    pts.r[k] = m.baseR[k] * 0.55;
+                    pts.s[k] = 0.22;
+                  } else {
+                    pts.r[k] = m.baseR[k];
+                    pts.s[k] = 0.65;
+                  }
+                }
+
+                for (let i = 0; i < this.labels.length; i++) {
+                  const lb = this.labels[i];
+                  let diff = (sweepAng - lb.ang) % (Math.PI * 2);
+                  if (diff < 0) diff += Math.PI * 2;
+                  lb.vis = diff <= 1.15 || (local > 0.12 && diff <= 2.2);
+                }
               }
             },
             {
@@ -4086,6 +4373,10 @@
                   fieldCanvas.style.opacity = '0';
                   if (stageCaption) stageCaption.style.opacity = '0';
                   if (curRingEl) curRingEl.classList.remove('is-lens');
+                  const spEl = document.getElementById('stageSponsor');
+                  if (spEl) spEl.style.opacity = '0';
+                  const blEl = document.getElementById('stageBlips');
+                  if (blEl) blEl.style.opacity = '0';
                 }
                 if (st.before && portraitRoot) {
                   portraitRoot.style.opacity = '';
@@ -4121,6 +4412,31 @@
                 const tSec = now * 0.001;
                 if (!fromPortrait && st.scA !== st.scB && st.scA.update) st.scA.update(1, smoothV, tSec);
                 if (st.scB.update) st.scB.update(st.local, smoothV, tSec);
+
+                // Sync Yougram SKIP SPONSOR & Radar repo blip labels
+                const spEl = document.getElementById('stageSponsor');
+                if (spEl) {
+                  spEl.style.opacity = (st.scB.id === 'yougram' && st.scB.sponsorOn && st.u > 0.85) ? String(st.fade) : '0';
+                }
+                const blEl = document.getElementById('stageBlips');
+                if (blEl) {
+                  if (st.scB.id === 'radar' && st.scB.labels && st.u > 0.75) {
+                    blEl.style.opacity = String(st.fade);
+                    if (blEl.childElementCount !== st.scB.labels.length) {
+                      blEl.innerHTML = st.scB.labels.map((lb) => `<span class="stage-blip">${lb.text}</span>`).join('');
+                    }
+                    for (let i = 0; i < st.scB.labels.length; i++) {
+                      const lb = st.scB.labels[i];
+                      const el = blEl.children[i];
+                      if (!el) continue;
+                      el.style.left = `${lb.x}px`;
+                      el.style.top = `${lb.y}px`;
+                      el.style.opacity = lb.vis ? '1' : '0';
+                    }
+                  } else {
+                    blEl.style.opacity = '0';
+                  }
+                }
 
                 const ptsA = fromPortrait ? null : st.scA.pts;
                 const ptsB = st.scB.pts;
@@ -4252,6 +4568,132 @@
           }
 
           requestAnimationFrame(drawField);
+
+          // M4: Project Card Dot-Matrix Logos (.pc-dm) — scatter -> assemble (1.3s at 40% visible)
+          function drawLogoIcon(ctx, w, h, key) {
+            const mx = w * 0.5;
+            const my = h * 0.5;
+            const R = Math.min(w, h) * 0.36;
+            ctx.strokeStyle = '#ffffff';
+            ctx.fillStyle = '#ffffff';
+            ctx.lineWidth = Math.max(2, R * 0.14);
+            if (key === 'ozone') {
+              ctx.beginPath();
+              ctx.arc(mx, my, R, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(mx - R * 0.28, my - R * 0.42);
+              ctx.lineTo(mx + R * 0.48, my);
+              ctx.lineTo(mx - R * 0.28, my + R * 0.42);
+              ctx.closePath();
+              ctx.fill();
+            } else if (key === 'telvique') {
+              ctx.beginPath();
+              ctx.roundRect(mx - R * 0.55, my - R * 0.9, R * 1.1, R * 1.8, R * 0.22);
+              ctx.stroke();
+              for (let ry = -1; ry <= 1; ry++) {
+                for (let rx = -1; rx <= 1; rx++) {
+                  ctx.beginPath();
+                  ctx.arc(mx + rx * R * 0.28, my + ry * R * 0.28 - R * 0.1, R * 0.09, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            } else if (key === 'yougram') {
+              ctx.beginPath();
+              ctx.roundRect(mx - R * 0.95, my - R * 0.65, R * 1.9, R * 1.3, R * 0.25);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(mx - R * 0.22, my - R * 0.34);
+              ctx.lineTo(mx + R * 0.42, my);
+              ctx.lineTo(mx - R * 0.22, my + R * 0.34);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              for (const rf of [0.38, 0.72, 1.0]) {
+                ctx.beginPath();
+                ctx.arc(mx, my, R * rf, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+              ctx.beginPath();
+              ctx.moveTo(mx, my);
+              ctx.lineTo(mx + R * 0.7, my - R * 0.7);
+              ctx.stroke();
+            }
+          }
+
+          document.querySelectorAll('.pc-dm').forEach((cv) => {
+            const key = cv.getAttribute('data-logo') || 'ozone';
+            const card = cv.closest('.card');
+            if (!card) return;
+            const cctx = cv.getContext('2d');
+            if (!cctx) return;
+
+            let pts = null;
+            const logoCount = 160;
+            function buildLogoPts(imgEl) {
+              const rect = cv.getBoundingClientRect();
+              const cw = Math.max(64, Math.round(rect.width || 96));
+              const ch = Math.max(64, Math.round(rect.height || 96));
+              const cdpr = Math.min(window.devicePixelRatio || 1, 2);
+              cv.width = Math.round(cw * cdpr);
+              cv.height = Math.round(ch * cdpr);
+              cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+
+              pts = sample((o, iw, ih) => {
+                if (imgEl) {
+                  const s = Math.min(iw / imgEl.width, ih / imgEl.height) * 0.86;
+                  const dw = imgEl.width * s;
+                  const dh = imgEl.height * s;
+                  o.drawImage(imgEl, (iw - dw) * 0.5, (ih - dh) * 0.5, dw, dh);
+                } else {
+                  drawLogoIcon(o, iw, ih, key);
+                }
+              }, cw, ch, logoCount);
+            }
+
+            // Try logos/<key>.png first, fallback to vector icon
+            const probe = new Image();
+            probe.onload = () => buildLogoPts(probe);
+            probe.onerror = () => buildLogoPts(null);
+            probe.src = `logos/${key}.png`;
+
+            let played = false;
+            new IntersectionObserver(([en]) => {
+              if (!en.isIntersecting || played) return;
+              played = true;
+              if (!pts) buildLogoPts(null);
+              const tStart = performance.now();
+              const dur = 1300;
+              function tickLogo(tNow) {
+                const p = clamp((tNow - tStart) / dur, 0, 1);
+                const rect = cv.getBoundingClientRect();
+                const cw = Math.max(64, rect.width || 96);
+                const ch = Math.max(64, rect.height || 96);
+                const cs = getComputedStyle(document.documentElement);
+                const invert = cs.getPropertyValue('--dot-invert').trim() === '1';
+                const fill = invert ? 'rgba(8,8,10,0.9)' : 'rgba(255,255,255,0.92)';
+
+                cctx.clearRect(0, 0, cw, ch);
+                cctx.fillStyle = fill;
+                cctx.beginPath();
+                for (let k = 0; k < pts.x.length; k++) {
+                  if (pts.bg[k]) continue;
+                  const dly = (k / pts.x.length) * 0.35;
+                  const uk = smoothstep(clamp(p * 1.4 - dly, 0, 1));
+                  const sx = cw * 0.5 + (hash1(k * 7) - 0.5) * cw * 1.1;
+                  const sy = -24 + (hash1(k * 13) - 0.5) * 32;
+                  const x = sx + (pts.x[k] - sx) * uk;
+                  const y = sy + (pts.y[k] - sy) * uk;
+                  const r = pts.r[k] * (0.4 + 0.6 * uk);
+                  cctx.moveTo(x + r, y);
+                  cctx.arc(x, y, r, 0, 6.2832);
+                }
+                cctx.fill();
+                if (p < 1) requestAnimationFrame(tickLogo);
+              }
+              requestAnimationFrame(tickLogo);
+            }, { threshold: 0.4 }).observe(card);
+          });
         } catch (_) {
           chaptersEl.remove();
         }
