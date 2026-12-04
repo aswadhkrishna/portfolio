@@ -1469,7 +1469,138 @@
     .chapters { height: 135svh; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .chapters, #field { display: none !important; }
+    .chapters, #field, .field-rail, .field-hud-left, .field-hud-right { display: none !important; }
+  }
+
+  /* M2: Chapter Rail, Scroll HUD, Lens Cursor, Debug */
+  .field-rail {
+    position: fixed;
+    left: clamp(0.85rem, 2vw, 1.8rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    pointer-events: auto;
+  }
+  .rail-item {
+    background: none;
+    border: 0;
+    padding: 0.2rem 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.25s var(--ease);
+  }
+  .rail-item:hover, .rail-item.is-active { color: var(--text-strong); }
+  .rail-tick {
+    display: block;
+    width: 10px;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.45;
+    transition: width 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.25s;
+  }
+  .rail-item.is-active .rail-tick {
+    width: 26px;
+    opacity: 1;
+  }
+  .rail-lbl {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    pointer-events: none;
+  }
+  .rail-item:hover .rail-lbl,
+  .rail-item.is-active .rail-lbl {
+    opacity: 0.85;
+    transform: translateX(0);
+  }
+
+  .field-hud-left, .field-hud-right {
+    position: fixed;
+    bottom: clamp(0.9rem, 2.8vh, 1.6rem);
+    z-index: 45;
+    pointer-events: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field-hud-left { left: clamp(1rem, 3vw, 2.4rem); }
+  .field-hud-right {
+    right: clamp(1rem, 3vw, 2.4rem);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .vel-track {
+    width: 68px;
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .vel-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--text-strong);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .cur.is-lens {
+    width: 180px !important;
+    height: 180px !important;
+    margin-left: -90px !important;
+    margin-top: -90px !important;
+    border-color: var(--line) !important;
+    background: transparent !important;
+  }
+
+  .field-debug {
+    position: fixed;
+    top: 4.6rem;
+    left: 1rem;
+    z-index: 95;
+    padding: 0.65rem 0.8rem;
+    background: rgba(8, 8, 10, 0.88);
+    color: #f4f4f5;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    line-height: 1.45;
+    width: 240px;
+  }
+  .field-debug input[type="range"] { width: 100%; margin-top: 0.4rem; }
+
+  @media (max-width: 899px) {
+    .field-hud-left, .field-hud-right { display: none; }
+    .field-rail {
+      left: 50%;
+      top: auto;
+      bottom: 0.75rem;
+      transform: translateX(-50%);
+      flex-direction: row;
+      gap: 0.55rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--hero-bg);
+    }
+    .rail-lbl { display: none; }
+    .rail-tick { width: 8px; }
+    .rail-item.is-active .rail-tick { width: 20px; }
   }
 </style>
 
@@ -1736,6 +1867,30 @@
       <div class="stage" id="fieldStage">
         <div class="stage-caption mono" id="stageCaption">01 / SELECTED WORK</div>
       </div>
+    </div>
+
+    <!-- Persistent Chapter Rail & Scroll HUD -->
+    <nav class="field-rail" id="fieldRail" aria-label="Chapters">
+      <button type="button" class="rail-item is-active" data-ch="01" aria-label="Chapter 01 Portrait">
+        <span class="rail-tick"></span><span>01</span><span class="rail-lbl">PORTRAIT</span>
+      </button>
+      <button type="button" class="rail-item" data-ch="02" aria-label="Chapter 02 Selected Work">
+        <span class="rail-tick"></span><span>02</span><span class="rail-lbl">FLIP</span>
+      </button>
+      <button type="button" class="rail-item" data-ch="03" aria-label="Chapter 03 Apps">
+        <span class="rail-tick"></span><span>03</span><span class="rail-lbl">APPS</span>
+      </button>
+      <button type="button" class="rail-item" data-ch="04" aria-label="Chapter 04 GitHub">
+        <span class="rail-tick"></span><span>04</span><span class="rail-lbl">GITHUB</span>
+      </button>
+      <button type="button" class="rail-item" data-ch="05" aria-label="Chapter 05 Hello">
+        <span class="rail-tick"></span><span>05</span><span class="rail-lbl">HELLO</span>
+      </button>
+    </nav>
+    <div class="field-hud-left" id="fieldHudLeft" aria-hidden="true">P 0.00 &middot; CH 01 &middot; PORTRAIT</div>
+    <div class="field-hud-right" id="fieldHudRight" aria-hidden="true">
+      <span>VEL</span>
+      <div class="vel-track"><i class="vel-fill" id="velFill"></i></div>
     </div>
 
     <!-- ==================== 01 / SELECTED PROJECTS ==================== -->
@@ -2298,12 +2453,14 @@
       window.addEventListener('scroll', updateScrollUI, { passive: true });
       updateScrollUI();
 
+      let lenisInstance = null;
       if (!reducedMotion && typeof window.Lenis === 'function') {
         const lenis = new window.Lenis({
           duration: 1.1,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true
         });
+        lenisInstance = lenis;
         function rafLenis(time) {
           lenis.raf(time);
           requestAnimationFrame(rafLenis);
@@ -3093,13 +3250,20 @@
         ptDotsTag.textContent = `Built from ${PORTRAIT_HEX.d.length.toLocaleString()} dots.`;
       }
 
-      (function initOneFieldM1() {
+      (function initOneField() {
         const chaptersEl = document.getElementById('chapters');
         const fieldCanvas = document.getElementById('field');
         const stageCaption = document.getElementById('stageCaption');
+        const fieldRail = document.getElementById('fieldRail');
+        const fieldHudLeft = document.getElementById('fieldHudLeft');
+        const velFill = document.getElementById('velFill');
+        const curRingEl = document.getElementById('curRing');
         if (!chaptersEl || !fieldCanvas) return;
         if (reducedMotion) {
           chaptersEl.remove();
+          fieldRail?.remove();
+          document.getElementById('fieldHudLeft')?.remove();
+          document.getElementById('fieldHudRight')?.remove();
           return;
         }
 
@@ -3134,7 +3298,6 @@
             return v - Math.floor(v);
           };
 
-          // Offscreen sampler (reused across rebuilds, DPR 1)
           const offCanvas = document.createElement('canvas');
           const octx = offCanvas.getContext('2d', { willReadFrequently: true });
 
@@ -3167,7 +3330,6 @@
             drawFn(octx, iw, ih);
 
             const img = octx.getImageData(0, 0, iw, ih).data;
-            // Probe ink area to pick adaptive hex grid step
             const probeStep = Math.max(2, Math.floor(Math.min(iw, ih) / 140));
             let inkCount = 0;
             for (let py = 0; py < ih; py += probeStep) {
@@ -3204,7 +3366,6 @@
               }
             }
 
-            // Fill remaining capacity with sparse background decorative dots (60% size, 35% alpha)
             let bgIdx = 0;
             while (pts.length < targetN) {
               const rx = hash1(bgIdx * 3 + 7) * iw;
@@ -3217,7 +3378,122 @@
             return rankPts(pts, targetN);
           }
 
-          // Pre-sort portrait dots by rank (x + 0.15*y) once
+          function sampleText(linesInput, w, h, targetN, maxScaleFrac = 0.88) {
+            return sample((ctx, iw, ih) => {
+              const lines = typeof linesInput === 'function' ? linesInput(iw, ih) : linesInput;
+              let fontSize = lines.length > 1 ? Math.round(iw * 0.15) : Math.round(iw * 0.105);
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#ffffff';
+              while (fontSize > 22) {
+                ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
+                const maxW = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
+                if (maxW <= iw * maxScaleFrac) break;
+                fontSize -= 2;
+              }
+              const lineH = fontSize * 0.96;
+              const startY = ih * 0.5 - ((lines.length - 1) * lineH) * 0.5;
+              for (let i = 0; i < lines.length; i++) {
+                ctx.fillText(lines[i], iw * 0.5, startY + i * lineH);
+              }
+            }, w, h, targetN);
+          }
+
+          // Scene Registry (M2: full scroll timeline; M3-M5 swap in rich scene builders)
+          const SCENES = [
+            {
+              id: 'flip',
+              ch: '02',
+              chLabel: 'FLIP',
+              span: 0.25,
+              transSpan: 0.35,
+              draw: 'flip',
+              caption: '01 / SELECTED WORK',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText((iw) => (iw < 700 ? ['SELECTED', 'WORK'] : ['SELECTED WORK']), w, h, n);
+              }
+            },
+            {
+              id: 'ozone',
+              ch: '03',
+              chLabel: 'OZONE',
+              span: 0.65,
+              transSpan: 0.35,
+              draw: 'dots',
+              caption: 'OZONE PLAYER · AGSL · DUAL PLAY',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText(['OZONE', 'PLAYER'], w, h, n, 0.78);
+              }
+            },
+            {
+              id: 'telvique',
+              ch: '03',
+              chLabel: 'TELVIQUE',
+              span: 0.65,
+              transSpan: 0.35,
+              draw: 'dots',
+              caption: 'TELVIQUE · TELECOM API',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText(['TELVIQUE'], w, h, n, 0.78);
+              }
+            },
+            {
+              id: 'yougram',
+              ch: '03',
+              chLabel: 'YOUGRAM',
+              span: 0.65,
+              transSpan: 0.35,
+              draw: 'dots',
+              caption: 'YOUGRAM · PIPED · SPONSORBLOCK',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText(['YOUGRAM'], w, h, n, 0.78);
+              }
+            },
+            {
+              id: 'radar',
+              ch: '03',
+              chLabel: 'RADAR',
+              span: 0.65,
+              transSpan: 0.35,
+              draw: 'dots',
+              caption: 'OZONE RADAR · MCP',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText(['OZONE', 'RADAR'], w, h, n, 0.78);
+              }
+            },
+            {
+              id: 'heatmap',
+              ch: '04',
+              chLabel: 'GITHUB',
+              span: 0.45,
+              transSpan: 0.35,
+              draw: 'dots',
+              caption: 'GITHUB · CONTRIBUTIONS',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText(['668+', 'COMMITS'], w, h, n, 0.76);
+              }
+            },
+            {
+              id: 'hello',
+              ch: '05',
+              chLabel: 'HELLO',
+              span: 0.35,
+              transSpan: 0.35,
+              draw: 'dots',
+              caption: 'GET IN TOUCH',
+              pts: null,
+              build(w, h, n) {
+                this.pts = sampleText(['HELLO'], w, h, n, 0.78);
+              }
+            }
+          ];
+
           const rawRank = new Uint16Array(N_RAW);
           for (let i = 0; i < N_RAW; i++) rawRank[i] = i;
           rawRank.sort((a, b) => {
@@ -3240,8 +3516,26 @@
           let flipT = new Float32Array(N);
           let flipActive = new Uint8Array(N);
           let flipTriggered = new Uint8Array(N);
-          let flipPts = null;
+          let cx = new Float32Array(N);
+          let cy = new Float32Array(N);
+          let cr = new Float32Array(N);
+          let cb = new Uint8Array(N);
           let f0 = H * 0.1;
+          let totalVh = 6.1;
+
+          function layoutSceneTimeline() {
+            const mobileScale = W < 900 ? 0.75 : 1.0;
+            let cursor = 0;
+            for (let i = 0; i < SCENES.length; i++) {
+              const sc = SCENES[i];
+              sc.inStartVh = cursor;
+              sc.inEndVh = cursor + sc.transSpan;
+              sc.holdEndVh = sc.inEndVh + sc.span * mobileScale;
+              cursor = sc.holdEndVh;
+            }
+            totalVh = cursor;
+            chaptersEl.style.height = `${Math.round((totalVh + 1.0) * 100)}svh`;
+          }
 
           function rebuildField() {
             W = window.innerWidth;
@@ -3261,6 +3555,10 @@
             flipT = new Float32Array(N);
             flipActive = new Uint8Array(N);
             flipTriggered = new Uint8Array(N);
+            cx = new Float32Array(N);
+            cy = new Float32Array(N);
+            cr = new Float32Array(N);
+            cb = new Uint8Array(N);
 
             for (let k = 0; k < N; k++) {
               const src = rawRank[Math.min(N_RAW - 1, Math.floor((k / N) * N_RAW))];
@@ -3276,37 +3574,20 @@
               flipT[k] = 1;
             }
 
-            // Compute handoff scroll threshold f0
             if (W >= 900) {
               f0 = H * 0.10;
             } else if (portraitDock) {
               const pr = portraitDock.getBoundingClientRect();
-              const docBottom = pr.bottom + window.scrollY;
+              const docBottom = pr.bottom + (window.scrollY || 0);
               f0 = Math.max(H * 0.06, docBottom - H * 0.60);
             } else {
               f0 = H * 0.25;
             }
 
-            // Build flip-dot heading scene ("SELECTED WORK")
-            flipPts = sample((ctx, w, h) => {
-              const twoLines = w < 700;
-              const lines = twoLines ? ['SELECTED', 'WORK'] : ['SELECTED WORK'];
-              let fontSize = twoLines ? Math.round(w * 0.16) : Math.round(w * 0.105);
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillStyle = '#ffffff';
-              while (fontSize > 24) {
-                ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
-                const maxW = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
-                if (maxW <= w * 0.88) break;
-                fontSize -= 2;
-              }
-              const lineH = fontSize * 0.96;
-              const startY = h * 0.5 - ((lines.length - 1) * lineH) * 0.5;
-              for (let i = 0; i < lines.length; i++) {
-                ctx.fillText(lines[i], w * 0.5, startY + i * lineH);
-              }
-            }, W, H, N);
+            layoutSceneTimeline();
+            for (let i = 0; i < SCENES.length; i++) {
+              SCENES[i].build(W, H, N);
+            }
           }
 
           rebuildField();
@@ -3320,15 +3601,172 @@
             resizeTimer = setTimeout(rebuildField, 150);
           });
 
+          // Pointer Lens (desktop hover + mobile touch)
+          const lens = { x: -9999, y: -9999, active: false };
+          window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch' && !lens.active) return;
+            lens.x = e.clientX;
+            lens.y = e.clientY;
+            lens.active = true;
+          }, { passive: true });
+          window.addEventListener('pointerdown', (e) => {
+            lens.x = e.clientX;
+            lens.y = e.clientY;
+            lens.active = true;
+          }, { passive: true });
+          const clearLens = () => { lens.active = false; };
+          window.addEventListener('pointerup', clearLens, { passive: true });
+          window.addEventListener('pointercancel', clearLens, { passive: true });
+          window.addEventListener('mouseleave', clearLens, { passive: true });
+
+          // Chapter rail click -> Lenis scrollTo
+          const railButtons = fieldRail ? Array.from(fieldRail.querySelectorAll('.rail-item')) : [];
+          railButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const ch = btn.getAttribute('data-ch');
+              let targetY = 0;
+              if (ch !== '01') {
+                const sc = SCENES.find((s) => s.ch === ch);
+                const cTop = chaptersEl.getBoundingClientRect().top + (window.scrollY || 0);
+                if (sc) targetY = cTop + sc.inEndVh * H + 4;
+              }
+              if (lenisInstance) {
+                lenisInstance.scrollTo(targetY, { duration: 1.4 });
+              } else {
+                window.scrollTo({ top: targetY, behavior: 'smooth' });
+              }
+            });
+          });
+
+          // Optional ?debug=1 overlay
+          let debugBox = null;
+          let debugSlider = null;
+          let debugInfo = null;
+          if (window.location.search.includes('debug=1')) {
+            debugBox = document.createElement('div');
+            debugBox.className = 'field-debug';
+            debugInfo = document.createElement('div');
+            debugSlider = document.createElement('input');
+            debugSlider.type = 'range';
+            debugSlider.min = '0';
+            debugSlider.max = '1000';
+            debugSlider.value = '0';
+            debugSlider.addEventListener('input', () => {
+              const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              window.scrollTo(0, (Number(debugSlider.value) / 1000) * maxS);
+            });
+            debugBox.appendChild(debugInfo);
+            debugBox.appendChild(debugSlider);
+            document.body.appendChild(debugBox);
+          }
+
+          function evalScrollState(sy) {
+            const cTop = chaptersEl.getBoundingClientRect().top + sy;
+            const totalPx = totalVh * H;
+            const endPx = cTop + totalPx;
+            const exitDur = totalPx * 0.14;
+            const exitEndPx = endPx + exitDur;
+
+            if (sy < f0 - 2) {
+              return { active: false, before: true, p: 0, ch: '01', chLabel: 'PORTRAIT', fade: 0, scA: null, scB: null, u: 0, local: 0 };
+            }
+            if (sy > exitEndPx + 4) {
+              return { active: false, before: false, p: 1, ch: '05', chLabel: 'HELLO', fade: 0, scA: null, scB: null, u: 1, local: 1 };
+            }
+
+            const p = clamp((sy - f0) / Math.max(1, endPx - f0), 0, 1);
+            const fade = sy > endPx ? 1 - clamp((sy - endPx) / Math.max(1, exitDur), 0, 1) : 1;
+
+            // 1. Portrait -> Flip transition
+            const first = SCENES[0];
+            const firstInEnd = Math.max(f0 + H * 0.35, cTop + first.inEndVh * H);
+            if (sy <= firstInEnd) {
+              const u = clamp((sy - f0) / Math.max(1, firstInEnd - f0), 0, 1);
+              return {
+                active: true,
+                p,
+                ch: u > 0.5 ? first.ch : '01',
+                chLabel: u > 0.5 ? first.chLabel : 'PORTRAIT',
+                fade,
+                scA: null, // live portrait
+                scB: first,
+                u,
+                local: u
+              };
+            }
+
+            // 2. Scene holds and inter-scene transitions
+            for (let i = 0; i < SCENES.length; i++) {
+              const sc = SCENES[i];
+              const inStart = i === 0 ? f0 : cTop + sc.inStartVh * H;
+              const inEnd = i === 0 ? firstInEnd : cTop + sc.inEndVh * H;
+              const holdEnd = cTop + sc.holdEndVh * H;
+
+              if (sy <= inEnd) {
+                const u = clamp((sy - inStart) / Math.max(1, inEnd - inStart), 0, 1);
+                const prev = SCENES[i - 1];
+                return {
+                  active: true,
+                  p,
+                  ch: u > 0.5 ? sc.ch : prev.ch,
+                  chLabel: u > 0.5 ? sc.chLabel : prev.chLabel,
+                  fade,
+                  scA: prev,
+                  scB: sc,
+                  u,
+                  local: u
+                };
+              }
+              if (sy <= holdEnd || i === SCENES.length - 1) {
+                const local = clamp((sy - inEnd) / Math.max(1, holdEnd - inEnd), 0, 1);
+                return {
+                  active: true,
+                  p,
+                  ch: sc.ch,
+                  chLabel: sc.chLabel,
+                  fade,
+                  scA: sc,
+                  scB: sc,
+                  u: 1,
+                  local
+                };
+              }
+            }
+            return { active: false, before: false, p: 1, ch: '05', chLabel: 'HELLO', fade: 0, scA: null, scB: null, u: 1, local: 1 };
+          }
+
           let lastIdleFlip = 0;
           let lastFrameT = performance.now();
+          let lastHudT = 0;
+          let lastScrollY = window.scrollY || 0;
+          let smoothV = 0;
+          let emaFrameMs = 16;
           let fieldVisible = false;
 
+          function drawCapsule(ctx, x, y, r, halfStreak) {
+            if (halfStreak <= 0.3) {
+              ctx.moveTo(x + r, y);
+              ctx.arc(x, y, r, 0, 6.2832);
+              return;
+            }
+            ctx.moveTo(x - r, y - halfStreak);
+            ctx.arc(x, y - halfStreak, r, Math.PI, 0);
+            ctx.lineTo(x + r, y + halfStreak);
+            ctx.arc(x, y + halfStreak, r, 0, Math.PI);
+            ctx.closePath();
+          }
+
           function drawField(now) {
-            if (!document.hidden && loaderPhase === 'hero' && flipPts) {
+            if (!document.hidden && loaderPhase === 'hero') {
               const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameT) * 0.001));
+              const dtMs = dt * 1000;
               lastFrameT = now;
+              emaFrameMs = emaFrameMs * 0.9 + dtMs * 0.1;
+
               const sy = window.scrollY || window.pageYOffset || 0;
+              const instV = Math.abs(sy - lastScrollY) / Math.max(0.008, dt) * 0.012;
+              lastScrollY = sy;
+              smoothV = smoothV + (instV - smoothV) * 0.15;
 
               // Fade hero sides on desktop only over first 55% of H
               if (W >= 900) {
@@ -3340,49 +3778,70 @@
                 if (heroSideRight) heroSideRight.style.opacity = '1';
               }
 
-              const chaptersTop = chaptersEl.getBoundingClientRect().top + sy;
-              const flipInStart = f0;
-              const flipInEnd = Math.max(flipInStart + H * 0.35, chaptersTop + H * 0.35);
-              const holdSpan = (W < 900 ? 0.25 * 0.75 : 0.25) * H;
-              const flipHoldEnd = flipInEnd + holdSpan;
-              const exitEnd = flipHoldEnd + H * 0.28;
+              const st = evalScrollState(sy);
 
-              if (sy < flipInStart - 2 || sy > exitEnd + 4) {
+              // Update HUD & rail at <= 10Hz
+              if (now - lastHudT >= 100) {
+                lastHudT = now;
+                if (fieldHudLeft) {
+                  fieldHudLeft.textContent = `P ${st.p.toFixed(2)} · CH ${st.ch} · ${st.chLabel}`;
+                }
+                if (velFill) {
+                  velFill.style.transform = `scaleX(${clamp(smoothV / 28, 0, 1).toFixed(3)})`;
+                }
+                for (let i = 0; i < railButtons.length; i++) {
+                  railButtons[i].classList.toggle('is-active', railButtons[i].getAttribute('data-ch') === st.ch);
+                }
+                if (debugBox) {
+                  const idA = st.scA ? st.scA.id : 'portrait';
+                  const idB = st.scB ? st.scB.id : 'exit';
+                  debugInfo.textContent = `p:${st.p.toFixed(2)} ${idA}->${idB} u:${st.u.toFixed(2)} v:${smoothV.toFixed(1)} N:${N} ${emaFrameMs.toFixed(1)}ms`;
+                  const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                  debugSlider.value = String(Math.round((sy / maxS) * 1000));
+                }
+              }
+
+              if (!st.active || !st.scB || !st.scB.pts) {
                 if (fieldVisible) {
                   fieldVisible = false;
                   fieldCanvas.style.opacity = '0';
                   if (stageCaption) stageCaption.style.opacity = '0';
+                  if (curRingEl) curRingEl.classList.remove('is-lens');
                 }
-                if (sy < flipInStart - 2 && portraitRoot) {
+                if (st.before && portraitRoot) {
                   portraitRoot.style.opacity = '';
                   for (let k = 0; k < N; k++) {
                     flipTriggered[k] = 0;
                     flipActive[k] = 0;
                     flipT[k] = 1;
                   }
-                } else if (sy > exitEnd + 4 && portraitRoot) {
+                } else if (!st.before && portraitRoot) {
                   portraitRoot.style.opacity = '';
                 }
               } else {
                 fieldVisible = true;
                 if (portraitRoot) portraitRoot.style.opacity = '0';
+                if (curRingEl && finePointer) curRingEl.classList.add('is-lens');
 
-                const raw = clamp((sy - flipInStart) / (flipInEnd - flipInStart), 0, 1);
-                const fadeOut = sy > flipHoldEnd
-                  ? 1 - clamp((sy - flipHoldEnd) / (exitEnd - flipHoldEnd), 0, 1)
-                  : 1;
-
-                fieldCanvas.style.opacity = String(fadeOut);
+                fieldCanvas.style.opacity = String(st.fade);
                 if (stageCaption) {
-                  stageCaption.style.opacity = (raw > 0.6 && fadeOut > 0.2) ? String(fadeOut) : '0';
+                  stageCaption.textContent = st.scB.caption || '';
+                  stageCaption.style.opacity = (st.u > 0.6 && st.fade > 0.2) ? String(st.fade) : '0';
                 }
 
-                // Live portrait rect for seamless zero-pop handoff
-                const pr = portraitDock ? portraitDock.getBoundingClientRect() : { left: W * 0.35, top: H * 0.2, width: W * 0.3, height: H * 0.6 };
-                const pScale = Math.min(pr.width / GW, pr.height / GH) * 0.95;
-                const pOx = pr.left + (pr.width - GW * pScale) * 0.5;
-                const pOy = pr.top + (pr.height - GH * pScale) * 0.5;
-                const pBaseR = pScale * 0.42;
+                const fromPortrait = st.scA === null;
+                let pOx = 0, pOy = 0, pScale = 1, pBaseR = 1;
+                if (fromPortrait) {
+                  const pr = portraitDock ? portraitDock.getBoundingClientRect() : { left: W * 0.35, top: H * 0.2, width: W * 0.3, height: H * 0.6 };
+                  pScale = Math.min(pr.width / GW, pr.height / GH) * 0.95;
+                  pOx = pr.left + (pr.width - GW * pScale) * 0.5;
+                  pOy = pr.top + (pr.height - GH * pScale) * 0.5;
+                  pBaseR = pScale * 0.42;
+                }
+
+                const ptsA = fromPortrait ? null : st.scA.pts;
+                const ptsB = st.scB.pts;
+                const isFlipScene = st.scB.draw === 'flip';
 
                 const cs = getComputedStyle(document.documentElement);
                 const invert = cs.getPropertyValue('--dot-invert').trim() === '1';
@@ -3390,69 +3849,85 @@
                 const flashColor = invert ? '#08080a' : '#ffffff';
                 const minFrac = invert ? 0.16 : 0.30;
 
-                // Idle flips every ~120ms (1-2% of foreground dots) when settled on board
-                if (raw >= 0.96 && now - lastIdleFlip > 120) {
+                if (isFlipScene && st.u >= 0.96 && now - lastIdleFlip > 120) {
                   lastIdleFlip = now;
                   const count = Math.max(8, Math.floor(N * 0.014));
                   for (let c = 0; c < count; c++) {
                     const idx = Math.floor(Math.random() * N);
-                    if (!flipPts.bg[idx] && !flipActive[idx]) {
+                    if (!ptsB.bg[idx] && !flipActive[idx]) {
                       flipActive[idx] = 1;
                       flipT[idx] = 0;
                     }
                   }
                 }
 
+                const streakLen = Math.min(14, smoothV * 0.4);
+                const halfStreak = streakLen * 0.5;
+                const vAlpha = 1 - Math.min(0.4, smoothV * 0.02);
+
                 fctx.clearRect(0, 0, W, H);
-                fctx.globalAlpha = fadeOut;
+                fctx.globalAlpha = st.fade * vAlpha;
 
-                // Pass 1: compute positions + update flip timers, batch into 5 buckets
-                // Store per-frame coords in preallocated arrays if needed; here we draw in 2 passes:
-                // Actually compute once into bucketed path or typed arrays:
-                if (!drawField.cx || drawField.cx.length !== N) {
-                  drawField.cx = new Float32Array(N);
-                  drawField.cy = new Float32Array(N);
-                  drawField.cr = new Float32Array(N);
-                  drawField.cb = new Uint8Array(N);
-                }
-                const cx = drawField.cx;
-                const cy = drawField.cy;
-                const cr = drawField.cr;
-                const cb = drawField.cb;
+                const flipDur = 0.18;
+                const sameScene = st.scA === st.scB;
 
-                const flipDur = 0.18; // 180ms flip
                 for (let k = 0; k < N; k++) {
-                  const uLin = clamp(raw * 1.5 - dotDly[k], 0, 1);
-                  const uk = smoothstep(uLin);
+                  const uk = sameScene ? 1 : smoothstep(clamp(st.u * 1.5 - dotDly[k], 0, 1));
 
-                  const ax = pOx + pHx[k] * pScale;
-                  const ay = pOy + pHy[k] * pScale;
-                  const bx = flipPts.x[k];
-                  const by = flipPts.y[k];
-                  const dx = bx - ax;
-                  const dy = by - ay;
-                  const dist = Math.hypot(dx, dy) || 1;
-                  const sinU = Math.sin(Math.PI * uk);
-                  const curl = sinU * dotCurlSign[k] * Math.min(260, dist * 0.7);
-                  const exhale = sinU * dotExhale[k];
+                  const ax = fromPortrait ? (pOx + pHx[k] * pScale) : ptsA.x[k];
+                  const ay = fromPortrait ? (pOy + pHy[k] * pScale) : ptsA.y[k];
+                  const bx = ptsB.x[k];
+                  const by = ptsB.y[k];
 
-                  cx[k] = ax + dx * uk + (-dy / dist) * curl + exhale * 0.72;
-                  cy[k] = ay + dy * uk + (dx / dist) * curl - exhale * 0.69;
+                  let x = bx;
+                  let y = by;
+                  if (!sameScene) {
+                    const dx = bx - ax;
+                    const dy = by - ay;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const sinU = Math.sin(Math.PI * uk);
+                    const curl = sinU * dotCurlSign[k] * Math.min(260, dist * 0.7);
+                    const exhale = fromPortrait ? sinU * dotExhale[k] : 0;
+                    x = ax + dx * uk + (-dy / dist) * curl + exhale * 0.72;
+                    y = ay + dy * uk + (dx / dist) * curl - exhale * 0.69;
+                  }
 
-                  const inkA = invert ? (1 - pInk[k]) : pInk[k];
-                  const rA = pBaseR * (minFrac + (1 - minFrac) * inkA);
-                  const rB = flipPts.r[k];
-                  cr[k] = rA + (rB - rA) * uk;
+                  const inkA = fromPortrait ? (invert ? (1 - pInk[k]) : pInk[k]) : ptsA.s[k];
+                  const rA = fromPortrait ? (pBaseR * (minFrac + (1 - minFrac) * inkA)) : ptsA.r[k];
+                  const rB = ptsB.r[k];
+                  let r = rA + (rB - rA) * uk;
 
-                  const sMix = inkA + (flipPts.s[k] - inkA) * uk;
-                  cb[k] = flipPts.bg[k] && uk > 0.5 ? 0 : Math.min(4, Math.floor(sMix * 4.99));
+                  // Pointer lens (90px radius: 1.6x magnification + 38px push)
+                  if (lens.active) {
+                    const ldx = x - lens.x;
+                    const ldy = y - lens.y;
+                    const ld = Math.hypot(ldx, ldy);
+                    if (ld < 90 && ld > 0.01) {
+                      const f = 1 - ld / 90;
+                      r *= (1 + 0.6 * f);
+                      const push = f * f * 38;
+                      x += (ldx / ld) * push;
+                      y += (ldy / ld) * push;
+                    }
+                  }
 
-                  // Diagonal ripple flip when arriving into flip-dot board
-                  if (uk > 0.68 && !flipTriggered[k]) {
-                    flipTriggered[k] = 1;
-                    flipActive[k] = 1;
-                    flipT[k] = 0;
-                  } else if (uk < 0.55 && flipTriggered[k]) {
+                  cx[k] = x;
+                  cy[k] = y;
+                  cr[k] = r;
+
+                  const sMix = inkA + (ptsB.s[k] - inkA) * uk;
+                  const isBg = ptsB.bg[k] && uk > 0.5;
+                  cb[k] = isBg ? 0 : Math.min(4, Math.floor(sMix * 4.99));
+
+                  if (isFlipScene) {
+                    if (uk > 0.68 && !flipTriggered[k]) {
+                      flipTriggered[k] = 1;
+                      flipActive[k] = 1;
+                      flipT[k] = 0;
+                    } else if (uk < 0.55 && flipTriggered[k]) {
+                      flipTriggered[k] = 0;
+                    }
+                  } else {
                     flipTriggered[k] = 0;
                   }
 
@@ -3465,7 +3940,6 @@
                   }
                 }
 
-                // Batch draw steady dots by 5 alpha buckets
                 for (let b = 0; b < 5; b++) {
                   fctx.fillStyle = buckets[b];
                   fctx.beginPath();
@@ -3473,13 +3947,11 @@
                     if (cb[k] !== b || flipActive[k]) continue;
                     const r = cr[k];
                     if (r < 0.14) continue;
-                    fctx.moveTo(cx[k] + r, cy[k]);
-                    fctx.arc(cx[k], cy[k], r, 0, 6.2832);
+                    drawCapsule(fctx, cx[k], cy[k], r, halfStreak);
                   }
                   fctx.fill();
                 }
 
-                // Draw actively flipping dots (ellipse scaleX = |cos(pi * flipT)| + white peak flash)
                 for (let k = 0; k < N; k++) {
                   if (!flipActive[k]) continue;
                   const r = cr[k];
