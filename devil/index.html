@@ -78,6 +78,28 @@
       transition: opacity 0.18s ease, visibility 0s 0.18s;
     }
 
+    /* Gorilla image fades in during the 10-second blackout and stays behind GOTCHA. */
+    .gotcha-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      background: #000 url('./assets/gotcha-gorilla.jpg') center center / cover no-repeat;
+      transition: opacity 10s linear;
+    }
+
+    .gotcha-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.68));
+    }
+
+    body.gotcha-image-in .gotcha-backdrop {
+      opacity: 1;
+    }
+
     /* Subtle CRT scanline overlay */
     .scanlines {
       position: fixed;
@@ -433,6 +455,7 @@
   </style>
 </head>
 <body>
+  <div class="gotcha-backdrop" aria-hidden="true"></div>
   <canvas id="matrixCanvas" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
@@ -749,6 +772,7 @@ This is just a prank website.
           timers.push(setTimeout(function () {
             triggerShortHaptic([35]);
             document.body.classList.add('blackout');
+            document.body.classList.add('gotcha-image-in');
             timers.push(setTimeout(activateReveal, 10000));
           }, 420));
         }
@@ -796,6 +820,7 @@ This is just a prank website.
 
         document.body.classList.remove('revealed');
         document.body.classList.remove('blackout');
+        document.body.classList.remove('gotcha-image-in');
         if (termLines) termLines.textContent = '';
         if (terminalWrap) {
           terminalWrap.style.display = '';
